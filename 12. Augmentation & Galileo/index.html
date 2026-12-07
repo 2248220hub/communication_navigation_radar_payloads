@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. Augmentation &amp; Galileo · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="12. Augmentation &amp; Galileo · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="12" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>12. Augmentation &amp; Galileo</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Differential GNSS, WAAS & EGNOS" data-short="DGNSS & EGNOS" data-badge="CONCEPT" data-time="25 min" data-level="Intermediate"
+  data-sub="How a reference station at a known position measures and broadcasts corrections, why they fade with distance, and how GEO overlays extend them to a continent.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>The shepherd stands at a known spot and sees exactly how far each sheep has drifted; the dog carries the corrections to every nearby flock. For a flock in the next valley the corrections no longer quite fit — spatial decorrelation beyond 50–100 km.</p></div>
+    <div class="s-key">Measured − predicted pseudorange at a known site = the total correlated error; users subtract it. Clock errors cancel completely, atmospheric ones only nearby; multipath and receiver noise never.</div>
+    <ul class="s-learn"><li>Explain how LADGPS works</li><li>Rank errors by spatial correlation</li><li>Compare LADGPS and WADGPS</li><li>Describe EGNOS and its three services</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Local-area DGPS</h2>
+    <ul>
+      <li>A reference station at an <b>exactly known position</b>, time-synchronised by fibre, measures pseudoranges and decodes the nav message, so it knows the predicted satellite positions. <b>Measured − theoretical pseudorange</b> = the instantaneous total error.</li>
+      <li>It broadcasts filtered <b>differential corrections</b>; nearby users subtract them and the correlated errors cancel. Tracking the errors also provides <b>integrity</b> (failure alerts).</li>
+      <li>Ephemeris error: without correction you use a sphere of the right radius but the wrong centre; with correction the radius becomes consistent with the predicted centre.</li>
+    </ul>
+    <table>
+      <tr><th>Error</th><th>Correlation between two receivers</th></tr>
+      <tr><td>Satellite clock</td><td><b>complete</b> — same error for everyone</td></tr>
+      <tr><td>Ionosphere</td><td>high up to ≈ 100 km</td></tr>
+      <tr><td>Troposphere</td><td>high up to ≈ 50 km</td></tr>
+      <tr><td>Multipath, receiver noise</td><td><b>independent</b> — cannot be corrected</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>From local to wide area</h2>
+    <ul>
+      <li><b>RTCM SC-104</b>: international correction-message standard; broadcast on VHF (air, short-range marine) or MF (up to 400 km). <b>GBAS</b>: corrections + integrity for airports.</li>
+      <li><b>LADGPS</b> corrects everything at once but fades beyond 50–100 km and depends on the update rate. <b>WADGPS</b> separates the components (clock, ephemeris, ionospheric grid) and interpolates them with large-scale models, using continental networks and GEO broadcast.</li>
+      <li><b>GEO overlays</b> (WAAS, EGNOS, MSAS) give three services: (1) the GNSS Integrity Channel (GIC), (2) extra ranging signals, (3) wide-area differential corrections — enough for en-route, terminal and non-precision approach.</li>
+      <li><b>EGNOS</b> (EC + Eurocontrol + ESA): 34 RIMS, 4 MCC (CCF + CPF), 6 NLES; transponders on Inmarsat-3 AOR-E (15.5°W), IOR (65.5°E) and Artemis (21.5°E); started with the ESTB test bed.</li>
+      <li><b>ICAO (1991)</b>: GNSS-1 = GPS/GLONASS + augmentation (RAIM, AAIM, GIC, RGIC, DGPS, pseudolites); GNSS-2 = a new civil system with guaranteed performance → Galileo.</li>
+    </ul>
+    <div class="ex mcq" id="u04-5a" data-mcq="d"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Which error does differential GNSS fail to remove?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Satellite clock</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Ephemeris</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Ionosphere at 10 km</span></button><button class="mcq-o" data-k="d"><i>D</i><span>Multipath at the user</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Multipath and receiver noise are local and independent between receivers, so the reference station can't see them. That's why the LADGPS column keeps 1.5 + 2.5 + 0.5 m.</details></div>
+    <div class="ex mcq" id="u04-5b" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">Why does WADGPS separate the error components instead of sending one correction per satellite?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>To save bandwidth only</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Each component varies differently in space, so each can be modelled and interpolated over a continent</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Because GEO satellites cannot send pseudorange corrections</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>A single total correction is valid only near the station. Clock errors are global, ephemeris errors depend on viewing direction, the ionosphere is a grid — modelling each separately keeps them valid far from any station.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Galileo" data-short="Galileo" data-badge="CONCEPT" data-time="25 min" data-level="Beginner"
+  data-sub="Why Europe built its own GNSS, how it is organised, the five services and how integrity is delivered.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Whooper swans migrating across Europe fly in formation; each bird watches the others and calls an alarm if one falters. Galileo's integrity flags do the same every second: a faulty satellite is dropped before it can lead you astray.</p></div>
+    <div class="s-key">Civil, under public control, independent of but interoperable with GPS: 30 MEO satellites in 3 planes at 56°, 23 616 km; five services (OS, CS, SoL, PRS, SAR); integrity via SISA + 1-s integrity flags.</div>
+    <ul class="s-learn"><li>Give the reasons for Galileo</li><li>Describe the constellation and ground segment</li><li>Compare the five services</li><li>Explain SISA, flags and protection levels</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Why and what</h2>
+    <ul>
+      <li>Until 2001 GPS was the only operational GNSS, with military objectives and no integrity or continuity guarantee (Volpe report 2001: GPS “cannot serve as a sole source”). Galileo: independence, sovereignty, industry, a market of ≈ €10 bn/year and &gt; 100 000 jobs. Launched officially 26 March 2002; Early Operational Capability 15 Dec 2016.</li>
+      <li><b>Global</b>: <b>30 MEO</b> (27 + 3 spares), <b>3 planes, 56°, 23 616 km</b>; 20 Galileo Sensor Stations, 2 Control Centres, 5 S-band + 10 C-band uplink stations. <b>Regional</b>: integrity networks outside Europe, EGNOS. <b>Local</b>: augmentations, GSM/UMTS hybridisation, pseudolites.</li>
+    </ul>
+    <h2><span class="lv core">CORE</span>The five services</h2>
+    <table>
+      <tr><th>Service</th><th>For</th><th>Key specification</th></tr>
+      <tr><td><b>OS</b> Open</td><td>mass market, free</td><td>single freq. H 15 m / V 35 m (95%); dual freq. H 4 m / V 8 m; timing 30 ns; availability 99.8%; no integrity; data + pilot channels</td></tr>
+      <tr><td><b>CS</b> Commercial</td><td>value-added business</td><td>OS + 2 encrypted signals on E6; sub-metre; ≥ 500 bit/s data; guaranteed, paid</td></tr>
+      <tr><td><b>SoL</b> Safety of Life</td><td>aviation, maritime, rail</td><td>H 4 m / V 8 m; AL H 12 m / V 20 m; TTA 6 s; integrity risk 3.5×10⁻⁷/150 s; continuity risk 10⁻⁵/15 s; integrity on E5b and L1</td></tr>
+      <tr><td><b>PRS</b> Public Regulated</td><td>police, security, emergency</td><td>encrypted, wideband, on two separated frequencies (signals 5 and 8); H 6.5 m / V 12 m; AL H 20 m / V 35 m; TTA 10 s; timing 100 ns; availability 99.5%</td></tr>
+      <tr><td><b>SAR</b> Search & Rescue</td><td>COSPAS-SARSAT</td><td>relays 406–406.1 MHz beacons to MEOLUTs on L6; 150 beacons at once; latency &lt; 10 min; BER &lt; 10⁻⁵; return link</td></tr>
+    </table>
+    <h2><span class="lv adv">ADVANCED</span>Integrity</h2>
+    <ul>
+      <li>Monitoring stations measure the signal in space; the ground computes each satellite's <b>SISA</b> (expected clock + ephemeris error) and <b>Integrity Flags</b>.</li>
+      <li>The receiver turns SISA into <b>Protection Levels</b>; if PL &gt; Alarm Limit → alarm.</li>
+      <li>SISA is sent only every <b>100 min</b> — too slow for failures — so flags are sent every <b>1 s</b> to exclude a bad satellite; each user sees ≥ 2 integrity messages.</li>
+      <li>Ground: GCS (navigation and constellation control) + IDS (integrity): 21 IMS, 10 C-band IULS with 4 × 3.2 m antennas, 2 ICC.</li>
+    </ul>
+    <div class="ex" id="u04-6a" data-ans="14.36" data-tol="0.05"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Orbital period (hours) of a Galileo satellite at 23 616 km altitude (R<sub>e</sub> = 6378 km)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>a = R<sub>e</sub> + h; T = 2π√(a³/μ).</details><details><summary>Full solution</summary>a = 29 994 km → T = 51 697 s = <b>14.36 h</b>.</details></div>
+    <div class="ex mcq" id="u04-6b" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Why are integrity flags sent every second when SISA is already broadcast?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Flags carry the ephemeris</span></button><button class="mcq-o" data-k="b"><i>B</i><span>SISA is encrypted</span></button><button class="mcq-o" data-k="c"><i>C</i><span>SISA arrives only every 100 min, too slowly to warn of a sudden failure within the TTA</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>SoL needs a TTA of 6 s; only the 1-s flags can meet it.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

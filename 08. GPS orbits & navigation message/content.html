@@ -1,0 +1,88 @@
+<!-- Module 08 · GPS orbits & navigation message — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="Ground segment, orbits & ephemeris" data-short="Ephemeris" data-badge="ANIMATION" data-time="30 min" data-level="Intermediate"
+  data-sub="How the control segment measures satellite orbits and clocks, and how a receiver turns a handful of Keplerian parameters into a position.">
+  <div class="stage" data-widget="kepler"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>The user can't measure where the satellites are or how wrong their clocks are. A network of ground stations does it by running GNSS backwards, then the satellites themselves broadcast the result — compressed into a few orbit parameters valid for the next two hours.</p></div>
+    <div class="s-key">Reference stations solve the inverse GNSS problem; the MCS predicts and fits Keplerian orbits and clock polynomials; only the mean anomaly M grows linearly with time.</div>
+    <ul class="s-learn"><li>Explain the inverse GNSS solution</li><li>List the basic ephemeris parameters</li><li>Compute a satellite position from M, E, ν</li><li>Write the satellite clock model with its relativistic term</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Running GNSS backwards</h2>
+    <ul>
+      <li>≥ 4 <b>reference stations</b> at precisely known positions, with large antennas (high SNR) and fibre links to world time (δt<sub>REF</sub> = 0), measure pseudoranges to satellite j; ionospheric delay is modelled from ground measurements.</li>
+      <li>This gives ≥ 4 equations in the <b>satellite's</b> unknowns: \( \rho_{jk}-\Delta S_{jk}=\lVert\mathbf s_j-\mathbf s_{REF,k}\rVert+c\,\delta t_{sj} \). The <b>Master Control Station</b> solves them continuously.</li>
+      <li>The user must receive these data <b>from the satellites</b> (a dual-purpose signal: ranging + data). Because transmission takes time, the MCS sends a <b>2-hour prediction</b>, fitted to parametric functions so that only a few parameters are uploaded.</li>
+    </ul>
+    <h2><span class="lv core">CORE</span>Kepler and the ephemeris</h2>
+    <x-f name="Kepler's equation and the anomalies" tag="LAW">
+      r(\nu)=\frac{\h{a}{a}(1-\h{e}{e}^2)}{1+\h{e}{e}\cos\h{nu}{\nu}},\qquad \h{Mm}{M}=\h{E}{E}-\h{e}{e}\sin \h{E}{E},\qquad \h{Mm}{M}=M_0+\h{n}{n}(t-t_{0e}),\quad \h{n}{n}=\sqrt{\mu/\h{a}{a}^3}
+      <note>Only the mean anomaly M grows linearly with time; E and ν do not (the satellite is faster near perigee — Kepler's 2nd law). μ = 3.986005×10¹⁴ m³/s². Press play in the widget.</note>
+    </x-f>
+    <table>
+      <tr><th>Basic GPS ephemeris</th><th>Meaning</th></tr>
+      <tr><td>√a, e</td><td>shape of the ellipse</td></tr><tr><td>t<sub>0e</sub>, M₀</td><td>time of ephemeris and mean anomaly at that time</td></tr><tr><td>i, Ω, ω</td><td>inclination, longitude of the ascending node, argument of perigee</td></tr>
+    </table>
+    <x-steps title="Satellite position from the basic ephemeris" delay="2.2">
+      <step>a = (√a)², n = √(μ/a³), t<sub>k</sub> = t − t<sub>0e</sub>.</step>
+      <step>M<sub>k</sub> = M₀ + n t<sub>k</sub>; solve Kepler M<sub>k</sub> = E<sub>k</sub> − e sin E<sub>k</sub> iteratively.</step>
+      <step>True anomaly ν<sub>k</sub> from E<sub>k</sub>; range r<sub>k</sub> = a(1 − e cos E<sub>k</sub>).</step>
+      <step>Argument of latitude Φ = ν<sub>k</sub> + ω; in-plane x<sub>p</sub> = r cos Φ, y<sub>p</sub> = r sin Φ.</step>
+      <step>ECEF: x = x<sub>p</sub>cosΩ − y<sub>p</sub>cos i sinΩ, y = x<sub>p</sub>sinΩ + y<sub>p</sub>cos i cosΩ, z = y<sub>p</sub> sin i. The full ephemeris adds rates and harmonic corrections.</step>
+    </x-steps>
+    <h2><span class="lv adv">ADVANCED</span>Satellite clock model</h2>
+    <x-f name="Satellite clock correction" tag="MODEL">
+      \delta t_{sv}=a_0+a_1(t-t_{oc})+a_2(t-t_{oc})^2+\Delta t_r,\qquad \Delta t_r=F\,e\,\sqrt{A}\,\sin E_k
+      <note>A time scale = a nominal oscillator period (1 s = 9 192 631 770 cesium cycles) + an origin. Counting is exact; the error comes from the varying frequency: bias a₀, drift a₁, drift rate a₂ (systematic, broadcast) plus a random part that remains. F = −4.442807633×10⁻¹⁰ s/√m (relativistic term from the elliptical orbit).</note>
+    </x-f>
+    <x-ex id="u03-3a" ans="11.96" tol="0.02" lvl="Intermediate">Period (hours) of a GPS orbit with a = 26 560 km?
+      <hint>T = 2π√(a³/μ), μ = 3.986005×10¹⁴ m³/s².</hint><sol>a³ = 1.8736×10²² m³ → √(a³/μ) = 6855.8 s → T = 43 076 s = <b>11.96 h</b> (half a sidereal day).</sol></x-ex>
+    <x-mcq id="u03-3b" answer="c" lvl="Basic">Which anomaly increases linearly with time?
+      <opt>True anomaly ν</opt><opt>Eccentric anomaly E</opt><opt>Mean anomaly M</opt>
+      <why>M = M₀ + n(t − t<sub>0e</sub>) by definition; E then comes from Kepler's equation and ν from E, both non-uniform on an ellipse.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="The navigation message & the GPS segments" data-short="Nav message & GPS" data-badge="CONCEPT" data-time="25 min" data-level="Beginner"
+  data-sub="What the 50 bit/s navigation message contains and how long it takes, and how GPS is organised in space, control and user segments.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A sea turtle hatchling carries a rough built-in map and refines it with experience. GNSS splits the job the same way: the almanac is the coarse map of the whole constellation, the ephemeris the precise position of the satellite you are using right now.</p></div>
+    <div class="s-key">50 bit/s, 25 frames × 1500 bits, subframes of 300 bits: clock and ephemeris every 30 s, almanac over 12.5 min.</div>
+    <ul class="s-learn"><li>Describe the frame/subframe structure and timing</li><li>List the GPS segments and signals</li><li>Compare PPS and SPS, SA and A-S</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The navigation message</h2>
+    <ul>
+      <li><b>50 bit/s</b>, added modulo-2 to both C/A and P(Y). Contains transmit time, the <b>HOW</b> (hand-over word, C/A → P(Y)), clock correction, ephemeris and health of the emitting satellite, <b>almanac</b> and health of all satellites, ionospheric (Klobuchar) and UTC coefficients.</li>
+      <li><b>25 frames × 1500 bits</b>; each frame = 5 subframes × 300 bits → 6 s per subframe, <b>30 s per frame</b>, <b>12.5 min</b> for all 25 frames.</li>
+    </ul>
+    <table>
+      <tr><th>Subframe</th><th>Content</th><th>Repeats</th></tr>
+      <tr><td>1</td><td>satellite clock correction, health, signal accuracy</td><td>every frame (30 s)</td></tr>
+      <tr><td>2–3</td><td>ephemeris valid for the next 2 hours</td><td>every frame (30 s)</td></tr>
+      <tr><td>4–5</td><td>almanac and health of all satellites, text, ionospheric model, GPS↔UTC</td><td>paged over 25 frames</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>GPS segments and signals</h2>
+    <ul>
+      <li><b>Space</b>: 24 nominal Navstar satellites, <b>6 planes × 4</b>, <b>55°</b>, <b>20 200 km</b>, ≈ 12 h period; ≥ 4 always in view with good geometry.</li>
+      <li><b>Signals</b>: f₀ = 10.23 MHz; <b>L1 = 154 f₀ = 1575.42 MHz</b> (C/A 1.023 MHz + P(Y) 10.23 MHz, QPSK), <b>L2 = 120 f₀ = 1227.60 MHz</b> (P(Y), BPSK). Spread spectrum.</li>
+      <li><b>Control</b>: MCS at Falcon AFB, Colorado Springs (+ backup), monitor stations, ground antennas, pre-launch station at Cape Canaveral.</li>
+      <li><b>User</b>: receivers for navigation, positioning, <b>time transfer</b>, surveying, attitude.</li>
+    </ul>
+    <table>
+      <tr><th></th><th>PPS (authorized)</th><th>SPS (civil)</th></tr>
+      <tr><td>Position</td><td>16 m SEP (3-D, 50%)</td><td>100 m horizontal (95%) with SA</td></tr>
+      <tr><td>Time</td><td>100 ns (1σ)</td><td>337 ns (95%)</td></tr>
+      <tr><td>Codes</td><td>P(Y) on L1 + L2</td><td>C/A on L1</td></tr>
+    </table>
+    <p><b>Selective Availability</b> added deliberate pseudorandom errors (removed in 2000). <b>Anti-Spoofing</b> encrypts P into Y (with the W code); C/A is not protected against spoofing.</p>
+    <x-ex id="u03-4a" ans="1575.42" tol="0.005" lvl="Basic">L1 frequency in MHz (154 × f₀)?
+      <hint>f₀ = 10.23 MHz.</hint><sol>154 × 10.23 = <b>1575.42 MHz</b>.</sol></x-ex>
+    <x-ex id="u03-4b" ans="12.5" tol="0.01" lvl="Basic">Minutes needed to receive all 25 frames at 50 bit/s?
+      <hint>Each frame is 1500 bits.</hint><sol>25 × 1500 = 37 500 bits / 50 = 750 s = <b>12.5 min</b>.</sol></x-ex>
+    <x-mcq id="u03-4c" answer="a" lvl="Basic">Why are subframes 1–3 repeated in every frame?
+      <opt>So the critical data of the received satellite (clock, ephemeris) arrive within 30 s</opt><opt>For error correction</opt><opt>To carry the almanac</opt>
+      <why>A receiver needs its satellite's clock and ephemeris to compute a fix; repeating them every 30-s frame bounds the wait. The almanac (less critical) is spread over 25 frames.</why></x-mcq>
+  </div>
+</section>

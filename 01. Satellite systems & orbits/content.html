@@ -1,0 +1,103 @@
+<!-- Module 01 · Satellite systems & orbits — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="The satellite world: three reasons to fly a payload" data-short="Satellite world" data-badge="HISTORY" data-time="15 min" data-level="Beginner"
+  data-sub="What the three payload families do, how the course and the exam are organised, and how crowded orbit has become.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>In October 1957 Sputnik 1, an 85 kg ball, sent radio beeps that amateur operators could hear. Today about 15 000 satellites are in orbit and almost two thirds of them exist to <b>communicate</b>. Every one of them carries a payload that does one of three jobs.</p></div>
+    <div class="s-key">A satellite payload either transmits information (TLC), acquires information about the Earth (EO, e.g. radar), or provides signals users exploit to locate themselves (GNSS).</div>
+    <ul class="s-learn"><li>Name the three payload families and an example of each</li><li>Know the exam format: written 30%, oral 70%</li><li>Quote the scale of today's satellite population</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Three payloads, three parts of the course</h2>
+    <table>
+      <tr><th>Family</th><th>Uses signals to…</th><th>Examples</th></tr>
+      <tr><td><b>Telecommunication</b> (Part 1)</td><td>transmit information</td><td>point-to-point data, broadcast, personal/vehicular mobile, intersatellite links</td></tr>
+      <tr><td><b>Earth observation</b> (Part 3)</td><td>acquire information about the Earth</td><td><i>active</i>: radar, lidar · <i>passive</i>: radiometers, IR/optical cameras, multi-/hyperspectral sensors</td></tr>
+      <tr><td><b>GNSS</b> (Part 2)</td><td>let users localize themselves</td><td>GPS, GLONASS, Galileo, BeiDou</td></tr>
+    </table>
+    <p>All three share the same toolbox: the <b>power link budget</b> in decibels, antennas, propagation, receiver schemes and <b>noise temperature</b>, plus probability for describing performance. Units 01–02 build that toolbox.</p>
+
+    <h2><span class="lv core">CORE</span>How you are examined</h2>
+    <table>
+      <tr><th>Part</th><th>Weight</th><th>Content</th></tr>
+      <tr><td>Written test</td><td>30%</td><td>3 hours, 3 exercises: satellite TLC, GNSS, spaceborne radar</td></tr>
+      <tr><td><b>Oral test</b></td><td><b>70%</b></td><td>open questions on how payloads and global systems <b>work</b>, their <b>performance</b>, their <b>processing</b></td></tr>
+      <tr><td>“In itinere” tests</td><td>—</td><td>every other week; all ≥ 3.33/10 replaces the written test (valid until Sept 2026, not for Oct/Nov 2026)</td></tr>
+    </table>
+
+    <h2><span class="lv adv">HISTORY</span>From Sputnik to mega-constellations</h2>
+    <ul>
+      <li><b>Oct 1957</b> · Sputnik 1 (85 kg) transmits on 20.005 and 40.002 MHz.</li>
+      <li><b>Dec 1958</b> · SCORE (ARPA, 60 kg) is the first satellite built to relay communications: it broadcast Eisenhower's Christmas message, then the batteries died after about 8 hours of operation.</li>
+      <li><b>Aug 2024</b> · 6 350 Starlink satellites in orbit (a V2 weighs ≈ 800 kg).</li>
+      <li><b>March 2025</b> · 14 904 satellites in orbit, +31.5% since June 2023; ~57% of everything ever launched went up in the last 63 months.</li>
+    </ul>
+    <table>
+      <tr><th>Purpose (≈ 4 550 satellites)</th><th>Share</th></tr>
+      <tr><td>Communications</td><td>63%</td></tr><tr><td>Earth observation</td><td>22.1%</td></tr><tr><td>Technology development</td><td>7.8%</td></tr>
+      <tr><td>Navigation / positioning</td><td>3.6%</td></tr><tr><td>Space science</td><td>2.3%</td></tr>
+    </table>
+
+    <x-mcq id="u01-1a" answer="b" lvl="Basic">A synthetic aperture radar on a satellite belongs to which payload family?
+      <opt>Telecommunication</opt><opt>Earth observation, active</opt><opt>Earth observation, passive</opt><opt>GNSS</opt>
+      <why>A radar sends its own RF signal and receives the echo reflected by the surface, so it is an <i>active</i> Earth-observation sensor. Radiometers and cameras only receive natural emission or reflected sunlight (passive).</why></x-mcq>
+    <x-mcq id="u01-1b" answer="c" lvl="Basic">Which part of the exam weighs the most?
+      <opt>Written test</opt><opt>In itinere tests</opt><opt>Oral test</opt>
+      <why>The oral test is 70% of the final score and asks about operation, performance and processing — explaining <i>why</i> is what counts.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Orbits, coverage & link geometry" data-short="Orbits & coverage" data-badge="MATH" data-time="25 min" data-level="Beginner"
+  data-sub="How altitude sets the visible area, the antenna directivity needed, the delay, the speed and the time a satellite stays in view.">
+  <div class="stage" data-widget="orbit"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>In 1945 Arthur C. Clarke noticed that an orbit of radius 42 000 km has a period of exactly 24 h. A satellite there hangs still in the sky and can relay signals across a whole hemisphere — three of them cover the world. How high you fly decides almost everything else in the link.</p></div>
+    <div class="s-key">Coverage is a spherical cap: A% = 50/(1 + R/d) — it grows with altitude but never exceeds 50%, while path loss and delay keep growing.</div>
+    <ul class="s-learn"><li>Derive the coverage formula from the spherical cap</li><li>Compute directivity, delay, velocity and period from d/r</li><li>Compare GEO, MEO and LEO</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The higher you fly, the more you see</h2>
+    <p>From altitude \(d\) the satellite sees the region of the Earth inside the cone tangent to the sphere: a <b>spherical cap</b>. Drag the altitude in the widget: at GEO the cap is almost half the planet, at 800 km it is a small disc.</p>
+    <x-steps title="Deriving the coverage formula" delay="2">
+      <step>Tangent geometry: \(\cos\theta = \dfrac{R}{d+R}\), with \(\theta\) the Earth-centre half-angle of the cap.</step>
+      <step>Area of a spherical cap: \(\text{Area} = 2\pi R^2(1-\cos\theta) = 2\pi R^2\dfrac{d}{d+R}\).</step>
+      <step>Divide by the Earth's area \(4\pi R^2\): \(A\% = 50\%\,\dfrac{d}{d+R} = \dfrac{50\%}{1+R/d}\).</step>
+      <step>Limits: \(d\to\infty\) gives 50%, \(d=R\) gives 25%, \(d\to 0\) gives 0%.</step>
+    </x-steps>
+    <x-f name="Coverage of a satellite at altitude d" tag="RESULT">
+      \h{A}{A\%} = \frac{50\%}{1+\h{R}{R}/\h{d}{d}}
+      <note>GEO (d = 35 786 km, d/R = 5.617): 42.44%. MEO/GNSS (20 000 km): 37.92%. LEO (800 km): 5.58%.</note>
+    </x-f>
+
+    <h2><span class="lv core">CORE</span>Directivity, delay, speed, time in view</h2>
+    <p>Seen from the satellite the Earth subtends a half-angle \(\alpha\) with \(\sin\alpha = r/(r+d)\). The slides use \(\Omega = 4\pi\sin^2\alpha\), which gives a very compact directivity for an antenna that just covers the Earth:</p>
+    <x-f name="Earth-coverage directivity" tag="RESULT">
+      \h{Om}{\Omega} = \frac{4\pi}{(1+\h{d}{d}/\h{R}{r})^2},\qquad \h{D}{D}=\frac{4\pi}{\h{Om}{\Omega}}=\left(1+\frac{\h{d}{d}}{\h{R}{r}}\right)^2
+      <note>GEO: D = 6.617² ≈ 43.8 (≈ 16.4 dBi). The Earth seen from GEO is about 17° wide.</note>
+    </x-f>
+    <x-f name="Speed, period and time in footprint" tag="RESULT">
+      v\approx\frac{7.914}{\sqrt{1+d/r}}\ \text{km/s},\quad T\approx 1.405\,(1+d/r)^{3/2}\ \text{h},\quad \Delta T_{max}=\frac{\arccos\!\big(1/(1+d/r)\big)}{2.2354\,(1+d/r)^{-3/2}-0.1309\cos(\text{inc})}\ \text{h}
+      <note>θ = arccos(1/(1+d/r)) is the footprint semi-angle; the denominator is the satellite's angular speed minus the Earth's (rad/h, halved). For GEO at inc = 0 the denominator vanishes: the satellite never leaves.</note>
+    </x-f>
+    <table>
+      <tr><th>Orbit</th><th>d (km)</th><th>d/r</th><th>Coverage</th><th>D</th><th>2d/c (s)</th><th>v (km/s)</th><th>T (h)</th><th>ΔT<sub>max</sub> (h)</th></tr>
+      <tr><td><b>GEO</b></td><td>35 786</td><td>5.617</td><td>42.44%</td><td>43.78</td><td>0.2386</td><td>3.077</td><td>23.92</td><td>∞</td></tr>
+      <tr><td>MEO (GNSS)</td><td>20 000</td><td>3.139</td><td>37.92%</td><td>17.13</td><td>0.1333</td><td>3.890</td><td>11.83</td><td>9.86</td></tr>
+      <tr><td>Low MEO</td><td>2 000</td><td>0.314</td><td>11.95%</td><td>1.726</td><td>0.0133</td><td>6.904</td><td>2.12</td><td>0.52</td></tr>
+      <tr><td>High LEO</td><td>1 000</td><td>0.157</td><td>6.78%</td><td>1.339</td><td>0.0067</td><td>7.358</td><td>1.75</td><td>0.32</td></tr>
+      <tr><td>Med. LEO</td><td>800</td><td>0.126</td><td>5.58%</td><td>1.267</td><td>0.0053</td><td>7.460</td><td>1.68</td><td>0.27</td></tr>
+      <tr><td>Low LEO</td><td>500</td><td>0.079</td><td>3.64%</td><td>1.163</td><td>0.0033</td><td>7.621</td><td>1.57</td><td>0.21</td></tr>
+    </table>
+
+    <h2><span class="lv adv">ADVANCED</span>The price of altitude</h2>
+    <p>Going higher buys coverage with diminishing returns (it saturates at 50%), while the free-space attenuation 4πd² grows with d² and the round-trip delay 2d/c grows linearly — 0.24 s at GEO, a problem for interactive internet (module 06, last lesson). LEO satellites need far less power but cross the sky in minutes, so you need many of them and antennas that track.</p>
+
+    <x-ex id="u01-2a" ans="42.44" tol="0.05" lvl="Basic">Coverage (in %) of a GEO satellite, d = 35 786 km, R = 6 371 km?
+      <hint>A% = 50/(1 + R/d).</hint><sol>R/d = 6371/35786 = 0.1780 → A = 50/1.1780 = <b>42.44%</b>.</sol></x-ex>
+    <x-ex id="u01-2b" ans="17.13" tol="0.05" lvl="Basic">Directivity D needed to just cover the Earth from MEO, d = 20 000 km (r = 6 371 km)?
+      <hint>D = (1 + d/r)².</hint><sol>d/r = 3.139 → D = 4.139² = <b>17.13</b> (≈ 12.3 dBi).</sol></x-ex>
+    <x-ex id="u01-2c" ans="238.7" tol="0.5" lvl="Basic">Round-trip delay 2d/c from GEO at nadir, in milliseconds?
+      <hint>c = 299 792 km/s.</hint><sol>2 × 35 786 / 299 792 = 0.2387 s ≈ <b>238.7 ms</b> (the slide table: 0.2386 s).</sol></x-ex>
+    <x-think>Why can coverage never exceed 50% even from an infinitely high orbit? Explain with the tangent cone.</x-think>
+  </div>
+</section>

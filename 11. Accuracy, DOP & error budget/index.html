@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Accuracy, DOP &amp; error budget · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="11. Accuracy, DOP &amp; error budget · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="11" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>11. Accuracy, DOP &amp; error budget</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="DOP & accuracy measures" data-short="DOP & accuracy" data-badge="EXPLORE" data-time="35 min" data-level="Intermediate"
+  data-sub="How satellite geometry amplifies the range error, and how accuracy is quoted as RMS, CEP, 2DRMS or SEP.">
+  <div class="stage" data-widget="skyplot"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A hawk locates a sound with two ears; if both ears point almost the same way, a tiny timing error becomes a big error in direction. Spread the “ears” around the sky and the uncertainty shrinks. DOP is exactly that amplification factor.</p></div>
+    <div class="s-key">cov(δx) = σ²<sub>UERE</sub>(HᵀH)⁻¹; position error = PDOP × UERE. Low DOP = satellites spread across the sky.</div>
+    <ul class="s-learn"><li>Derive the DOP from H</li><li>Distinguish GDOP, PDOP, HDOP, VDOP, TDOP</li><li>Turn σ into probabilities (1-D, 2-D)</li><li>Convert between CEP, 2DRMS, SEP…</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>UERE × DOP</h2>
+    <div class="formula" data-name="Error propagation through the geometry"><div class="f-head"><span class="t">RESULT</span>Error propagation through the geometry<span class="hint">hover the symbols ↓</span></div><div class="tex">\delta\mathbf x=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\delta\boldsymbol\rho,\qquad E[\delta\boldsymbol\rho\,\delta\boldsymbol\rho^T]=\h{sU}{\sigma_{UERE}}^2\mathbf I\;\Rightarrow\;\mathrm{cov}(\delta\mathbf x)=\h{sU}{\sigma_{UERE}}^2(\mathbf H^T\mathbf H)^{-1}=\h{sU}{\sigma_{UERE}}^2[D_{ij}]</div><div class="f-note">UERE (User Equivalent Range Error): the random pseudorange error. DOP: its amplification by the instantaneous geometry. Both vary in time → accuracy is described statistically.</div></div>
+    <table>
+      <tr><th>DOP</th><th>Definition</th><th>Scales</th></tr>
+      <tr><td>GDOP</td><td>√(D₁₁ + D₂₂ + D₃₃ + D₄₄)</td><td>position + time</td></tr>
+      <tr><td>PDOP</td><td>√(D₁₁ + D₂₂ + D₃₃)</td><td>3-D position</td></tr>
+      <tr><td>HDOP</td><td>√(D₁₁ + D₂₂)</td><td>horizontal (east, north)</td></tr>
+      <tr><td>VDOP</td><td>√D₃₃</td><td>vertical</td></tr>
+      <tr><td>TDOP</td><td>√D₄₄ / c</td><td>time</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>From σ to probabilities</h2>
+    <ul>
+      <li><b>1-D, fixed geometry</b>: σ<sub>z</sub> = VDOP·σ<sub>UERE</sub>, Gaussian → 68% within 1σ, 95% within 2σ. Variable geometry: average over the DOP distribution, P(|δz| &lt; z) = Σ p<sub>VDOP</sub>(x)·erf(z/(√2 x σ<sub>UERE</sub>)).</li>
+      <li><b>2-D</b>: bivariate Gaussian with error ellipses; P(inside the mσ ellipse) = 1 − e<sup>−m²/2</sup> → 0.39 (1σ), 0.86 (2σ). drms = √(σ<sub>x</sub>² + σ<sub>y</sub>²) = HDOP·σ<sub>UERE</sub>; P(within drms) 0.63–0.69, P(within 2drms) 0.95–0.98.</li>
+      <li><b>Availability</b>: % of time the service meets the requirement (e.g. PDOP &lt; 6), on a 5° grid every 5 min over 12 h; depends on the mask angle and on how many satellites (21–24) work.</li>
+    </ul>
+    <table>
+      <tr><th>From ↓ / To →</th><th>RMS vert.</th><th>CEP</th><th>RMS hor.</th><th>R95 hor.</th><th>2DRMS</th><th>RMS 3-D</th><th>SEP</th></tr>
+      <tr><td>RMS (vertical)</td><td>1</td><td>0.44</td><td>0.53</td><td>0.91</td><td>1.1</td><td>1.1</td><td>0.88</td></tr>
+      <tr><td>CEP</td><td>2.27</td><td>1</td><td>1.2</td><td>2.1</td><td>2.4</td><td>2.5</td><td>2.0</td></tr>
+      <tr><td>RMS (horizontal)</td><td>1.87</td><td>0.83</td><td>1</td><td>1.7</td><td>2</td><td>2.1</td><td>1.7</td></tr>
+      <tr><td>R95 (horizontal)</td><td>1.10</td><td>0.48</td><td>0.59</td><td>1</td><td>1.2</td><td>1.2</td><td>0.96</td></tr>
+      <tr><td>2DRMS</td><td>0.91</td><td>0.42</td><td>0.5</td><td>0.83</td><td>1</td><td>1.1</td><td>0.85</td></tr>
+      <tr><td>RMS (3-D)</td><td>0.91</td><td>0.4</td><td>0.48</td><td>0.83</td><td>0.91</td><td>1</td><td>0.79</td></tr>
+      <tr><td>SEP</td><td>1.14</td><td>0.5</td><td>0.59</td><td>1.04</td><td>1.18</td><td>1.27</td><td>1</td></tr>
+    </table>
+    <p><b>CEP</b>: radius containing 50% of horizontal errors; <b>SEP</b>: its 3-D equivalent; <b>2drms</b>: ≈ 95% horizontal; <b>RMS</b>: one σ (≈ 68%).</p>
+    <div class="ex" id="u04-3a" data-ans="32" data-tol="0.5"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">VDOP = 2, σ<sub>UERE</sub> = 8 m. Vertical error not exceeded 95% of the time (m)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>95% ↔ 2σ in 1-D.</details><details><summary>Full solution</summary>2 · VDOP · UERE = 2 · 2 · 8 = <b>32 m</b>.</details></div>
+    <div class="ex" id="u04-3b" data-ans="42" data-tol="1"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">A receiver is specified at 100 m 2DRMS. Equivalent CEP (m)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Row 2DRMS, column CEP: 0.42.</details><details><summary>Full solution</summary>100 × 0.42 = <b>42 m</b>.</details></div>
+    <div class="ex mcq" id="u04-3c" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">Raising the mask angle from 5° to 15° usually…</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>lowers both the atmospheric error and the DOP</span></button><button class="mcq-o" data-k="b"><i>B</i><span>lowers the atmospheric error but raises the DOP</span></button><button class="mcq-o" data-k="c"><i>C</i><span>has no effect on DOP</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Low satellites carry the largest tropo/iono delays but also give the best geometry (they spread the lines of sight). Removing them is a trade-off — try it in the sky plot.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Error budget & navigation performance" data-short="Error budget" data-badge="EXPLORE" data-time="25 min" data-level="Intermediate"
+  data-sub="Where the GPS range error comes from in each service, and how accuracy, integrity, continuity and availability define navigation performance.">
+  <div class="stage" data-widget="budget"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A bee colony splits the work: foragers broadcast, the court keeps everything synchronised, workers act independently. The error budget splits the range error the same way — the space and control segments (URE) and the user equipment (UEE).</p></div>
+    <div class="s-key">UERE = URE + UEE, summed as root-sum-square of independent 1σ terms: ≈ 6.6 m PPS, 33.3 m SPS with SA, 8.0 m without SA, 3.3 m with LADGPS.</div>
+    <ul class="s-learn"><li>List the error sources by segment</li><li>Compute the UERE by RSS</li><li>Define accuracy, integrity, continuity, availability</li><li>Know the two ways to reduce the error</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The budget</h2>
+    <table>
+      <tr><th>Segment</th><th>Source (1σ, m)</th><th>PPS</th><th>SPS + SA</th><th>SPS no SA</th><th>SA + LADGPS</th></tr>
+      <tr><td>Space</td><td>clock stability</td><td>3.0</td><td>3.0</td><td>3.0</td><td>0</td></tr>
+      <tr><td>Space</td><td>perturbation predictability</td><td>1.0</td><td>1.0</td><td>1.0</td><td>0</td></tr>
+      <tr><td>Space</td><td>selective availability</td><td>0</td><td>32.3</td><td>0</td><td>0</td></tr>
+      <tr><td>Space</td><td>other (thermal radiation…)</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0</td></tr>
+      <tr><td>Control</td><td>ephemeris prediction</td><td>4.2</td><td>4.2</td><td>4.2</td><td>0</td></tr>
+      <tr><td>Control</td><td>other</td><td>0.9</td><td>0.9</td><td>0.9</td><td>0</td></tr>
+      <tr><td>User</td><td>ionospheric delay</td><td>2.3</td><td>5.0</td><td>5.0</td><td>0</td></tr>
+      <tr><td>User</td><td>tropospheric delay</td><td>2.0</td><td>1.5</td><td>1.5</td><td>0</td></tr>
+      <tr><td>User</td><td>receiver noise & resolution</td><td>1.5</td><td>1.5</td><td>1.5</td><td>1.5</td></tr>
+      <tr><td>User</td><td>multipath</td><td>1.2</td><td>2.5</td><td>2.5</td><td>2.5</td></tr>
+      <tr><td>User</td><td>other (interchannel)</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td colspan="2"><b>UERE (slides)</b></td><td><b>6.6</b></td><td><b>33.3</b></td><td><b>8.0</b></td><td><b>3.3</b></td></tr>
+    </table>
+    <div class="formula" data-name="Root-sum-square"><div class="f-head"><span class="t">RULE</span>Root-sum-square<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{sU}{\sigma_{UERE}}=\sqrt{\textstyle\sum_k \sigma_k^2},\qquad \text{3-D error}\approx \mathrm{PDOP}\cdot\h{sU}{\sigma_{UERE}}</div><div class="f-note">Independent errors add in variance; the largest term dominates. PPS uses dual frequency, so its ionospheric term is smaller.</div></div>
+    <h2><span class="lv core">CORE</span>Required Navigation Performance</h2>
+    <table>
+      <tr><th>Parameter</th><th>Definition</th></tr>
+      <tr><td><b>Accuracy</b></td><td>statistics of estimated − true PVT with no failure; typically the 95% error</td></tr>
+      <tr><td><b>Integrity</b></td><td>ability to alert the user in time: probability that the error exceeds the <b>Alarm Limit</b> without an alarm within the <b>Time To Alarm</b></td></tr>
+      <tr><td><b>Continuity</b></td><td>probability that accuracy and integrity hold for the next X s, given they hold now</td></tr>
+      <tr><td><b>Availability</b></td><td>% of time accuracy and integrity requirements are met</td></tr>
+    </table>
+    <p>Requirements range from &lt; 10 cm (geodesy, CAT 3 landing) to &gt; 500 m (fleet management); TTA from 1 s to &gt; 60 s.</p>
+    <ul>
+      <li><b>Reduce σ<sub>UERE</sub></b>: differential GNSS — estimate each pseudorange error and subtract it before solving.</li>
+      <li><b>Reduce DOP</b>: add ranging sources — more MEO satellites, GEO satellites, pseudolites (also useful in urban canyons).</li>
+    </ul>
+    <div class="ex" id="u04-4a" data-ans="8.04" data-tol="0.03"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">RSS of the “SPS without SA” column (m)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Square, sum, square root: 9 + 1 + 0.25 + 17.64 + 0.81 + 25 + 2.25 + 2.25 + 6.25 + 0.25.</details><details><summary>Full solution</summary>√64.7 = <b>8.04 m</b> — the slide's 8.0 m. Adding SA (32.3 m) gives √(64.7 + 1043.3) = 33.3 m.</details></div>
+    <div class="ex mcq" id="u04-4b" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Which property is about warning the user in time?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Accuracy</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Continuity</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Integrity</span></button><button class="mcq-o" data-k="d"><i>D</i><span>Availability</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Integrity = the ability to raise an alarm within the Time To Alarm when the error exceeds the Alarm Limit.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

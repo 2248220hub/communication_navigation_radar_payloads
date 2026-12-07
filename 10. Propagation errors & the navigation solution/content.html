@@ -1,0 +1,86 @@
+<!-- Module 10 · Propagation errors & the navigation solution — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="Atmospheric & propagation errors" data-short="Atmospheric errors" data-badge="MATH" data-time="30 min" data-level="Intermediate"
+  data-sub="Why the ionosphere and the troposphere lengthen the measured range, how single-frequency users model it, and how two frequencies cancel it.">
+  <div class="stage" data-widget="iono"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Sound in the ocean bends and slows as temperature layers change the “index” of the water, so a dolphin's click takes a slightly longer, curved path. GNSS signals do the same in the atmosphere — and the ionosphere does it differently at each frequency, which is exactly what lets two frequencies cancel it.</p></div>
+    <div class="s-key">ΔS = ∫(n − 1) dl. The ionosphere is dispersive (40.3·STEC/f²: code delayed, phase advanced); the troposphere is not. Dual-frequency users remove the ionosphere; single-frequency users use the Klobuchar model.</div>
+    <ul class="s-learn"><li>Write the extra path ΔS</li><li>Compute the ionospheric delay from TEC and elevation</li><li>Describe the Klobuchar model</li><li>Form the iono-free combination</li><li>Explain the mask-angle trade-off</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Extra optical path</h2>
+    <x-f name="Propagation error" tag="DEFINITION">
+      \h{dS}{\Delta S}=S_{meas}-S_{true}=\int_A^B n\,dl-\int_A^B dl=\int_A^B(\h{n}{n}-1)\,dl
+      <note>Outside vacuum the signal travels at v = c/n; multiplying the delay by c turns every bit of extra “optical path” into range error.</note>
+    </x-f>
+    <table>
+      <tr><th>Layer</th><th>Height</th><th>Cause</th><th>Behaviour</th></tr>
+      <tr><td>Ionosphere</td><td>≈ 70–1000 km</td><td>free electrons (density n<sub>e</sub>)</td><td><b>dispersive</b>: depends on f</td></tr>
+      <tr><td>Troposphere</td><td>&lt; 40 km dry, &lt; 10 km wet</td><td>neutral gas, water vapour, aerosols</td><td>non-dispersive at L-band</td></tr>
+      <tr><td>Local</td><td>around the user</td><td>multipath, shadowing (canyons, indoors)</td><td>site-dependent</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Ionosphere: group delay and phase advance</h2>
+    <x-f name="Ionospheric refractive indices and delay" tag="LAW">
+      n_p=1-\frac{40.3\,n_e}{\h{f}{f}^2},\qquad n_g=1+\frac{40.3\,n_e}{\h{f}{f}^2},\qquad \Delta S_{iono}=\pm\frac{40.3}{\h{f}{f}^2}\,\h{STEC}{\mathrm{STEC}}
+      <note>+ for the code (group, envelope), − for the carrier (phase): same size, opposite sign. 1 TECU = 10¹⁶ el/m² gives 0.16 m at L1.</note>
+    </x-f>
+    <x-f name="Slant TEC and obliquity" tag="MODEL">
+      \mathrm{STEC}=\h{Fo}{F}\cdot\mathrm{VTEC},\qquad \h{Fo}{F}=\left[1-\left(\frac{R_e\cos \h{El}{E}}{R_e+h_I}\right)^2\right]^{-1/2}
+      <note>h<sub>I</sub> = height of maximum electron density: 350 km (single-layer model), 400 km (WAAS). STEC depends on solar flux, magnetic activity, season, time of day, location and direction.</note>
+    </x-f>
+    <ul>
+      <li><b>Klobuchar</b> (single-frequency, mid-1970s): single layer at 350 km, delay at the ionospheric pierce point. Night: constant 5 ns; day: a cosine peaking at 14 h local time, amplitude and period as 3rd-degree polynomials of geomagnetic latitude → <b>8 coefficients</b> (α<sub>n</sub>, β<sub>n</sub>) broadcast in the nav message. Scaled by (f<sub>L1</sub>/f)² for L2, GLONASS, Galileo.</li>
+      <li><b>Dual frequency</b>: two pseudoranges, two unknowns (r + cδt and STEC).</li>
+    </ul>
+    <x-f name="Iono-free combination" tag="RESULT">
+      \rho_{IF}=\frac{f_{L1}^2\,\rho_{L1}-f_{L2}^2\,\rho_{L2}}{f_{L1}^2-f_{L2}^2}=2.546\,\rho_{L1}-1.546\,\rho_{L2}=r+c\,\delta t_u
+      <note>The ionosphere cancels exactly (to first order); the price is a noisier combination, since noise is multiplied by the coefficients.</note>
+    </x-f>
+    <h2><span class="lv adv">ADVANCED</span>Troposphere and the mask angle</h2>
+    <ul>
+      <li>ΔS<sub>tropo</sub> = 10⁻⁶∫N ds, N = N<sub>d</sub> + N<sub>w</sub>; dry N<sub>d,0</sub> = a₁p₀/T₀ (a₁ = 77.624 K/mbar) up to ≈ 40 km, wet N<sub>w,0</sub> = a₂e₀/T₀ + a₃e₀/T₀² up to ≈ 10 km, each decaying as ((h<sub>x</sub> − h)/h<sub>x</sub>)⁴.</li>
+      <li>Low satellites cross more atmosphere. A <b>mask angle</b> discards them: less delay, but fewer satellites and higher DOP — a trade-off.</li>
+      <li><b>Multipath</b>: mitigated by good receivers, choke-ring antennas and cancellation schemes.</li>
+    </ul>
+    <x-ex id="u04-1a" ans="1.62" tol="0.01" lvl="Basic">Vertical TEC = 10 TECU, satellite at zenith. L1 code delay in metres?
+      <hint>40.3 × 10¹⁷ / f<sub>L1</sub>², f<sub>L1</sub> = 1575.42 MHz.</hint><sol>4.03×10¹⁸ / 2.482×10¹⁸ = <b>1.62 m</b> (L2: 2.67 m).</sol></x-ex>
+    <x-ex id="u04-1b" ans="3.14" tol="0.01" lvl="Intermediate">Obliquity factor F at elevation 0° with h<sub>I</sub> = 350 km (R<sub>e</sub> = 6378 km)?
+      <hint>R<sub>e</sub>/(R<sub>e</sub> + h<sub>I</sub>) = 0.948.</hint><sol>1 − 0.948² = 0.1013 → F = 1/√0.1013 = <b>3.14</b>: three times the zenith delay.</sol></x-ex>
+    <x-ex id="u04-1c" ans="2.546" tol="0.002" lvl="Intermediate">Coefficient multiplying ρ<sub>L1</sub> in the iono-free combination?
+      <hint>f<sub>L1</sub>²/(f<sub>L1</sub>² − f<sub>L2</sub>²).</hint><sol>2.4820/(2.4820 − 1.5070) = <b>2.546</b>; the L2 coefficient is 1.546.</sol></x-ex>
+  </div>
+</section>
+
+<section class="lesson" data-title="The navigation solution: iterative least squares" data-short="Navigation solution" data-badge="ALGORITHM" data-time="30 min" data-level="Intermediate"
+  data-sub="How the receiver solves N ≥ 4 nonlinear pseudorange equations by linearising around a guess and iterating.">
+  <div class="stage" data-widget="lsq"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A desert ant heading home runs roughly toward the nest, then refines its path in shorter and shorter loops. Gauss-Newton does the same: a rough first step from the centre of the Earth, then smaller corrections, converging in a few iterations.</p></div>
+    <div class="s-key">Linearise ρⱼ around (û, t̂ᵤ): H Δx = Δρ, with H rows [aₓⱼ a_yⱼ a_zⱼ 1] (direction cosines). N = 4: Δx = H⁻¹Δρ; N &gt; 4: Δx = (HᵀH)⁻¹HᵀΔρ. Repeat until ‖Δx‖ is small.</div>
+    <ul class="s-learn"><li>Linearise the pseudorange equations</li><li>Build the geometry matrix H</li><li>Run the iteration from the Earth's centre</li><li>Use the pseudoinverse when N &gt; 4</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Linearise around a guess</h2>
+    <x-f name="Taylor expansion of the pseudorange" tag="DERIVATION">
+      \rho_j\approx\hat\rho_j+\frac{\partial r_j}{\partial\hat x_u}\Delta x_u+\frac{\partial r_j}{\partial\hat y_u}\Delta y_u+\frac{\partial r_j}{\partial\hat z_u}\Delta z_u+c\,\Delta t_u
+      <note>u = û + Δu, t<sub>u</sub> = t̂<sub>u</sub> + Δt<sub>u</sub>. The derivatives are minus the direction cosines a<sub>xj</sub> = (x<sub>j</sub> − x̂<sub>u</sub>)/r̂<sub>j</sub> of the line of sight from the guess to satellite j.</note>
+    </x-f>
+    <x-f name="Linear system and its solution" tag="RESULT">
+      \h{H}{\mathbf H}\,\Delta\mathbf x=\Delta\boldsymbol\rho,\qquad \h{H}{\mathbf H}=\begin{bmatrix}a_{x1}&a_{y1}&a_{z1}&1\\ \vdots&&&\vdots\\ a_{xN}&a_{yN}&a_{zN}&1\end{bmatrix},\qquad \Delta\mathbf x=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\Delta\boldsymbol\rho
+      <note>With exactly 4 satellites this is H⁻¹Δρ; with more, the pseudoinverse gives the least-squares solution and averages the noise.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>The iteration</h2>
+    <x-steps title="Iterative navigation solution" delay="2">
+      <step>Initial guess: the <b>centre of the Earth</b>, û = [0, 0, 0], t̂<sub>u</sub> = 0.</step>
+      <step>Compute the predicted pseudoranges ρ̂<sub>j</sub> = ‖s<sub>j</sub> − û‖ + c t̂<sub>u</sub> and the residuals Δρ<sub>j</sub> (sign matched with H).</step>
+      <step>Build H from the direction cosines at the current guess.</step>
+      <step>Solve for Δx (inverse or pseudoinverse); update û and t̂<sub>u</sub>.</step>
+      <step>Stop when ‖Δx‖ is below the accuracy threshold, or after a maximum number of iterations.</step>
+    </x-steps>
+    <x-mcq id="u04-2a" answer="a" lvl="Intermediate">What is the 4th column of H, full of ones?
+      <opt>The derivative of the pseudorange with respect to c·δt<sub>u</sub></opt><opt>The satellite clock correction</opt><opt>A normalisation of the direction cosines</opt>
+      <why>ρⱼ contains + cδt<sub>u</sub> with coefficient 1 for every satellite: the receiver clock bias is common to all measurements.</why></x-mcq>
+    <x-think>In the widget, increase the noise and compare the final error with 4 and with all satellites. Why does the pseudoinverse help?</x-think>
+  </div>
+</section>

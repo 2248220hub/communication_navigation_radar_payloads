@@ -1,0 +1,197 @@
+<!-- Module 13 · Radar equation & detection — from Prof. P. Lombardo, Satellite Payloads, Part 3 (Radar) -->
+
+<section class="lesson" data-title="The radar equation: why echoes are so weak" data-short="Radar equation" data-badge="MATH" data-time="30 min" data-level="Beginner"
+  data-sub="How scattering returns energy to the radar, why the echo falls as 1/R⁴, and what that means for SNR from 100 m to 400 km.">
+  <div class="stage" data-widget="r4"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A bat's call travels out to the insect and back, so it spreads twice: 1/R² × 1/R² = 1/R⁴. That is why bats shout at over 120 dB, and why a radar that listens to echoes needs far more than a communication link that listens to a beacon.</p></div>
+    <div class="s-key">P<sub>r</sub> = P<sub>t</sub>G<sub>t</sub>A<sub>er</sub>σ / ((4π)²R⁴L): two-way spreading. In the slide example SNR = 127 dB at 100 m and −17 dB at 400 km (−40 dB per decade).</div>
+    <ul class="s-learn"><li>Explain scattering and RCS</li><li>Write the radar equation and compare it with a one-way link</li><li>Compute thermal noise kT₀BF</li><li>Read the slide SNR table</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Echoes from scattering</h2>
+    <p><b>RaDaR</b> = Radio Detection And Ranging. The incident field induces currents on the target surface; they re-radiate in all directions, and part of that energy comes back (<b>back-scattering</b>). The <b>radar cross section</b> σ [m²] says how well a target collects power and re-radiates it toward the receiver.</p>
+    <x-f name="Radar equation vs one-way link" tag="LAW">
+      \h{Pr}{P_r}=\frac{\h{Pt}{P_t}\h{Gt}{G_t}}{4\pi \h{R}{R}^2}\cdot\h{rcs}{\sigma}\cdot\frac{1}{4\pi \h{R}{R}^2}\cdot\frac{\h{Aer}{A_{er}}}{\h{L}{L}}=\frac{\h{Pt}{P_t}\h{Gt}{G_t}\h{Aer}{A_{er}}\h{rcs}{\sigma}}{(4\pi)^2\h{R}{R}^4\h{L}{L}}\qquad\text{vs}\qquad P_r=\frac{P_tG_tA_{er}}{4\pi R^2L}
+      <note>First factor: power density at the target; σ: re-radiated power; second 1/(4πR²): spreading back; A<sub>er</sub>: receive aperture. The R⁴ makes radar far more demanding than a link.</note>
+    </x-f>
+    <table>
+      <tr><th>R</th><th>Comm: P<sub>t</sub>/R² (W/m²)</th><th>Radar: P<sub>t</sub>σ/(4πR⁴) (W/m²)</th></tr>
+      <tr><td>100 km</td><td>10⁻⁶</td><td>7.96×10⁻¹⁸</td></tr>
+      <tr><td>500 km</td><td>4×10⁻⁸</td><td>1.27×10⁻²⁰</td></tr>
+      <tr><td>1000 km</td><td>10⁻⁸</td><td>7.96×10⁻²²</td></tr>
+    </table>
+    <p>(P<sub>t</sub> = 10 kW, σ = 1 m².)</p>
+    <h2><span class="lv core">CORE</span>Noise and the slide link</h2>
+    <x-f name="Thermal noise power" tag="RESULT">
+      \h{Pn}{P_N}=\h{kB}{k}\h{T0}{T_0}\h{B}{B}\h{F}{F}\;\Rightarrow\;-204+60+5=-139\ \mathrm{dBW}\approx1.3\times10^{-14}\ \mathrm{W}
+      <note>B = 1 MHz (B ≈ 1/τ<sub>P</sub> for a rectangular pulse), F = 5 dB.</note>
+    </x-f>
+    <p>Slide example: P<sub>T</sub> = 32 kW (45 dBW), G = 35 dB, RCS = 10 dBsm, λ = 0.2 m, losses 10 dB → two-way attenuation 57 dB at 100 m.</p>
+    <table>
+      <tr><th>R</th><th>100 m</th><th>1 km</th><th>10 km</th><th>100 km</th><th>400 km</th></tr>
+      <tr><td>Extra attenuation</td><td>0 dB</td><td>40 dB</td><td>80 dB</td><td>120 dB</td><td>144 dB</td></tr>
+      <tr><td>P<sub>R</sub></td><td>−12 dBW (64 mW)</td><td>−52 dBW</td><td>−92 dBW (0.64 nW)</td><td>−132 dBW</td><td>−156 dBW (2.6×10⁻¹⁶ W)</td></tr>
+      <tr><td><b>SNR</b></td><td>127 dB</td><td>87 dB</td><td>47 dB</td><td>7 dB</td><td>−17 dB</td></tr>
+    </table>
+    <x-ex id="r13-1a" ans="-139" tol="0.5" lvl="Basic">Noise power in dBW for B = 1 MHz and F = 5 dB (kT₀ = −204 dBW/Hz)?
+      <hint>Add in dB: −204 + 10log(10⁶) + 5.</hint><sol>−204 + 60 + 5 = <b>−139 dBW</b> ≈ 1.3×10⁻¹⁴ W.</sol></x-ex>
+    <x-ex id="r13-1b" ans="144" tol="0.5" lvl="Basic">Extra two-way attenuation (dB) going from 100 m to 400 km?
+      <hint>40 log₁₀ of the range ratio.</hint><sol>40 log₁₀(4000) = <b>144 dB</b>.</sol></x-ex>
+    <x-mcq id="r13-1c" answer="b" lvl="Basic">Doubling the range of a radar target changes the received echo by…
+      <opt>−6 dB</opt><opt>−12 dB</opt><opt>−3 dB</opt>
+      <why>P<sub>r</sub> ∝ R⁻⁴ → 40 log₁₀2 = 12 dB. A one-way link would lose only 6 dB.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Pulsed radar, duplexer & blind range" data-short="Pulsed radar" data-badge="CONCEPT" data-time="15 min" data-level="Beginner"
+  data-sub="How one antenna transmits and receives, why the receiver is blind while transmitting, and the main radar configurations.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>You cannot hear a whisper while you are shouting. A radar's receiver is switched off while the transmitter fires, so targets closer than half a pulse length go unheard: the blind range.</p></div>
+    <div class="s-key">The receiver must cover 144 dB of dynamic range; TX→RX leakage (−25 to −30 dB) is still ≫ the echo, so the receiver is off for τ<sub>P</sub>: r<sub>B</sub> = cτ<sub>P</sub>/2.</div>
+    <ul class="s-learn"><li>Explain the duplexer</li><li>Compute the blind range</li><li>Compare pulsed and CW radar</li><li>Distinguish monostatic and bistatic</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>One antenna, two jobs</h2>
+    <ul>
+      <li>The receiver handles <b>144 dB</b> of dynamic range (100 m → 400 km): from the noise level, 10⁻¹⁴ W, up to ≈ 50 mW.</li>
+      <li>A <b>duplexer</b> (magic-T, circulator, T/R switch) lets one antenna transmit and receive. Leakage is still −25 to −30 dB: 30 kW/1000 = <b>30 W ≫ P<sub>R</sub></b>.</li>
+      <li>So the receiver is switched off while transmitting → <b>blind range</b> r<sub>B</sub> = cτ<sub>P</sub>/2 (1 µs → 150 m).</li>
+    </ul>
+    <table>
+      <tr><th>Type</th><th>Signal</th><th>Antennas</th><th>Gives</th></tr>
+      <tr><td>Pulsed</td><td>pulses</td><td>1 (TX/RX) or 2</td><td>detection and range</td></tr>
+      <tr><td>Continuous wave</td><td>pure tone or modulated carrier</td><td>2</td><td>detection; range only with modulation</td></tr>
+    </table>
+    <p><b>Monostatic</b>: TX and RX co-located (needs a duplexer). <b>Bistatic</b>: TX and RX apart; the measurement is the range sum R₁ + R₂.</p>
+    <x-ex id="r13-2a" ans="150" tol="1" lvl="Basic">Blind range (m) for τ<sub>P</sub> = 1 µs?
+      <hint>r<sub>B</sub> = cτ/2.</hint><sol>3×10⁸ × 10⁻⁶ / 2 = <b>150 m</b>.</sol></x-ex>
+    <x-mcq id="r13-2b" answer="a" lvl="Basic">Why can't the receiver simply stay on during transmission?
+      <opt>Even after the duplexer, ≈ 30 W leaks into it — enormously more than any echo — and would saturate or damage it</opt><opt>The antenna cannot receive and transmit at the same frequency</opt><opt>To save power</opt>
+      <why>TX–RX isolation is only 25–30 dB, so with 30 kW transmitted the leakage is tens of watts versus echoes of picowatts.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Radar detection: thresholds, P_FA and P_D" data-short="Detection" data-badge="EXPLORE" data-time="25 min" data-level="Intermediate"
+  data-sub="How the receiver decides, cell by cell, whether a target is there, and why a fixed false-alarm rate needs a fixed threshold above the noise.">
+  <div class="stage" data-widget="detect"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>An owl that pounces on every rustle wastes energy on leaves — false alarms. One that waits for a loud squeak goes hungry — missed detections. It sets its threshold from the background forest noise, not from how far away the mouse is.</p></div>
+    <div class="s-key">Neyman–Pearson: fix P<sub>FA</sub> (e.g. 10⁻⁶) with a threshold set on the noise level only, then maximise P<sub>D</sub>. P<sub>D</sub> = 0.9 needs SNR = 13.3 dB.</div>
+    <ul class="s-learn"><li>Fill the decision table</li><li>State the Neyman–Pearson criterion</li><li>Relate threshold and P<sub>FA</sub></li><li>Explain why far targets need more energy</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Two hypotheses, four outcomes</h2>
+    <table>
+      <tr><th></th><th>decide “absent” (env &lt; threshold)</th><th>decide “present” (env &gt; threshold)</th></tr>
+      <tr><td>H₀: target absent</td><td>correct, 1 − P<sub>FA</sub></td><td><b>false alarm</b>, P<sub>FA</sub></td></tr>
+      <tr><td>H₁: target present</td><td>missed, P<sub>M</sub> = 1 − P<sub>D</sub></td><td><b>detection</b>, P<sub>D</sub></td></tr>
+    </table>
+    <p>Both numbers matter: threshold = 0 gives P<sub>FA</sub> = P<sub>D</sub> = 1; a huge threshold gives both = 0.</p>
+    <h2><span class="lv core">CORE</span>Neyman–Pearson</h2>
+    <ul>
+      <li>Set the threshold so that P<sub>FA</sub> equals the maximum acceptable value, then maximise P<sub>D</sub>.</li>
+      <li>The threshold depends only on the <b>average noise level</b> → constant with range.</li>
+      <li>Slide example: P<sub>FA</sub> = 10⁻⁶ → threshold <b>6.6 dB</b> above the average noise level [10 log₁₀(−2 ln P<sub>FA</sub>) as written in the slide]; P<sub>D</sub> = 0.9 then needs <b>SNR = 13.3 dB</b>.</li>
+    </ul>
+    <x-f name="False-alarm probability (Gaussian noise → Rayleigh envelope)" tag="RESULT">
+      \h{Pfa}{P_{FA}}=\exp\!\left(-\frac{\h{Th}{T}^2}{2\sigma^2}\right)\;\Rightarrow\;\frac{T^2}{2\sigma^2}=-\ln P_{FA}=13.8\ (11.4\ \mathrm{dB})\ \text{for}\ 10^{-6}
+      <note>The widget measures the threshold against the noise <i>power</i> 2σ² (11.4 dB); the slide's 6.6 dB uses another reference for “average noise level” — check the definition used in class. Either way P<sub>D</sub> ≈ 0.91 at 13.3 dB, matching the slide.</note>
+    </x-f>
+    <p>With the slide link: at 10 km the echo is 47 dB above noise (no problem), at 100 km 7 dB (uncertain), at 400 km −17 dB (hidden). Increase the echo energy: <b>longer pulse τ<sub>P</sub></b> or a <b>train of N pulses</b> within the time-on-target.</p>
+    <x-ex id="r13-3a" ans="13.8" tol="0.1" lvl="Intermediate">T²/2σ² (linear) for P<sub>FA</sub> = 10⁻⁶?
+      <hint>−ln(10⁻⁶).</hint><sol>6 ln 10 = <b>13.8</b> (11.4 dB above the noise power).</sol></x-ex>
+    <x-mcq id="r13-3b" answer="c" lvl="Basic">Why is the detection threshold constant with range?
+      <opt>Because the target RCS is constant</opt><opt>Because the echo is constant</opt><opt>Because it is set from the noise level, which does not depend on range</opt>
+      <why>Neyman–Pearson fixes P<sub>FA</sub>, which depends only on the noise statistics — and receiver noise is the same in every range cell.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Measuring range, angle & Doppler" data-short="Range, angle, Doppler" data-badge="EXPLORE" data-time="30 min" data-level="Intermediate"
+  data-sub="What limits resolution and accuracy in range, angle and radial velocity, and how monopulse measures angle from a single pulse.">
+  <div class="stage" data-widget="monopulse"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Horseshoe bats use a long constant-frequency call and listen for the tiny Doppler flutter of an insect's wings. Longer listening means finer frequency resolution, Δf = 1/T<sub>obs</sub>.</p></div>
+    <div class="s-key">Resolution = minimum separation of two targets (ΔR = c/2B, Δφ = λ/L<sub>a</sub>, Δv = λ/2T<sub>obs</sub>); accuracy = noise-driven error, improving as 1/√(2E/N₀).</div>
+    <ul class="s-learn"><li>Distinguish resolution and accuracy</li><li>Compute angular and cross-range resolution</li><li>Compute Doppler and its resolution</li><li>Explain monopulse and split-gate tracking</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Three measurements</h2>
+    <table>
+      <tr><th>Quantity</th><th>Measurement</th><th>Resolution</th><th>Accuracy</th></tr>
+      <tr><td>Range</td><td>R = cΔt/2</td><td>ΔR = cτ<sub>P</sub>/2 = c/2B</td><td>σ<sub>R</sub> = c/(2B√(2E/N₀))</td></tr>
+      <tr><td>Angle</td><td>antenna pointing at detection</td><td>Δφ = θ<sub>a</sub> ≈ λ/L<sub>a</sub>; ΔR<sub>⊥</sub> = RΔφ</td><td>≈ θ<sub>3dB</sub>/√(2E/N₀) (monopulse)</td></tr>
+      <tr><td>Radial velocity</td><td>f<sub>d</sub> = 2v<sub>r</sub>/λ</td><td>Δf<sub>d</sub> = 1/T<sub>obs</sub>, Δv<sub>r</sub> = λ/2T<sub>obs</sub></td><td>σ<sub>fd</sub> = 1/(T<sub>obs</sub>√(2E/N₀))</td></tr>
+    </table>
+    <x-f name="Doppler shift" tag="LAW">
+      \h{fd}{f_d}=\frac{2\,\h{vr}{v_r}}{\h{lam}{\lambda}},\qquad \Delta f_d=\frac{1}{\h{To}{T_{obs}}},\qquad \Delta v_r=\frac{\h{lam}{\lambda}}{2\h{To}{T_{obs}}}
+      <note>Example: 200 m/s at 1.5 GHz (λ = 0.2 m) → f<sub>d</sub> = 2 kHz. T<sub>obs</sub> = 2.5 ms gives 0.4 kHz cells (10 cells).</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Beams and time on target</h2>
+    <ul>
+      <li>2-D air search: <b>fan beam</b>, narrow in azimuth, wide in elevation, often cosecant-squared G(θ) = G(θ<sub>a</sub>)·csc²θ/csc²θ<sub>a</sub>. 3-D: pencil beam scanning in elevation or stacked beams.</li>
+      <li>L<sub>a</sub> = 8 m at 1.5 GHz → Δφ = 25 mrad ≈ 1.4°: ΔR<sub>⊥</sub> = 250 m at 10 km but <b>10 km at 400 km</b>.</li>
+      <li><b>Time on target</b> ToT = φ<sub>a</sub>T<sub>a</sub>/2π: T<sub>a</sub> = 12 s → ≈ 48 ms; T<sub>a</sub> = 4 s → ≈ 16 ms.</li>
+      <li>Amplitude is measured too: SAR, ISAR, weather radar.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>Monopulse and tracking</h2>
+    <ul>
+      <li><b>Monopulse</b>: two overlapping squinted beams → Σ (sum) and Δ (difference) channels; the calibrated ratio Δ/Σ gives the angle off boresight from <b>one pulse</b> (Δ<sub>a</sub>, Δ<sub>e</sub> for azimuth and elevation). Conical scan is the older alternative.</li>
+      <li><b>Split-gate range tracker</b>: early gate (+) and late gate (−); subtract and integrate → zero on target.</li>
+      <li>AN/FPS-16 (NASA Wallops): C band 5480 MHz, 1 MW peak, 0.25–1 µs, PRF 341–1707 Hz, NF 11 dB, 500–400 000 m; angle accuracy &lt; 0.1 mrad and range &lt; 5 m at SNR ≥ 20 dB; C-band beacon transponder extends range and accuracy.</li>
+    </ul>
+    <x-ex id="r13-4a" ans="2" tol="0.01" lvl="Basic">Doppler shift (kHz) of a target at v<sub>r</sub> = 200 m/s for a 1.5 GHz radar?
+      <hint>λ = 0.2 m.</hint><sol>2 × 200 / 0.2 = 2000 Hz = <b>2 kHz</b>.</sol></x-ex>
+    <x-ex id="r13-4b" ans="10" tol="0.1" lvl="Basic">Cross-range resolution (km) at 400 km for a 25 mrad beam?
+      <hint>ΔR<sub>⊥</sub> = RΔφ.</hint><sol>400 km × 0.025 = <b>10 km</b>.</sol></x-ex>
+    <x-mcq id="r13-4c" answer="b" lvl="Intermediate">Which improves with SNR: resolution or accuracy?
+      <opt>Resolution</opt><opt>Accuracy</opt><opt>Both equally</opt>
+      <why>Resolution is set by bandwidth, aperture and observation time; accuracy is the noise-driven spread of one measurement, ∝ 1/√(2E/N₀).</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Pulse trains, PRF, ambiguities, horizon & clutter" data-short="PRF & clutter" data-badge="EXPLORE" data-time="30 min" data-level="Intermediate"
+  data-sub="How the pulse repetition frequency trades range against Doppler ambiguity, how far a radar can see, and why clutter matters.">
+  <div class="stage" data-widget="prf"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A sperm whale clicking too fast would hear the echo of click #1 after sending click #2 and couldn't tell which came back — range ambiguity. Clicking too slowly, it can't follow a fast squid — Doppler ambiguity. Choosing the PRF is that same balance.</p></div>
+    <div class="s-key">R<sub>na</sub> = c·PRT/2; Doppler is ambiguous if 2f<sub>d,max</sub> &gt; PRF. Low / medium / high PRF; radio horizon 4.122(√h<sub>A</sub> + √h<sub>T</sub>) km; clutter needs CFAR or Doppler cancellation.</div>
+    <ul class="s-learn"><li>Compute R<sub>na</sub> and the Doppler ambiguity</li><li>Classify low / medium / high PRF</li><li>Compute the radio horizon</li><li>Explain clutter, CFAR and sub-clutter visibility</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Ambiguities</h2>
+    <x-f name="Unambiguous range and Doppler" tag="RESULT">
+      \h{Rna}{R_{na}}=\frac{c\cdot \h{PRT}{PRT}}{2},\qquad \h{PRT}{PRT}>\frac{2R_{max}}{c}+\tau_P,\qquad \text{Doppler ambiguous if } 2f_{d,max}>\mathrm{PRF}
+      <note>R<sub>na</sub> = 400 km → PRT ≥ 2.67 ms (PRF 375 Hz). With ToT = 48 ms that is N = 18 pulses, +12.6 dB; with K = 60 compression: −17 + 17.8 + 12.6 = 13.4 dB at 400 km. But f<sub>d,max</sub> = 2 kHz vs PRF = 375 Hz → ambiguity ratio 10.67.</note>
+    </x-f>
+    <ul>
+      <li><b>Non-coherent</b> integration: sum |echo|², phase-independent, some loss. <b>Coherent</b>: sum amplitude and phase after Doppler compensation (filter bank) — needs a coherent radar.</li>
+      <li>With N pulses, azimuth = pointing of the strongest pulse, quantised to 1/N of the beam (better with interpolation).</li>
+      <li>Multiple-time-around echoes are resolved with <b>variable / staggered PRF</b>.</li>
+    </ul>
+    <table>
+      <tr><th>Mode</th><th>Condition</th><th>Ambiguous in</th><th>Use</th></tr>
+      <tr><td>Low PRF</td><td>PRT &gt; 2R<sub>max</sub>/c</td><td>Doppler only</td><td>surface-based search</td></tr>
+      <tr><td>High PRF</td><td>PRF &gt; 2f<sub>d,max</sub></td><td>range only</td><td>unambiguous Doppler</td></tr>
+      <tr><td>Medium PRF</td><td>between</td><td>both</td><td>airborne radar</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Radio horizon and clutter</h2>
+    <x-f name="Radio horizon (4/3 Earth)" tag="RULE">
+      R_{max}\,[\mathrm{km}]\approx4.122\left(\sqrt{h_A[\mathrm m]}+\sqrt{h_T[\mathrm m]}\right)
+      <note>Equivalent Earth radius 4/3 × 6371 = 8495 km. h<sub>A</sub> = 100 m: 453 km for a 10 km-high target, 41 km for the surface. h<sub>A</sub> = 4 m: 420 km and 8 km.</note>
+    </x-f>
+    <ul>
+      <li><b>Clutter</b>: echoes from land, sea and the atmosphere — a disturbance for search radar, the object of interest for imaging radar. Out to the horizon; at short range P<sub>C</sub> ≫ P<sub>N</sub>, so clutter, not noise, limits detection; clutter power falls as R⁻³.</li>
+      <li>σ⁰ (RCS per unit area) depends on grazing angle: very low near the horizon, very high looking down from aircraft or satellites.</li>
+      <li><b>Super-clutter visibility</b> (big ships): adaptive threshold → <b>CFAR</b>. <b>Sub-clutter visibility</b> (small aircraft over land): Doppler clutter cancellation.</li>
+      <li>From an aircraft or satellite, clutter spreads over a Doppler band B<sub>d</sub>; with PRF &gt; B<sub>d</sub> every cell has a range–Doppler address — the basis of <b>SAR</b>.</li>
+    </ul>
+    <x-ex id="r13-5a" ans="2.67" tol="0.02" lvl="Basic">Minimum PRT (ms) for R<sub>na</sub> = 400 km?
+      <hint>PRT = 2R/c.</hint><sol>2 × 4×10⁵ / 3×10⁸ = <b>2.67 ms</b> (PRF ≤ 375 Hz).</sol></x-ex>
+    <x-ex id="r13-5b" ans="453" tol="2" lvl="Basic">Radio horizon (km) for h<sub>A</sub> = 100 m and h<sub>T</sub> = 10 km?
+      <hint>4.122(√100 + √10 000).</hint><sol>4.122 × 110 = <b>453 km</b>.</sol></x-ex>
+    <x-mcq id="r13-5c" answer="c" lvl="Intermediate">An airborne radar must see fast targets at long range over land. Which PRF regime?
+      <opt>Low</opt><opt>High</opt><opt>Medium</opt>
+      <why>Low PRF is Doppler-ambiguous (bad against ground clutter from a moving platform); high PRF is range-ambiguous. Airborne radars use medium PRF and resolve both ambiguities with several PRFs.</why></x-mcq>
+  </div>
+</section>

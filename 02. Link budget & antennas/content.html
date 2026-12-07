@@ -1,0 +1,104 @@
+<!-- Module 02 · Link budget & antennas — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="The power link budget & antennas" data-short="Link budget & antennas" data-badge="MATH" data-time="25 min" data-level="Beginner"
+  data-sub="How much transmitted power reaches the receiver, and how the size of an antenna sets its beam and its gain.">
+  <div class="stage" data-widget="aperture"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A light bulb lights the whole room; a torch puts the same power into a narrow spot. Antennas work the same way: concentrating the power (gain) is what makes a weak satellite transmitter readable on the ground. And the beam of an antenna is simply the Fourier transform of the current that flows on it.</p></div>
+    <div class="s-key">P<sub>r</sub> = EIRP·A<sub>e</sub>/(4πR²L); an aperture of length L gives a beam θ ≈ λ/L because the pattern is the Fourier transform of the aperture current.</div>
+    <ul class="s-learn"><li>Write the one-way link budget and define EIRP</li><li>Link directivity to beamwidth</li><li>Compute a beamwidth from antenna size and λ</li><li>Choose antenna types for satellite and ground</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Spreading power over a sphere</h2>
+    <p>At range \(R\) the field amplitude falls as 1/R (the power spreads over a sphere of area 4πR²) and the phase shifts by 2πR/λ (the delay R/c). An isotropic antenna radiates the same in every direction; a directional one concentrates power in its pointing direction.</p>
+    <x-f name="One-way received power" tag="LAW">
+      \h{Pr}{P_r}=\frac{\h{Pt}{P_t}\,\h{Gt}{G_t}\,\h{Ae}{A_e}}{4\pi \h{Rr}{R}^2\,\h{L}{L}}=\frac{\h{EIRP}{\mathrm{EIRP}}\cdot \h{Ae}{A_e}}{4\pi \h{Rr}{R}^2\,\h{L}{L}},\qquad \h{EIRP}{\mathrm{EIRP}}=\h{Pt}{P_t}\h{Gt}{G_t}
+      <note>EIRP is the power an isotropic antenna would need to give the same power density. By reciprocity an antenna has the same pattern, gain and effective area in TX and RX.</note>
+    </x-f>
+    <x-f name="Directivity (rough approximation)" tag="DEFINITION">
+      \h{D}{D}=\frac{\text{max radiation intensity}}{\text{average radiation intensity}}\approx\frac{4\pi}{\h{Om}{\Omega}_{beam}}
+      <note>Isotropic: 1. Hemispherical: 2. A 90°×90° beam: ≈ 4π/(π/2)² ≈ 5.</note>
+    </x-f>
+
+    <h2><span class="lv core">CORE</span>The beam is a Fourier transform</h2>
+    <ul>
+      <li><b>Hertzian dipole</b> (L ≪ λ): near field for kr ≪ 1 (Fresnel region), far field for kr ≫ 1 (Fraunhofer region), where \(E_\theta\propto\sin\theta\) and the polarization is vertical.</li>
+      <li><b>Dipole of length L</b>: by superposition, the far-field pattern is the <b>Fourier transform of the current</b> along the wire. Uniform current → a sinc pattern with −3 dB width ≈ 0.88 λ/L. A half-wave dipole with sinusoidal current gives cos(π/2·cosθ)/sinθ.</li>
+      <li><b>Planar aperture</b> L<sub>a</sub>×L<sub>e</sub>: the 2-D Fourier transform of the aperture current, sinc(L<sub>a</sub>sinθ/λ)·sinc(L<sub>e</sub>sinφ/λ).</li>
+    </ul>
+    <x-f name="Beamwidth of an aperture" tag="RESULT">
+      \h{th}{\theta_{3dB}}\approx 0.88\,\frac{\h{lam}{\lambda}}{\h{La}{L}}\ \approx\ \frac{\h{lam}{\lambda}}{\h{La}{L}}
+      <note>Bigger antenna (in wavelengths) → narrower beam → more gain. Spaceborne SAR antenna 10 m × 1 m at λ = 5.67 cm: θ<sub>a</sub> = 0.325°, θ<sub>e</sub> = 3.25°.</note>
+    </x-f>
+    <table>
+      <tr><th>Case</th><th>λ</th><th>d<sub>a</sub> × d<sub>e</sub></th><th>θ<sub>a</sub></th><th>θ<sub>e</sub></th></tr>
+      <tr><td>Airborne SAR</td><td>3.1 cm</td><td>1.8 × 0.18 m</td><td>0.987°</td><td>9.87°</td></tr>
+      <tr><td>Spaceborne SAR</td><td>5.67 cm</td><td>10 × 1 m</td><td>0.325°</td><td>3.25°</td></tr>
+    </table>
+    <p>A <b>parabolic reflector</b> works because every path from the focus to a plane perpendicular to the axis has the same length (FA′A = FB′B = …): the feed's spherical wave leaves the dish as a plane wave. GEO satellites use a ≈17° <b>global beam</b>, or narrow <b>spot beams</b> and shaped beams.</p>
+
+    <h2><span class="lv adv">ADVANCED</span>Choosing an antenna</h2>
+    <table>
+      <tr><th>Where</th><th>Type</th><th>Efficiency</th><th>Pointing</th><th>Use</th></tr>
+      <tr><td>Satellite</td><td>Isotropic</td><td>low</td><td>none</td><td>telemetry; low-frequency subsurface radar</td></tr>
+      <tr><td>Satellite</td><td>Wide beam</td><td>medium</td><td>low accuracy</td><td>wide-coverage low-rate comms; GNSS</td></tr>
+      <tr><td>Satellite</td><td>Spot beam</td><td>high</td><td>accurate</td><td>high-rate comms; radar</td></tr>
+      <tr><td>Ground</td><td>Isotropic / hemispherical</td><td>low</td><td>none</td><td>handhelds; GNSS receivers</td></tr>
+      <tr><td>Ground</td><td>Narrow / very narrow</td><td>high / very high</td><td>accurate</td><td>GEO TV dishes; satellite data-link stations</td></tr>
+    </table>
+
+    <x-ex id="u01-3a" ans="0.325" tol="0.003" lvl="Basic">Azimuth beamwidth (degrees) of a 10 m antenna at λ = 5.67 cm, using θ ≈ λ/L?
+      <hint>θ = λ/L in radians, then × 180/π.</hint><sol>0.0567/10 = 5.67 mrad = <b>0.325°</b>.</sol></x-ex>
+    <x-mcq id="u01-3b" answer="a" lvl="Basic">Doubling the length of an aperture (same λ) does what to its beam?
+      <opt>Halves the beamwidth and roughly doubles the 1-D directivity</opt><opt>Doubles the beamwidth</opt><opt>Changes only the sidelobe level</opt>
+      <why>θ ≈ λ/L, so twice the length gives half the beamwidth; directivity ≈ 4π/Ω grows accordingly. Sidelobes depend on the illumination taper, not on the length.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Phased arrays: steering a beam electronically" data-short="Phased arrays" data-badge="MATH" data-time="30 min" data-level="Intermediate"
+  data-sub="How N elements with controlled phases form and steer a beam, when grating lobes appear and what limits bandwidth and sidelobes.">
+  <div class="stage" data-widget="array"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A school of fish turns as one because each fish reacts with a tiny, orderly delay after its neighbour. A phased array steers its beam the same way: a progressive phase along the elements, no moving parts. Iridium satellites, LEO user terminals and AWACS all rely on it.</p></div>
+    <div class="s-key">The array factor sin(Nπd sinθ/λ)/sin(πd sinθ/λ) gives a main lobe and, if the spacing is too large, grating lobes; keep d/λ &lt; 1/(1+|sin θ₀|).</div>
+    <ul class="s-learn"><li>Write the array factor and find nulls and grating lobes</li><li>Steer the beam with a linear phase</li><li>Explain the bandwidth limit of phase steering</li><li>List what limits the sidelobe level</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Adding N waves</h2>
+    <p>Isotropic unit-gain elements, spacing \(d\), a plane wave from angle θ in the far field. Each element sees the wave with an extra phase 2πd sinθ/λ. Summing N of them:</p>
+    <x-f name="Array factor of a uniform linear array" tag="RESULT">
+      \h{AF}{E_a}(\h{th0}{\theta})=\frac{\sin\!\big(\h{Nel}{N}\pi \h{dsp}{d}\sin\theta/\h{lam}{\lambda}\big)}{\sin\!\big(\pi \h{dsp}{d}\sin\theta/\h{lam}{\lambda}\big)}
+      <note>Numerator zeros = nulls. Denominator zeros (d sinθ = kλ) = full-height grating lobes. Resolution ≈ λ/(Nd). With identical non-isotropic elements: E = E<sub>element</sub>·E<sub>a</sub> (pattern multiplication).</note>
+    </x-f>
+
+    <h2><span class="lv core">CORE</span>Steering and the no-grating-lobe rule</h2>
+    <p>Give element k the coefficient \(a_k = e^{-j2\pi k d\sin\theta_0/\lambda}\): the maximum moves to θ₀. The beam widens as it scans, Δθ ≈ λ/(Nd cosθ₀).</p>
+    <x-f name="No grating lobes when steering to θ₀" tag="CONDITION">
+      \frac{\h{dsp}{d}}{\h{lam}{\lambda}} \lt \frac{1}{1+|\sin\h{th0}{\theta_0}|}\qquad\left(\text{conservative: } \frac{1-1/N}{1+|\sin\theta_0|}\right)
+      <note>Broadside: d = λ/2 is safe. θ₀ = 45° → d/λ ≈ 0.59; θ₀ = 60° → ≈ 0.53.</note>
+    </x-f>
+    <x-steps title="Why phase steering has a bandwidth limit" delay="2">
+      <step>Phase shifters apply the phase 2πkd sinθ₀/λ, correct only at the design frequency f.</step>
+      <step>At f + Δf the same phases point the beam to θ₀ + Δθ with \( (f+\Delta f)\sin(\theta_0+\Delta\theta) = f\sin\theta_0 \).</step>
+      <step>Linearizing: \( \Delta\theta \approx -\dfrac{\Delta f}{f}\tan\theta_0 \) — higher frequencies move toward broadside.</step>
+      <step>Example: a 2° beam (0.035 rad) scanned to 60° tolerates \( \Delta f/f \approx 0.035/\tan 60^\circ \approx 2\% \).</step>
+      <step>Wider bandwidth needs <b>true time delays</b> \(h_k(t)=\delta(t-kd\sin\theta_0/c)\), at least per subarray. Fill time = L sinθ₀/c.</step>
+    </x-steps>
+
+    <h2><span class="lv adv">ADVANCED</span>Technology and sidelobe limits</h2>
+    <ul>
+      <li><b>Steering</b>: phase shifters, time delay, frequency scanning, Blass arrays. <b>Phase shifters</b>: PIN diode; ferrite (non-reciprocal; latching toroids hold their state by hysteresis); dual-mode ferrite.</li>
+      <li><b>Feeds</b>: constrained (series/parallel; Butler and Blass matrices; IF beamformers) or space-fed (lens/reflection); the <b>Rotman lens</b> (0.5–70 GHz, multi-octave, many beams); active arrays with <b>T/R modules</b>.</li>
+      <li><b>Systems</b>: Iridium (3 L-band MMIC panels per satellite, 16 beams per panel, 66 satellites), AWACS (4000-slot waveguide, first very-low-sidelobe radar antenna), PAVE PAWS (UHF, 1 792 T/R per face), COBRA DANE (L band, 15.4 MW peak), THAAD (X band, 25 344 T/R per face).</li>
+      <li><b>Sidelobe limits</b>: mutual coupling, failed or thinned elements, position errors, calibration, feed accuracy, random amplitude/phase errors. The mean pattern is only slightly attenuated, but a residual floor RSL ≈ (σ<sub>w</sub>² + σ<sub>φ</sub>²)/(ηN) appears. A p-bit phase shifter has peak error π/2<sup>p</sup> and rms error π/(√3·2<sup>p</sup>). The peak sidelobe is Rice-distributed (Marcum Q).</li>
+    </ul>
+
+    <x-ex id="u01-4a" ans="2.02" tol="0.05" lvl="Intermediate">Fractional bandwidth (in %) tolerated by a 2° beam (0.035 rad) scanned to 60°, using |Δθ| = (Δf/f)·tanθ₀?
+      <hint>Set Δθ equal to the beamwidth.</hint><sol>Δf/f = 0.035/tan60° = 0.035/1.732 = 0.0202 → <b>≈ 2%</b>.</sol></x-ex>
+    <x-ex id="u01-4b" ans="0.1134" tol="0.001" lvl="Intermediate">RMS phase error (rad) of a 4-bit phase shifter?
+      <hint>Uniform quantization error with step 2π/2<sup>p</sup>: rms = step/√12.</hint><sol>π/(√3·2⁴) = 3.1416/(1.732×16) = <b>0.113 rad</b> (≈ 6.5°).</sol></x-ex>
+    <x-mcq id="u01-4c" answer="c" lvl="Intermediate">An array with d = 0.7λ is steered to 45°. What happens?
+      <opt>Nothing special</opt><opt>The main lobe disappears</opt><opt>A grating lobe enters visible space</opt>
+      <why>The limit is 1/(1 + sin45°) = 0.586. With d/λ = 0.7 the condition fails: sinθ = sin45° − 1/0.7 = −0.72 is a real angle (≈ −46°), so a full-height grating lobe appears there.</why></x-mcq>
+  </div>
+</section>

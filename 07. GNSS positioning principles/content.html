@@ -1,0 +1,74 @@
+<!-- Module 07 · GNSS positioning principles — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="Positioning by ranges" data-short="Positioning by ranges" data-badge="CONCEPT" data-time="20 min" data-level="Beginner"
+  data-sub="How range measurements to known points give a position, why ambiguities appear, and why GNSS users only receive.">
+  <div class="stage" data-widget="trilat"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A homing pigeon released hundreds of km away still finds its loft. GNSS gives the same power to anything with a receiver: anywhere on land, at sea, in the air or in space, in any weather, for any number of users, and with time as well as position.</p></div>
+    <div class="s-key">Each ⟨range, reference point⟩ pair is one nonlinear equation (a sphere); M dimensions need at least M independent equations, plus extra ones to remove ambiguities.</div>
+    <ul class="s-learn"><li>Define GNSS and PVT</li><li>Explain the 1-D, 2-D and 3-D ambiguities</li><li>Explain why satellites transmit and users only receive</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>What a GNSS is</h2>
+    <p>A <b>Global Navigation Satellite System</b> is based on the signals of a constellation of satellites and gives users <b>PVT</b> — position, velocity, time — in a common reference frame, everywhere and in all weather, for an unlimited number of users. Systems: GPS (US), GLONASS (Russia), Galileo (Europe), BeiDou (China).</p>
+    <table>
+      <tr><th>Dimension</th><th>One range gives</th><th>Ambiguity</th><th>Fix</th></tr>
+      <tr><td>1-D (known line)</td><td>2 points</td><td>which side of A?</td><td>add reference B</td></tr>
+      <tr><td>2-D (known surface)</td><td>2 circles meet in 2 points</td><td>which side of AB?</td><td>add reference C</td></tr>
+      <tr><td>3-D (space)</td><td>2 spheres meet in a circle; a 3rd cuts it in 2 points</td><td>2 candidates</td><td>add reference D</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Equations, unknowns and who solves them</h2>
+    <ul>
+      <li>Hypotheses: the coordinate system is defined, the reference positions are <b>exactly known</b>, a device measures the ranges at known times.</li>
+      <li>An <b>angle</b> measurement is a linear equation (a plane); a <b>range</b> is nonlinear (a sphere). At least <b>M equations in M dimensions</b> — e.g. 3 ranges, or 2 angles + 1 range, for 3-D.</li>
+      <li>Radio positioning needs TX and RX at the reference points and at the user, and a <b>known propagation speed</b>.</li>
+      <li>A transmitter is active (power, interference); a receiver is passive. For unlimited, battery-powered users: <b>satellites transmit, users only receive</b>, and <b>each user solves its own system</b> — no central solver; every new user brings its own computing power.</li>
+    </ul>
+    <x-mcq id="u03-1a" answer="b" lvl="Basic">Why is the GNSS navigation solution computed in each receiver rather than centrally?
+      <opt>Satellites have no computers</opt><opt>The number of users is unlimited and each already holds its own measurements</opt><opt>It is more accurate</opt>
+      <why>Each satellite takes part in one measurement for every user, but each user has all the measurements it needs. A central solver couldn't scale to an unlimited number of users, while each receiver adds its own computing power.</why></x-mcq>
+    <x-think>In the widget, add a clock error: why do the three circles stop meeting in one point, and why does the error look the same for all three?</x-think>
+  </div>
+</section>
+
+<section class="lesson" data-title="Pseudoranges, clocks & reference frames" data-short="Pseudoranges & clocks" data-badge="MATH" data-time="25 min" data-level="Beginner"
+  data-sub="Why the receiver measures pseudoranges, how clock accuracy translates into metres, and which frame the equations live in.">
+  <div class="stage" data-widget="clock"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Light travels 30 cm in a nanosecond. A cheap quartz clock drifts by seconds per day — millions of kilometres of range error. GNSS works anyway because satellites carry atomic clocks and the receiver treats its own clock error as one more unknown.</p></div>
+    <div class="s-key">ρ = r + cδt<sub>u</sub> (+ cδt<sub>s</sub> + ΔS): the receiver clock bias is common to all satellites, so it is a 4th unknown and needs a 4th satellite.</div>
+    <ul class="s-learn"><li>Write the pseudorange equation</li><li>Convert clock accuracy (ppm) into range error</li><li>Explain why 4 satellites are needed</li><li>Distinguish ECI and ECEF</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Timing a signal with an imperfect clock</h2>
+    <p>The receiver measures the arrival time of a signal transmitted at a known time, using its own clock. Its offset δt<sub>u</sub> adds the same error to every measurement taken at that instant.</p>
+    <x-f name="Pseudorange" tag="DEFINITION">
+      \h{rho}{\rho_j}=\h{rj}{r_j}(x_u,y_u,z_u)+\h{c}{c}\,\h{dtu}{\delta t_u}+\h{c}{c}\,\h{dts}{\delta t_{sj}}+\h{dS}{\Delta S_j}
+      <note>Ideal case: Δt<sub>A</sub> = r<sub>A</sub>/c + δt<sub>u</sub>. Real case adds the satellite clock error δt<sub>s</sub> and extra propagation delay ΔS. The last two are removed with the navigation message and models (“corrected pseudorange”).</note>
+    </x-f>
+    <x-f name="Four equations, four unknowns" tag="SYSTEM">
+      \sqrt{(x_j-x_u)^2+(y_j-y_u)^2+(z_j-z_u)^2}+c\,\delta t_u-\rho_j^{corr}=0,\qquad j=1\dots4
+      <note>Satellite clocks are atomic and accurate; the problem is the receiver's quartz clock, solved by estimating δt<sub>u</sub> together with x, y, z.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>How good is a clock?</h2>
+    <table>
+      <tr><th>Oscillator</th><th>Accuracy</th><th>Error per day</th><th>c·δt per day</th><th>Time to lose 1 s</th></tr>
+      <tr><td>1% clock</td><td>10⁻²</td><td>864 s</td><td>2.6×10⁸ km</td><td>100 s</td></tr>
+      <tr><td>Microcontroller crystal</td><td>100 ppm</td><td>8.64 s</td><td>2.6×10⁶ km</td><td>≈ 2.8 h</td></tr>
+      <tr><td>Watch crystal</td><td>20 ppm</td><td>1.73 s</td><td>5.2×10⁵ km</td><td>≈ 14 h</td></tr>
+      <tr><td>OCXO</td><td>1 ppb</td><td>86.4 µs</td><td>26 km</td><td>≈ 32 years</td></tr>
+      <tr><td>Rubidium</td><td>10⁻¹²</td><td>86.4 ns</td><td>26 m</td><td>≈ 32 000 years</td></tr>
+      <tr><td>Cesium beam</td><td>10⁻¹³</td><td>8.64 ns</td><td>2.6 m</td><td>≈ 320 000 years</td></tr>
+    </table>
+    <p>A watch keeps time well partly because the wrist keeps it at a constant temperature; an <b>OCXO</b> (oven-controlled crystal) does the same deliberately.</p>
+    <h2><span class="lv adv">ADVANCED</span>Reference frames</h2>
+    <ul>
+      <li><b>ECI</b>: origin at Earth's centre of mass, x-y equatorial, z to the North Pole, x fixed on the celestial sphere; not accelerated, so orbits obey Newton directly.</li>
+      <li><b>ECEF</b>: same origin and z, but x and y at longitudes 0° and 90°, rotating with the Earth. A stationary user has constant coordinates → <b>the navigation equations are written in ECEF</b>.</li>
+    </ul>
+    <x-ex id="u03-2a" ans="0.2998" tol="0.001" lvl="Basic">Range error (m) caused by a 1 ns clock error?
+      <hint>Multiply by c.</hint><sol>299 792 458 × 10⁻⁹ = <b>0.2998 m</b>.</sol></x-ex>
+    <x-ex id="u03-2b" ans="25.9" tol="0.1" lvl="Basic">An OCXO with 1 ppb accuracy runs for one day. Range error c·δt in km?
+      <hint>δt = 10⁻⁹ × 86 400 s.</hint><sol>δt = 86.4 µs → 299 792 km/s × 86.4×10⁻⁶ s = <b>25.9 km</b>.</sol></x-ex>
+  </div>
+</section>

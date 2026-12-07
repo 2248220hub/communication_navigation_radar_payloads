@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05. Transponders &amp; bit error rate · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="05. Transponders &amp; bit error rate · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="05" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>05. Transponders &amp; bit error rate</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Satellite transponders: bent pipe and on-board processing" data-short="Transponders" data-badge="CONCEPT" data-time="30 min" data-level="Intermediate"
+  data-sub="Why uplink and downlink use different bands, how a 6/4 GHz bent-pipe payload is built, and what on-board processing adds.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A parrot repeats what it hears — noise included — louder and at a different pitch. That is a bent-pipe transponder. A smarter parrot that first <i>understands</i> the sentence and then says it clearly is a regenerative, on-board-processing transponder.</p></div>
+    <div class="s-key">End-to-end gain above 100 dB with ≤ 60 dB isolation forces different uplink and downlink frequencies; the 6/4 GHz payload shifts by 2225 MHz.</div>
+    <ul class="s-learn"><li>Explain why up- and downlink frequencies differ</li><li>Describe the 6/4 GHz bent-pipe chain and its numbers</li><li>Know backoff, redundancy and spot-beam capacity</li><li>List what OBP adds</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Two kinds of transponder</h2>
+    <table>
+      <tr><th>Bent pipe (linear)</th><th>On-board processing (regenerative)</th></tr>
+      <tr><td>Amplifies and retransmits at a different frequency; transparent to modulation</td><td>Demodulates to baseband, processes (routing, FEC), remodulates; digital signals only</td></tr>
+    </table>
+    <div class="xsteps" data-delay="2"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>WHY THE UPLINK AND DOWNLINK FREQUENCIES DIFFER</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Received signals are below −90 dBW; they must be raised to watts: <b>end-to-end gain &gt; 100 dB</b>.</li><li>Isolation between an amplifier's output and input rarely exceeds <b>60 dB</b>.</li><li>More than 60 dB of gain at one frequency → TX-to-RX coupling → feedback and oscillation (“ringing”).</li><li>So the gain is split between RF and IF, and <b>uplink and downlink use separate bands</b>.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <h2><span class="lv core">CORE</span>The 6/4 GHz bent-pipe payload</h2>
+    <ul>
+      <li><b>500 MHz</b> allocated → <b>12 channels × 36 MHz</b>; LHCP + RHCP → <b>24 transponders</b>; channels on orthogonal polarizations offset by <b>20 MHz</b> to reduce crosstalk.</li>
+      <li>Chain: wideband LNA → BPF over the whole 6 GHz band → mixer with <b>LO = 2225 MHz</b> → BPF keeps f<sub>UP</sub> − f<sub>LO</sub> → LPA (≈ 30 dB) + commandable attenuator + HPA (≈ 20 dB): 10 mW (−20 dBW) → 100 W, a 40 dB gain. The attenuator compensates HPA ageing via TTC&M.</li>
+      <li><b>Redundancy</b> (10–15 years, no repair): two parallel LNAs (1/2 redundancy, better than an input switch); HPA <b>ring redundancy</b>, e.g. 4/12 = 16 HPAs, 12 active, 4 spares.</li>
+      <li><b>Multiple access</b>: FDMA needs 1–7 dB of <b>output backoff</b> to limit IMD (lower downlink CNR); TDMA allows full power; MF-TDMA is a hybrid.</li>
+      <li>14/11 and 30/20 GHz use <b>double conversion</b> through a ≈ 1 GHz IF where filters and group-delay equalizers are easier to build.</li>
+      <li><b>Spot beams</b>: more gain → more EIRP → higher-order modulation. QPSK 1/2 = 1 bit/s/Hz (regional) vs 8PSK 5/6 = 2.5 bit/s/Hz (spot): 30 MHz carries 22.2 Mbps (DVB-S) vs 72 Mbps (DVB-S2). Plus <b>frequency reuse</b> (ViaSat-1: 18-fold). From GEO a phased array needs to scan only ±8.5°.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>What on-board processing adds</h2>
+    <ul>
+      <li>Reads packet <b>headers</b> and switches each packet to the right spot beam (needs a full digital receiver + transmitter + control); works best with TDM. Inmarsat Global Express: 89 Ka-band beams, 72 active.</li>
+      <li>Converts access schemes (MF-TDMA up ↔ TDM down), stores data, uses independent FEC and modulation on each link.</li>
+      <li>Regenerative: fixed TX power when rain fades the uplink; uplink errors corrected before retransmission. A bent pipe, even with AGC, forwards uplink noise.</li>
+    </ul>
+    <div class="ex" id="u02-4a" data-ans="3880" data-tol="0.5"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">An uplink channel is centred at 6105 MHz. Where is its downlink (MHz) in the 6/4 GHz bent pipe?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>f<sub>down</sub> = f<sub>up</sub> − f<sub>LO</sub>.</details><details><summary>Full solution</summary>6105 − 2225 = <b>3880 MHz</b>.</details></div>
+    <div class="ex" id="u02-4b" data-ans="40" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Gain (dB) needed to go from 10 mW to 100 W?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Use dBW.</details><details><summary>Full solution</summary>10 mW = −20 dBW, 100 W = +20 dBW → <b>40 dB</b> (e.g. 30 dB LPA + 20 dB HPA with ≈ 10 dB of attenuator range).</details></div>
+    <div class="ex mcq" id="u02-4c" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">Rain fades the uplink by 5 dB. In which transponder does the downlink transmit power stay the same and uplink noise not reach the user?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Bent pipe without AGC</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Regenerative (OBP)</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Bent pipe with AGC</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>OBP demodulates and regenerates the bits, then transmits at fixed power: the uplink noise stops at the satellite (only bit errors pass). A bent pipe with AGC keeps power constant but amplifies the uplink noise along with the signal.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Bit error rate of digital modulations" data-short="Bit error rate" data-badge="MATH" data-time="25 min" data-level="Intermediate"
+  data-sub="How Gaussian noise after the matched filter turns into symbol and bit errors for BPSK, QPSK, M-PSK, M-QAM and APSK.">
+  <div class="stage" data-widget="ber"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>After the matched filter each sample is the transmitted point plus a Gaussian cloud. An error is the part of the cloud that falls in the wrong decision region. Packing more points (bigger M) means smaller regions, so you need more energy per bit for the same error rate.</p></div>
+    <div class="s-key">BPSK and Gray-coded QPSK: P<sub>b</sub> = ½ erfc√(E<sub>b</sub>/N₀); for fixed P<sub>e</sub>, QAM energy grows as 2(M−1)/3 and PSK as 1/sin²(π/M).</div>
+    <ul class="s-learn"><li>Model the I&Q demodulator output</li><li>Derive BPSK/QPSK error probability</li><li>Compare M-PSK and M-QAM</li><li>Read the E<sub>b</sub>/N₀ needed for a target BER</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Signal plus a Gaussian cloud</h2>
+    <p>With I&Q demodulation and the matched filter, \( r_{Ik}=a_kE_s+n_{Ik} \) and \( r_{Qk}=b_kE_s+n_{Qk} \), with independent Gaussian noise of variance σ²E<sub>s</sub>. The error probability is the Gaussian area outside the correct decision region.</p>
+    <div class="formula" data-name="BPSK (and Gray-coded QPSK) bit error probability"><div class="f-head"><span class="t">RESULT</span>BPSK (and Gray-coded QPSK) bit error probability<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{Pb}{P_b}=\tfrac12\,\mathrm{erfc}\sqrt{\frac{\h{Eb}{E_b}}{\h{N0}{N_0}}}</div><div class="f-note">QPSK = two independent BPSK channels on I and Q, each with E<sub>b</sub>. Its symbol error is ≈ erfc√(E<sub>b</sub>/N₀), and with Gray coding P<sub>b</sub> ≈ P<sub>e</sub>/log₂M.</div></div>
+    <h2><span class="lv core">CORE</span>M-PSK vs M-QAM</h2>
+    <div class="formula" data-name="M-PSK symbol error"><div class="f-head"><span class="t">RESULT</span>M-PSK symbol error<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{Pe}{P_e}\approx\mathrm{erfc}\!\left(\sqrt{\frac{E}{\h{N0}{N_0}}}\,\sin\frac{\pi}{\h{M}{M}}\right)</div><div class="f-note">Decision regions are circular sectors of 2π/M. Spectral efficiency log₂M bit/s/Hz.</div></div>
+    <div class="formula" data-name="Square M-QAM symbol error"><div class="f-head"><span class="t">RESULT</span>Square M-QAM symbol error<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{Pe}{P_e}=2\left(1-\frac{1}{\sqrt{\h{M}{M}}}\right)\mathrm{erfc}\sqrt{\frac{3E_{avg}}{2(\h{M}{M}-1)\h{N0}{N_0}}}</div><div class="f-note">Built from 4 corner, 4(√M − 2) edge and M − 4(√M − 1) inner decision regions. Each extra bit costs ≈ 3 dB.</div></div>
+    <p>For a fixed P<sub>e</sub> the energy must grow as <b>2(M − 1)/3</b> for QAM but as <b>1/sin²(π/M)</b> for PSK, so QAM wins for large M — but its amplitude levels suffer in a nonlinear TWT. <b>APSK</b> (rings 4+12, 4+12+16, 4+12+20+28) is the compromise: \(P_e\approx\sum_i \frac{M_i}{M}\,\mathrm{erfc}\big(\tfrac{d_i}{\sqrt2\sigma}\sin\tfrac{\pi}{M_i}\big)\).</p>
+    <div class="ex" id="u02-5a" data-ans="10.5" data-tol="0.2"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Required E<sub>b</sub>/N₀ (dB) for BPSK at P<sub>b</sub> = 10⁻⁶? (Read it from the widget or compute.)</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Solve ½erfc(√x) = 10⁻⁶: √x ≈ 3.36.</details><details><summary>Full solution</summary>√(E<sub>b</sub>/N₀) ≈ 3.36 → E<sub>b</sub>/N₀ ≈ 11.3 → <b>10.5 dB</b>.</details></div>
+    <div class="ex mcq" id="u02-5b" data-mcq="a"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">BPSK and Gray-coded QPSK at the same E<sub>b</sub>/N₀ have…</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>the same bit error rate, QPSK using half the bandwidth</span></button><button class="mcq-o" data-k="b"><i>B</i><span>QPSK twice the BER</span></button><button class="mcq-o" data-k="c"><i>C</i><span>QPSK half the BER</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>QPSK is two orthogonal BPSK streams on I and Q, each bit with energy E<sub>b</sub>: same P<sub>b</sub>, twice the bits per symbol.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

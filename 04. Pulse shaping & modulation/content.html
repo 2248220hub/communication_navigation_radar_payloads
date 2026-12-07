@@ -1,0 +1,104 @@
+<!-- Module 04 · Pulse shaping & modulation — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="Intersymbol interference & pulse shaping" data-short="ISI & pulse shaping" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="Why band-limited channels smear symbols together and how a raised-cosine pulse removes the interference at the sampling instants.">
+  <div class="stage" data-widget="rcos"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Send rectangular pulses through a narrow channel and each one spreads into its neighbours' time slots, like voices echoing in a hall. The eye diagram closes and decisions fail. The trick is not to prevent the spreading but to make every pulse pass through zero exactly when the others are sampled.</p></div>
+    <div class="s-key">Zero ISI if p(kT) = 0 for every k ≠ 0; a raised cosine with roll-off α does it with bandwidth (1 + α)/(2T).</div>
+    <ul class="s-learn"><li>Explain ISI and the eye diagram</li><li>State the Nyquist zero-ISI criterion and the minimum bandwidth 1/2T</li><li>Size a transponder with the raised-cosine bandwidth</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Smearing in a band-limited channel</h2>
+    <p>Rectangular pulses need infinite (in practice very wide) bandwidth. A real channel is band-limited, so each pulse spreads into the adjacent slots: <b>intersymbol interference (ISI)</b>. The <b>eye diagram</b> — all symbol periods overlaid — shows it as a closing eye.</p>
+    <x-f name="Nyquist criterion for zero ISI" tag="THEOREM">
+      p(kT)=\begin{cases}1 & k=0\\ 0 & k\neq 0\end{cases}\qquad B_{min}=\frac{1}{2T}
+      <note>The minimum-bandwidth pulse is a sinc. It works in theory but its tails decay slowly, so timing errors cause large ISI.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>The raised cosine</h2>
+    <x-f name="Raised-cosine bandwidth" tag="RESULT">
+      \h{B}{B}=\frac{1+\h{alpha}{\alpha}}{2\h{Ts}{T}}=\frac{(1+\h{alpha}{\alpha})\h{Rs}{R_s}}{2}\quad(\text{baseband}),\qquad B_{RF}=(1+\h{alpha}{\alpha})\h{Rs}{R_s}
+      <note>Roll-off α between 0 (sinc, minimum bandwidth) and 1 (double bandwidth, fast-decaying tails). DVB-S uses α = 0.35; DVB-S2 also 0.25 and 0.20.</note>
+    </x-f>
+    <p>The raised cosine is split equally between transmitter and receiver: two <b>root raised cosine</b> (SRRC) filters. The receive half is then also the matched filter of the transmitted pulse.</p>
+    <h2><span class="lv adv">ADVANCED</span>The transmission chain</h2>
+    <p>Map bits to constellation points → D/A + filter (pulse shaping, emission mask) → Mix Up I&Q onto the carrier → channel → Mix Down → filter + A/D (matched filter and sampling) → Demap to bits. Grouping these blocks defines the effective <i>symbol</i>, <i>bit</i> and <i>information-bit</i> channels.</p>
+    <x-ex id="u02-1a" ans="26.67" tol="0.05" lvl="Basic">A 36 MHz transponder carries a DVB-S signal with α = 0.35. Maximum symbol rate in Msym/s?
+      <hint>B<sub>RF</sub> = (1 + α)R<sub>s</sub>.</hint><sol>R<sub>s</sub> = 36/1.35 = <b>26.67 Msym/s</b>.</sol></x-ex>
+    <x-mcq id="u02-1b" answer="b" lvl="Basic">Why split the raised cosine into two root-raised-cosine filters?
+      <opt>To halve the bandwidth</opt><opt>So that the receive filter is also matched to the transmitted pulse</opt><opt>To remove the nonlinear distortion of the HPA</opt>
+      <why>The product of the two SRRC responses is the raised cosine (zero ISI), and the receive SRRC equals the conjugate of the transmitted pulse spectrum — exactly the matched filter, giving maximum SNR.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Modulation on nonlinear amplifiers" data-short="Modulation & HPA" data-badge="CONCEPT" data-time="20 min" data-level="Intermediate"
+  data-sub="Why satellites prefer constant-envelope modulations, and how OQPSK and APSK cope with a saturated power amplifier.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A satellite's power amplifier runs near saturation because that is where it is efficient — and power is the scarcest resource on board. Near saturation, though, the amplifier squashes the strongest signal points and twists their phase. The choice of modulation has to live with that.</p></div>
+    <div class="s-key">Constant-envelope schemes (PSK) survive a saturated HPA; QAM needs linearity; OQPSK lowers envelope swings and APSK keeps few amplitude rings.</div>
+    <ul class="s-learn"><li>Contrast constant and non-constant envelope schemes</li><li>Explain AM/AM and AM/PM distortion</li><li>Describe OQPSK, π/4-DQPSK and APSK</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Constant vs non-constant envelope</h2>
+    <table>
+      <tr><th></th><th>Constant envelope: FSK, PSK</th><th>Non-constant: QAM</th></tr>
+      <tr><td>Points</td><td>on one circle (BPSK 1, QPSK 2, 8PSK 3 bits/symbol)</td><td>on several amplitude levels (16QAM: 3 rings)</td></tr>
+      <tr><td>HPA</td><td><b>most suitable for satcom</b>: little effect of nonlinearity</td><td>needs a wide linear range</td></tr>
+      <tr><td>Higher order</td><td>better spectral efficiency, points closer, more sensitive</td><td>more distance between points than PSK of the same M</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>AM/AM, AM/PM and how to live with them</h2>
+    <ul>
+      <li>HPAs operate at <b>compression</b> to maximize efficiency → <b>AM/AM</b> (outer points compressed) and <b>AM/PM</b> (phase rotated with amplitude).</li>
+      <li>A high <b>PAPR</b> (peak-to-average power ratio) needs dynamic range. <b>OQPSK</b> offsets the I and Q streams by one bit (half a symbol), so the signal trajectory never crosses zero.</li>
+      <li><b>π/4-DQPSK</b>: two QPSK constellations 45° apart; information is carried by the transitions, which also avoid zero.</li>
+      <li><b>APSK</b>: points on rings that share the same compression. 16APSK has 2 rings vs 3 in 16QAM; 32APSK 3 vs 5 in 32QAM. Fewer rings are easier to pre-compensate.</li>
+      <li><b>Adjacent satellites</b> in GEO sit ~2° apart: earth stations must limit EIRP per bandwidth towards them (accurate pointing, low sidelobes). Phase noise of oscillators also degrades the constellation.</li>
+    </ul>
+    <x-mcq id="u02-2a" answer="c" lvl="Intermediate">Why does 16APSK outperform 16QAM on a satellite channel with a saturated TWTA?
+      <opt>It needs less bandwidth</opt><opt>It has more points</opt><opt>It uses only 2 amplitude rings, so compression is easier to compensate</opt>
+      <why>Both carry 4 bits/symbol. APSK places its 16 points on 2 rings (4 + 12), so the amplifier's AM/AM and AM/PM act on only two amplitudes, which can be pre-distorted; 16QAM has 3 rings and more irregular distortion.</why></x-mcq>
+    <x-mcq id="u02-2b" answer="a" lvl="Intermediate">What is the purpose of the half-symbol offset in OQPSK?
+      <opt>To keep the trajectory away from zero and reduce envelope fluctuations</opt><opt>To double the bit rate</opt><opt>To make the signal differential</opt>
+      <why>Only one of I or Q changes at a time, so phase jumps are at most 90° and the envelope never collapses through the origin — a lower PAPR, friendlier to a nonlinear amplifier.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Intermodulation, mixers & receiver architectures" data-short="IMD & receivers" data-badge="MATH" data-time="25 min" data-level="Intermediate"
+  data-sub="How amplifier nonlinearity creates new tones next to your signals, and how receivers translate frequency without letting the image in.">
+  <div class="stage" data-widget="imd"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Two strong carriers through an amplifier that is even slightly nonlinear produce new “ghost” carriers. Most land far away, but two of them — 2f₁ − f₂ and 2f₂ − f₁ — fall right next to the real ones, where no filter can remove them.</p></div>
+    <div class="s-key">The third-order products 2f₁ − f₂ and 2f₂ − f₁ are the troublemakers: they fall in band and grow 3 dB per dB of input.</div>
+    <ul class="s-learn"><li>Define the compression point</li><li>Derive the second- and third-order products of a two-tone input</li><li>Explain IP3, SFDR and the image frequency</li><li>Compare direct and heterodyne receivers</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Compression</h2>
+    <p>At low input the gain is linear (the small-signal asymptote). As the input grows the gain drops; the <b>compression point</b> is where it is 1 dB (or 3 dB) below the asymptote.</p>
+    <h2><span class="lv core">CORE</span>Two tones through a power series</h2>
+    <x-steps title="Where the products come from" delay="2">
+      <step>Model: \( V_{out}=A_0+A_1V_{in}+A_2V_{in}^2+A_3V_{in}^3+\dots \) with \( V_{in}=V_1\cos\omega_1 t+V_2\cos\omega_2 t \).</step>
+      <step>Second order \(A_2V_{in}^2\): DC, \(2\omega_1\), \(2\omega_2\), \(\omega_1\pm\omega_2\) — usually far outside the band.</step>
+      <step>Third order \(A_3V_{in}^3\): \(3\omega\), \(2\omega_1\pm\omega_2\), \(2\omega_2\pm\omega_1\).</step>
+      <step>\(2\omega_1-\omega_2\) and \(2\omega_2-\omega_1\) sit next to the carriers: <b>the troublemakers</b>.</step>
+      <step>Slide example: f₁ = 7.224, f₂ = 7.227 MHz → 3rd order 7.221 and 7.230 MHz; 5th order 7.218 and 7.233 MHz.</step>
+    </x-steps>
+    <ul>
+      <li><b>IP3</b> (third-order intercept) and <b>SFDR</b> (spurious-free dynamic range) measure linearity. In a cascade, each stage's OIP3 is multiplied by the gain of the following stages.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>Receivers and mixers</h2>
+    <table>
+      <tr><th>Architecture</th><th>How it works</th></tr>
+      <tr><td>Direct I&Q</td><td>band-select → LNA → two mixers driven by LO and LO + 90° → low-pass filters give I and Q</td></tr>
+      <tr><td>Heterodyne</td><td>RF stage selects a band (band-select + <b>image-rejection</b> filter); IF stage amplifies and filters at a <b>constant</b> frequency</td></tr>
+    </table>
+    <ul>
+      <li><b>Image frequency</b>: the frequency mirrored about the LO gives the same IF; it must be filtered <b>before</b> the mixer.</li>
+      <li>Filter examples: interferer 25 dB above, SIR target 15 dB → 40 dB stop band; interferer 40 dB above, SIR 20 dB → 60 dB. A 0.5% fractional bandwidth is 50 MHz at 10 GHz.</li>
+      <li><b>Mixers</b>: ideal = multiplier (frequency translation). Real: a nonlinearity plus a summer (square-law term gives the product) or a switch driven by the LO (linear time-varying). Single- and double-balanced versions suppress <b>LO feedthrough</b> and improve port isolation. Specs: conversion gain, NF, isolation, spurious m·f<sub>LO</sub> ± n·f<sub>RF</sub>, IP3.</li>
+    </ul>
+    <x-ex id="u02-3a" ans="7.221" tol="0.0005" lvl="Basic">f₁ = 7.224 MHz, f₂ = 7.227 MHz. Frequency of 2f₁ − f₂ (MHz)?
+      <hint>Just compute it — it falls just below f₁.</hint><sol>2 × 7.224 − 7.227 = <b>7.221 MHz</b>.</sol></x-ex>
+    <x-ex id="u02-3b" ans="40" tol="0.1" lvl="Intermediate">Input tones 20 dB below IP3. How many dB below the carriers are the third-order products?
+      <hint>Carriers rise 1 dB/dB, IM3 rises 3 dB/dB; they meet at IP3.</hint><sol>Carrier at −20 dB, IM3 at 3 × (−20) = −60 dB relative to IP3 → C/IM3 = <b>40 dB</b>.</sol></x-ex>
+  </div>
+</section>

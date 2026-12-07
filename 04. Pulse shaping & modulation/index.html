@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04. Pulse shaping &amp; modulation · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="04. Pulse shaping &amp; modulation · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="04" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>04. Pulse shaping &amp; modulation</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Intersymbol interference & pulse shaping" data-short="ISI & pulse shaping" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="Why band-limited channels smear symbols together and how a raised-cosine pulse removes the interference at the sampling instants.">
+  <div class="stage" data-widget="rcos"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Send rectangular pulses through a narrow channel and each one spreads into its neighbours' time slots, like voices echoing in a hall. The eye diagram closes and decisions fail. The trick is not to prevent the spreading but to make every pulse pass through zero exactly when the others are sampled.</p></div>
+    <div class="s-key">Zero ISI if p(kT) = 0 for every k ≠ 0; a raised cosine with roll-off α does it with bandwidth (1 + α)/(2T).</div>
+    <ul class="s-learn"><li>Explain ISI and the eye diagram</li><li>State the Nyquist zero-ISI criterion and the minimum bandwidth 1/2T</li><li>Size a transponder with the raised-cosine bandwidth</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Smearing in a band-limited channel</h2>
+    <p>Rectangular pulses need infinite (in practice very wide) bandwidth. A real channel is band-limited, so each pulse spreads into the adjacent slots: <b>intersymbol interference (ISI)</b>. The <b>eye diagram</b> — all symbol periods overlaid — shows it as a closing eye.</p>
+    <div class="formula" data-name="Nyquist criterion for zero ISI"><div class="f-head"><span class="t">THEOREM</span>Nyquist criterion for zero ISI<span class="hint">hover the symbols ↓</span></div><div class="tex">p(kT)=\begin{cases}1 & k=0\\ 0 & k\neq 0\end{cases}\qquad B_{min}=\frac{1}{2T}</div><div class="f-note">The minimum-bandwidth pulse is a sinc. It works in theory but its tails decay slowly, so timing errors cause large ISI.</div></div>
+    <h2><span class="lv core">CORE</span>The raised cosine</h2>
+    <div class="formula" data-name="Raised-cosine bandwidth"><div class="f-head"><span class="t">RESULT</span>Raised-cosine bandwidth<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{B}{B}=\frac{1+\h{alpha}{\alpha}}{2\h{Ts}{T}}=\frac{(1+\h{alpha}{\alpha})\h{Rs}{R_s}}{2}\quad(\text{baseband}),\qquad B_{RF}=(1+\h{alpha}{\alpha})\h{Rs}{R_s}</div><div class="f-note">Roll-off α between 0 (sinc, minimum bandwidth) and 1 (double bandwidth, fast-decaying tails). DVB-S uses α = 0.35; DVB-S2 also 0.25 and 0.20.</div></div>
+    <p>The raised cosine is split equally between transmitter and receiver: two <b>root raised cosine</b> (SRRC) filters. The receive half is then also the matched filter of the transmitted pulse.</p>
+    <h2><span class="lv adv">ADVANCED</span>The transmission chain</h2>
+    <p>Map bits to constellation points → D/A + filter (pulse shaping, emission mask) → Mix Up I&Q onto the carrier → channel → Mix Down → filter + A/D (matched filter and sampling) → Demap to bits. Grouping these blocks defines the effective <i>symbol</i>, <i>bit</i> and <i>information-bit</i> channels.</p>
+    <div class="ex" id="u02-1a" data-ans="26.67" data-tol="0.05"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">A 36 MHz transponder carries a DVB-S signal with α = 0.35. Maximum symbol rate in Msym/s?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>B<sub>RF</sub> = (1 + α)R<sub>s</sub>.</details><details><summary>Full solution</summary>R<sub>s</sub> = 36/1.35 = <b>26.67 Msym/s</b>.</details></div>
+    <div class="ex mcq" id="u02-1b" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Why split the raised cosine into two root-raised-cosine filters?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>To halve the bandwidth</span></button><button class="mcq-o" data-k="b"><i>B</i><span>So that the receive filter is also matched to the transmitted pulse</span></button><button class="mcq-o" data-k="c"><i>C</i><span>To remove the nonlinear distortion of the HPA</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>The product of the two SRRC responses is the raised cosine (zero ISI), and the receive SRRC equals the conjugate of the transmitted pulse spectrum — exactly the matched filter, giving maximum SNR.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Modulation on nonlinear amplifiers" data-short="Modulation & HPA" data-badge="CONCEPT" data-time="20 min" data-level="Intermediate"
+  data-sub="Why satellites prefer constant-envelope modulations, and how OQPSK and APSK cope with a saturated power amplifier.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A satellite's power amplifier runs near saturation because that is where it is efficient — and power is the scarcest resource on board. Near saturation, though, the amplifier squashes the strongest signal points and twists their phase. The choice of modulation has to live with that.</p></div>
+    <div class="s-key">Constant-envelope schemes (PSK) survive a saturated HPA; QAM needs linearity; OQPSK lowers envelope swings and APSK keeps few amplitude rings.</div>
+    <ul class="s-learn"><li>Contrast constant and non-constant envelope schemes</li><li>Explain AM/AM and AM/PM distortion</li><li>Describe OQPSK, π/4-DQPSK and APSK</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Constant vs non-constant envelope</h2>
+    <table>
+      <tr><th></th><th>Constant envelope: FSK, PSK</th><th>Non-constant: QAM</th></tr>
+      <tr><td>Points</td><td>on one circle (BPSK 1, QPSK 2, 8PSK 3 bits/symbol)</td><td>on several amplitude levels (16QAM: 3 rings)</td></tr>
+      <tr><td>HPA</td><td><b>most suitable for satcom</b>: little effect of nonlinearity</td><td>needs a wide linear range</td></tr>
+      <tr><td>Higher order</td><td>better spectral efficiency, points closer, more sensitive</td><td>more distance between points than PSK of the same M</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>AM/AM, AM/PM and how to live with them</h2>
+    <ul>
+      <li>HPAs operate at <b>compression</b> to maximize efficiency → <b>AM/AM</b> (outer points compressed) and <b>AM/PM</b> (phase rotated with amplitude).</li>
+      <li>A high <b>PAPR</b> (peak-to-average power ratio) needs dynamic range. <b>OQPSK</b> offsets the I and Q streams by one bit (half a symbol), so the signal trajectory never crosses zero.</li>
+      <li><b>π/4-DQPSK</b>: two QPSK constellations 45° apart; information is carried by the transitions, which also avoid zero.</li>
+      <li><b>APSK</b>: points on rings that share the same compression. 16APSK has 2 rings vs 3 in 16QAM; 32APSK 3 vs 5 in 32QAM. Fewer rings are easier to pre-compensate.</li>
+      <li><b>Adjacent satellites</b> in GEO sit ~2° apart: earth stations must limit EIRP per bandwidth towards them (accurate pointing, low sidelobes). Phase noise of oscillators also degrades the constellation.</li>
+    </ul>
+    <div class="ex mcq" id="u02-2a" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">Why does 16APSK outperform 16QAM on a satellite channel with a saturated TWTA?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>It needs less bandwidth</span></button><button class="mcq-o" data-k="b"><i>B</i><span>It has more points</span></button><button class="mcq-o" data-k="c"><i>C</i><span>It uses only 2 amplitude rings, so compression is easier to compensate</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Both carry 4 bits/symbol. APSK places its 16 points on 2 rings (4 + 12), so the amplifier's AM/AM and AM/PM act on only two amplitudes, which can be pre-distorted; 16QAM has 3 rings and more irregular distortion.</details></div>
+    <div class="ex mcq" id="u02-2b" data-mcq="a"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">What is the purpose of the half-symbol offset in OQPSK?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>To keep the trajectory away from zero and reduce envelope fluctuations</span></button><button class="mcq-o" data-k="b"><i>B</i><span>To double the bit rate</span></button><button class="mcq-o" data-k="c"><i>C</i><span>To make the signal differential</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Only one of I or Q changes at a time, so phase jumps are at most 90° and the envelope never collapses through the origin — a lower PAPR, friendlier to a nonlinear amplifier.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Intermodulation, mixers & receiver architectures" data-short="IMD & receivers" data-badge="MATH" data-time="25 min" data-level="Intermediate"
+  data-sub="How amplifier nonlinearity creates new tones next to your signals, and how receivers translate frequency without letting the image in.">
+  <div class="stage" data-widget="imd"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Two strong carriers through an amplifier that is even slightly nonlinear produce new “ghost” carriers. Most land far away, but two of them — 2f₁ − f₂ and 2f₂ − f₁ — fall right next to the real ones, where no filter can remove them.</p></div>
+    <div class="s-key">The third-order products 2f₁ − f₂ and 2f₂ − f₁ are the troublemakers: they fall in band and grow 3 dB per dB of input.</div>
+    <ul class="s-learn"><li>Define the compression point</li><li>Derive the second- and third-order products of a two-tone input</li><li>Explain IP3, SFDR and the image frequency</li><li>Compare direct and heterodyne receivers</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Compression</h2>
+    <p>At low input the gain is linear (the small-signal asymptote). As the input grows the gain drops; the <b>compression point</b> is where it is 1 dB (or 3 dB) below the asymptote.</p>
+    <h2><span class="lv core">CORE</span>Two tones through a power series</h2>
+    <div class="xsteps" data-delay="2"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>WHERE THE PRODUCTS COME FROM</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Model: \( V_{out}=A_0+A_1V_{in}+A_2V_{in}^2+A_3V_{in}^3+\dots \) with \( V_{in}=V_1\cos\omega_1 t+V_2\cos\omega_2 t \).</li><li>Second order \(A_2V_{in}^2\): DC, \(2\omega_1\), \(2\omega_2\), \(\omega_1\pm\omega_2\) — usually far outside the band.</li><li>Third order \(A_3V_{in}^3\): \(3\omega\), \(2\omega_1\pm\omega_2\), \(2\omega_2\pm\omega_1\).</li><li>\(2\omega_1-\omega_2\) and \(2\omega_2-\omega_1\) sit next to the carriers: <b>the troublemakers</b>.</li><li>Slide example: f₁ = 7.224, f₂ = 7.227 MHz → 3rd order 7.221 and 7.230 MHz; 5th order 7.218 and 7.233 MHz.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <ul>
+      <li><b>IP3</b> (third-order intercept) and <b>SFDR</b> (spurious-free dynamic range) measure linearity. In a cascade, each stage's OIP3 is multiplied by the gain of the following stages.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>Receivers and mixers</h2>
+    <table>
+      <tr><th>Architecture</th><th>How it works</th></tr>
+      <tr><td>Direct I&Q</td><td>band-select → LNA → two mixers driven by LO and LO + 90° → low-pass filters give I and Q</td></tr>
+      <tr><td>Heterodyne</td><td>RF stage selects a band (band-select + <b>image-rejection</b> filter); IF stage amplifies and filters at a <b>constant</b> frequency</td></tr>
+    </table>
+    <ul>
+      <li><b>Image frequency</b>: the frequency mirrored about the LO gives the same IF; it must be filtered <b>before</b> the mixer.</li>
+      <li>Filter examples: interferer 25 dB above, SIR target 15 dB → 40 dB stop band; interferer 40 dB above, SIR 20 dB → 60 dB. A 0.5% fractional bandwidth is 50 MHz at 10 GHz.</li>
+      <li><b>Mixers</b>: ideal = multiplier (frequency translation). Real: a nonlinearity plus a summer (square-law term gives the product) or a switch driven by the LO (linear time-varying). Single- and double-balanced versions suppress <b>LO feedthrough</b> and improve port isolation. Specs: conversion gain, NF, isolation, spurious m·f<sub>LO</sub> ± n·f<sub>RF</sub>, IP3.</li>
+    </ul>
+    <div class="ex" id="u02-3a" data-ans="7.221" data-tol="0.0005"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">f₁ = 7.224 MHz, f₂ = 7.227 MHz. Frequency of 2f₁ − f₂ (MHz)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Just compute it — it falls just below f₁.</details><details><summary>Full solution</summary>2 × 7.224 − 7.227 = <b>7.221 MHz</b>.</details></div>
+    <div class="ex" id="u02-3b" data-ans="40" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Input tones 20 dB below IP3. How many dB below the carriers are the third-order products?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Carriers rise 1 dB/dB, IM3 rises 3 dB/dB; they meet at IP3.</details><details><summary>Full solution</summary>Carrier at −20 dB, IM3 at 3 × (−20) = −60 dB relative to IP3 → C/IM3 = <b>40 dB</b>.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

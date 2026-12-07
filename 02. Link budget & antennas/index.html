@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02. Link budget &amp; antennas · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="02. Link budget &amp; antennas · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="02" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>02. Link budget &amp; antennas</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="The power link budget & antennas" data-short="Link budget & antennas" data-badge="MATH" data-time="25 min" data-level="Beginner"
+  data-sub="How much transmitted power reaches the receiver, and how the size of an antenna sets its beam and its gain.">
+  <div class="stage" data-widget="aperture"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A light bulb lights the whole room; a torch puts the same power into a narrow spot. Antennas work the same way: concentrating the power (gain) is what makes a weak satellite transmitter readable on the ground. And the beam of an antenna is simply the Fourier transform of the current that flows on it.</p></div>
+    <div class="s-key">P<sub>r</sub> = EIRP·A<sub>e</sub>/(4πR²L); an aperture of length L gives a beam θ ≈ λ/L because the pattern is the Fourier transform of the aperture current.</div>
+    <ul class="s-learn"><li>Write the one-way link budget and define EIRP</li><li>Link directivity to beamwidth</li><li>Compute a beamwidth from antenna size and λ</li><li>Choose antenna types for satellite and ground</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Spreading power over a sphere</h2>
+    <p>At range \(R\) the field amplitude falls as 1/R (the power spreads over a sphere of area 4πR²) and the phase shifts by 2πR/λ (the delay R/c). An isotropic antenna radiates the same in every direction; a directional one concentrates power in its pointing direction.</p>
+    <div class="formula" data-name="One-way received power"><div class="f-head"><span class="t">LAW</span>One-way received power<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{Pr}{P_r}=\frac{\h{Pt}{P_t}\,\h{Gt}{G_t}\,\h{Ae}{A_e}}{4\pi \h{Rr}{R}^2\,\h{L}{L}}=\frac{\h{EIRP}{\mathrm{EIRP}}\cdot \h{Ae}{A_e}}{4\pi \h{Rr}{R}^2\,\h{L}{L}},\qquad \h{EIRP}{\mathrm{EIRP}}=\h{Pt}{P_t}\h{Gt}{G_t}</div><div class="f-note">EIRP is the power an isotropic antenna would need to give the same power density. By reciprocity an antenna has the same pattern, gain and effective area in TX and RX.</div></div>
+    <div class="formula" data-name="Directivity (rough approximation)"><div class="f-head"><span class="t">DEFINITION</span>Directivity (rough approximation)<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{D}{D}=\frac{\text{max radiation intensity}}{\text{average radiation intensity}}\approx\frac{4\pi}{\h{Om}{\Omega}_{beam}}</div><div class="f-note">Isotropic: 1. Hemispherical: 2. A 90°×90° beam: ≈ 4π/(π/2)² ≈ 5.</div></div>
+
+    <h2><span class="lv core">CORE</span>The beam is a Fourier transform</h2>
+    <ul>
+      <li><b>Hertzian dipole</b> (L ≪ λ): near field for kr ≪ 1 (Fresnel region), far field for kr ≫ 1 (Fraunhofer region), where \(E_\theta\propto\sin\theta\) and the polarization is vertical.</li>
+      <li><b>Dipole of length L</b>: by superposition, the far-field pattern is the <b>Fourier transform of the current</b> along the wire. Uniform current → a sinc pattern with −3 dB width ≈ 0.88 λ/L. A half-wave dipole with sinusoidal current gives cos(π/2·cosθ)/sinθ.</li>
+      <li><b>Planar aperture</b> L<sub>a</sub>×L<sub>e</sub>: the 2-D Fourier transform of the aperture current, sinc(L<sub>a</sub>sinθ/λ)·sinc(L<sub>e</sub>sinφ/λ).</li>
+    </ul>
+    <div class="formula" data-name="Beamwidth of an aperture"><div class="f-head"><span class="t">RESULT</span>Beamwidth of an aperture<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{th}{\theta_{3dB}}\approx 0.88\,\frac{\h{lam}{\lambda}}{\h{La}{L}}\ \approx\ \frac{\h{lam}{\lambda}}{\h{La}{L}}</div><div class="f-note">Bigger antenna (in wavelengths) → narrower beam → more gain. Spaceborne SAR antenna 10 m × 1 m at λ = 5.67 cm: θ<sub>a</sub> = 0.325°, θ<sub>e</sub> = 3.25°.</div></div>
+    <table>
+      <tr><th>Case</th><th>λ</th><th>d<sub>a</sub> × d<sub>e</sub></th><th>θ<sub>a</sub></th><th>θ<sub>e</sub></th></tr>
+      <tr><td>Airborne SAR</td><td>3.1 cm</td><td>1.8 × 0.18 m</td><td>0.987°</td><td>9.87°</td></tr>
+      <tr><td>Spaceborne SAR</td><td>5.67 cm</td><td>10 × 1 m</td><td>0.325°</td><td>3.25°</td></tr>
+    </table>
+    <p>A <b>parabolic reflector</b> works because every path from the focus to a plane perpendicular to the axis has the same length (FA′A = FB′B = …): the feed's spherical wave leaves the dish as a plane wave. GEO satellites use a ≈17° <b>global beam</b>, or narrow <b>spot beams</b> and shaped beams.</p>
+
+    <h2><span class="lv adv">ADVANCED</span>Choosing an antenna</h2>
+    <table>
+      <tr><th>Where</th><th>Type</th><th>Efficiency</th><th>Pointing</th><th>Use</th></tr>
+      <tr><td>Satellite</td><td>Isotropic</td><td>low</td><td>none</td><td>telemetry; low-frequency subsurface radar</td></tr>
+      <tr><td>Satellite</td><td>Wide beam</td><td>medium</td><td>low accuracy</td><td>wide-coverage low-rate comms; GNSS</td></tr>
+      <tr><td>Satellite</td><td>Spot beam</td><td>high</td><td>accurate</td><td>high-rate comms; radar</td></tr>
+      <tr><td>Ground</td><td>Isotropic / hemispherical</td><td>low</td><td>none</td><td>handhelds; GNSS receivers</td></tr>
+      <tr><td>Ground</td><td>Narrow / very narrow</td><td>high / very high</td><td>accurate</td><td>GEO TV dishes; satellite data-link stations</td></tr>
+    </table>
+
+    <div class="ex" id="u01-3a" data-ans="0.325" data-tol="0.003"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Azimuth beamwidth (degrees) of a 10 m antenna at λ = 5.67 cm, using θ ≈ λ/L?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>θ = λ/L in radians, then × 180/π.</details><details><summary>Full solution</summary>0.0567/10 = 5.67 mrad = <b>0.325°</b>.</details></div>
+    <div class="ex mcq" id="u01-3b" data-mcq="a"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Doubling the length of an aperture (same λ) does what to its beam?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Halves the beamwidth and roughly doubles the 1-D directivity</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Doubles the beamwidth</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Changes only the sidelobe level</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>θ ≈ λ/L, so twice the length gives half the beamwidth; directivity ≈ 4π/Ω grows accordingly. Sidelobes depend on the illumination taper, not on the length.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Phased arrays: steering a beam electronically" data-short="Phased arrays" data-badge="MATH" data-time="30 min" data-level="Intermediate"
+  data-sub="How N elements with controlled phases form and steer a beam, when grating lobes appear and what limits bandwidth and sidelobes.">
+  <div class="stage" data-widget="array"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A school of fish turns as one because each fish reacts with a tiny, orderly delay after its neighbour. A phased array steers its beam the same way: a progressive phase along the elements, no moving parts. Iridium satellites, LEO user terminals and AWACS all rely on it.</p></div>
+    <div class="s-key">The array factor sin(Nπd sinθ/λ)/sin(πd sinθ/λ) gives a main lobe and, if the spacing is too large, grating lobes; keep d/λ &lt; 1/(1+|sin θ₀|).</div>
+    <ul class="s-learn"><li>Write the array factor and find nulls and grating lobes</li><li>Steer the beam with a linear phase</li><li>Explain the bandwidth limit of phase steering</li><li>List what limits the sidelobe level</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Adding N waves</h2>
+    <p>Isotropic unit-gain elements, spacing \(d\), a plane wave from angle θ in the far field. Each element sees the wave with an extra phase 2πd sinθ/λ. Summing N of them:</p>
+    <div class="formula" data-name="Array factor of a uniform linear array"><div class="f-head"><span class="t">RESULT</span>Array factor of a uniform linear array<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{AF}{E_a}(\h{th0}{\theta})=\frac{\sin\!\big(\h{Nel}{N}\pi \h{dsp}{d}\sin\theta/\h{lam}{\lambda}\big)}{\sin\!\big(\pi \h{dsp}{d}\sin\theta/\h{lam}{\lambda}\big)}</div><div class="f-note">Numerator zeros = nulls. Denominator zeros (d sinθ = kλ) = full-height grating lobes. Resolution ≈ λ/(Nd). With identical non-isotropic elements: E = E<sub>element</sub>·E<sub>a</sub> (pattern multiplication).</div></div>
+
+    <h2><span class="lv core">CORE</span>Steering and the no-grating-lobe rule</h2>
+    <p>Give element k the coefficient \(a_k = e^{-j2\pi k d\sin\theta_0/\lambda}\): the maximum moves to θ₀. The beam widens as it scans, Δθ ≈ λ/(Nd cosθ₀).</p>
+    <div class="formula" data-name="No grating lobes when steering to θ₀"><div class="f-head"><span class="t">CONDITION</span>No grating lobes when steering to θ₀<span class="hint">hover the symbols ↓</span></div><div class="tex">\frac{\h{dsp}{d}}{\h{lam}{\lambda}} \lt \frac{1}{1+|\sin\h{th0}{\theta_0}|}\qquad\left(\text{conservative: } \frac{1-1/N}{1+|\sin\theta_0|}\right)</div><div class="f-note">Broadside: d = λ/2 is safe. θ₀ = 45° → d/λ ≈ 0.59; θ₀ = 60° → ≈ 0.53.</div></div>
+    <div class="xsteps" data-delay="2"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>WHY PHASE STEERING HAS A BANDWIDTH LIMIT</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Phase shifters apply the phase 2πkd sinθ₀/λ, correct only at the design frequency f.</li><li>At f + Δf the same phases point the beam to θ₀ + Δθ with \( (f+\Delta f)\sin(\theta_0+\Delta\theta) = f\sin\theta_0 \).</li><li>Linearizing: \( \Delta\theta \approx -\dfrac{\Delta f}{f}\tan\theta_0 \) — higher frequencies move toward broadside.</li><li>Example: a 2° beam (0.035 rad) scanned to 60° tolerates \( \Delta f/f \approx 0.035/\tan 60^\circ \approx 2\% \).</li><li>Wider bandwidth needs <b>true time delays</b> \(h_k(t)=\delta(t-kd\sin\theta_0/c)\), at least per subarray. Fill time = L sinθ₀/c.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+
+    <h2><span class="lv adv">ADVANCED</span>Technology and sidelobe limits</h2>
+    <ul>
+      <li><b>Steering</b>: phase shifters, time delay, frequency scanning, Blass arrays. <b>Phase shifters</b>: PIN diode; ferrite (non-reciprocal; latching toroids hold their state by hysteresis); dual-mode ferrite.</li>
+      <li><b>Feeds</b>: constrained (series/parallel; Butler and Blass matrices; IF beamformers) or space-fed (lens/reflection); the <b>Rotman lens</b> (0.5–70 GHz, multi-octave, many beams); active arrays with <b>T/R modules</b>.</li>
+      <li><b>Systems</b>: Iridium (3 L-band MMIC panels per satellite, 16 beams per panel, 66 satellites), AWACS (4000-slot waveguide, first very-low-sidelobe radar antenna), PAVE PAWS (UHF, 1 792 T/R per face), COBRA DANE (L band, 15.4 MW peak), THAAD (X band, 25 344 T/R per face).</li>
+      <li><b>Sidelobe limits</b>: mutual coupling, failed or thinned elements, position errors, calibration, feed accuracy, random amplitude/phase errors. The mean pattern is only slightly attenuated, but a residual floor RSL ≈ (σ<sub>w</sub>² + σ<sub>φ</sub>²)/(ηN) appears. A p-bit phase shifter has peak error π/2<sup>p</sup> and rms error π/(√3·2<sup>p</sup>). The peak sidelobe is Rice-distributed (Marcum Q).</li>
+    </ul>
+
+    <div class="ex" id="u01-4a" data-ans="2.02" data-tol="0.05"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Fractional bandwidth (in %) tolerated by a 2° beam (0.035 rad) scanned to 60°, using |Δθ| = (Δf/f)·tanθ₀?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Set Δθ equal to the beamwidth.</details><details><summary>Full solution</summary>Δf/f = 0.035/tan60° = 0.035/1.732 = 0.0202 → <b>≈ 2%</b>.</details></div>
+    <div class="ex" id="u01-4b" data-ans="0.1134" data-tol="0.001"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">RMS phase error (rad) of a 4-bit phase shifter?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Uniform quantization error with step 2π/2<sup>p</sup>: rms = step/√12.</details><details><summary>Full solution</summary>π/(√3·2⁴) = 3.1416/(1.732×16) = <b>0.113 rad</b> (≈ 6.5°).</details></div>
+    <div class="ex mcq" id="u01-4c" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Intermediate</span></div><div class="ex-q">An array with d = 0.7λ is steered to 45°. What happens?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Nothing special</span></button><button class="mcq-o" data-k="b"><i>B</i><span>The main lobe disappears</span></button><button class="mcq-o" data-k="c"><i>C</i><span>A grating lobe enters visible space</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>The limit is 1/(1 + sin45°) = 0.586. With d/λ = 0.7 the condition fails: sinθ = sin45° − 1/0.7 = −0.72 is a real angle (≈ −46°), so a full-height grating lobe appears there.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

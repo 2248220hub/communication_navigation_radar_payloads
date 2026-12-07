@@ -1,0 +1,86 @@
+<!-- Module 03 · Detection & receiver noise — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="The matched filter" data-short="Matched filter" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="Which receiving filter gives the highest peak SNR, why that SNR depends only on signal energy, and what the output looks like.">
+  <div class="stage" data-widget="matched"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>An emperor penguin chick finds its parent among thousands of calling adults because it is “tuned” to one voice. A matched filter does exactly that: it correlates what arrives with the shape it expects, so the signal adds up and the noise does not.</p></div>
+    <div class="s-key">The filter h(t) = s*(t₀ − t) maximizes the peak SNR, which equals 2E/N₀: only the signal energy matters, so long pulses help.</div>
+    <ul class="s-learn"><li>Derive the matched filter from the Schwarz inequality</li><li>State peak SNR = 2E/N₀</li><li>Describe the output as the autocorrelation, width ≈ 1/B</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Let the signal through, keep the noise out</h2>
+    <p>The receiving filter H(f) should pass all of the useful signal and reject as much white noise (PSD N₀/2) as possible. To beat a detection threshold what matters is the <b>peak</b> SNR: instantaneous signal power at the sampling time over average noise power. Change the pulse length in the widget: a longer pulse at the same amplitude carries more energy and the filtered peak stands higher above the noise.</p>
+    <x-steps title="Deriving the matched filter" delay="2">
+      <step>Output at t₀: \( y(t_0)=\int H(f)S(f)e^{j2\pi f t_0}\,df \); noise power \( P_N=\tfrac{N_0}{2}\int |H(f)|^2 df \).</step>
+      <step>Schwarz: \( \left|\int f g\right|^2 \le \int|f|^2\int|g|^2 \), with equality when \( g = \alpha f^* \).</step>
+      <step>Apply it with \( f=H \), \( g=S e^{j2\pi f t_0} \): \( \dfrac{|y(t_0)|^2}{P_N}\le \dfrac{\int|S|^2}{N_0/2}=\dfrac{2E}{N_0} \).</step>
+      <step>Equality for \( H(f)=\alpha S^*(f)e^{-j2\pi f t_0} \), i.e. \( h(t)=\alpha s^*(t_0-t) \). Choose t₀ = τ<sub>P</sub> so the filter is causal.</step>
+    </x-steps>
+    <x-f name="Matched filter and its peak SNR" tag="THEOREM">
+      \h{H}{H}(f)=\alpha\,\h{S}{S}^*(f)\,e^{-j2\pi f t_0}\qquad \text{peak SNR}=\frac{2\h{E}{E}}{\h{N0}{N_0}}
+      <note>|H| equals the signal spectrum modulus; the phase of H cancels the signal's phase. The SNR depends only on the energy E, not on the waveform.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>What the output looks like</h2>
+    <ul>
+      <li>The output is the <b>autocorrelation</b> of the signal, delayed by t₀, with effective width ≈ <b>1/B</b> (B = signal bandwidth). Compare the inverse filter restricted to B: B·sinc[B(t − t₀)].</li>
+      <li>High SNR needs high energy, i.e. a <b>long pulse</b>. A constant-envelope (phase-only modulated) waveform lets the power amplifier run near compression. This is the root of <b>pulse compression</b> in the radar part.</li>
+    </ul>
+    <x-mcq id="u01-5a" answer="b" lvl="Intermediate">Two pulses have the same energy but different shapes. With matched filters, their peak SNRs are…
+      <opt>higher for the shorter pulse</opt><opt>equal</opt><opt>higher for the wider-band pulse</opt>
+      <why>Peak SNR = 2E/N₀ depends only on energy. Bandwidth changes the <i>width</i> of the output peak (≈ 1/B), i.e. resolution, not its height relative to noise.</why></x-mcq>
+    <x-think>Why must t₀ be at least the pulse duration τ<sub>P</sub>? What would happen with a smaller t₀?</x-think>
+  </div>
+</section>
+
+<section class="lesson" data-title="Receiver noise: noise figure, temperature and cascades" data-short="Receiver noise" data-badge="MATH" data-time="25 min" data-level="Intermediate"
+  data-sub="Where receiver noise comes from, how noise figure and equivalent temperature describe it, and why the first stage dominates.">
+  <div class="stage" data-widget="noise"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>In a whispering game, the mistake of the <i>first</i> child is copied by everyone after; once the message has been shouted, later mistakes barely matter. Receiver chains behave the same: the noise of the first amplifier sets the noise of the whole chain, if its gain is high.</p></div>
+    <div class="s-key">T<sub>E</sub> = T<sub>E1</sub> + T<sub>E2</sub>/G₁ + T<sub>E3</sub>/(G₁G₂) + …: put a high-gain low-noise amplifier first.</div>
+    <ul class="s-learn"><li>Compute thermal noise power kTB</li><li>Convert between noise figure F and T<sub>E</sub> = (F−1)T₀</li><li>Apply the Friis formula (slide example 152.5 K)</li><li>Build up antenna noise temperature</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Thermal noise</h2>
+    <p>Any resistor at T &gt; 0 K shows a random Gaussian voltage with variance 4kTRB. Into a matched load it delivers the <b>available noise power kTB</b>, with a flat (white) spectrum up to ~10⁴ GHz. A filter colours it: S<sub>y</sub>(f) = |H(f)|²S<sub>x</sub>(f).</p>
+    <x-f name="Available noise power" tag="LAW">
+      \h{Pn}{P_N}=\h{kB}{k}\,\h{Tk}{T}\,\h{Bn}{B}
+      <note>k = 1.38×10⁻²³ J/K. At 290 K: −204 dBW/Hz, so a 1 MHz bandwidth gives −144 dBW.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Noise figure, equivalent temperature, cascades</h2>
+    <x-f name="Noise figure and equivalent noise temperature" tag="DEFINITION">
+      \h{F}{F}=\frac{P_{si}/P_{ni}}{P_{so}/P_{no}}\Big|_{T_0=290\,K},\qquad \h{TE}{T_E}=(\h{F}{F}-1)\,\h{T0}{T_0},\qquad \h{Ts}{T_s}=T_{in}+\h{TE}{T_E}
+      <note>F ≥ 1; a noiseless device has F = 1, T<sub>E</sub> = 0. T<sub>E</sub> is easier when the source is not at 290 K. P<sub>no</sub> = F·G·kT₀B.</note>
+    </x-f>
+    <x-f name="Friis cascade formula" tag="RESULT">
+      \h{TE}{T_E}=T_{E1}+\frac{T_{E2}}{\h{G}{G}_1}+\frac{T_{E3}}{\h{G}{G}_1\h{G}{G}_2}+\dots
+      <note>Each stage's noise is divided by the gain in front of it — the first stage must be a high-gain, low-noise amplifier (LNA).</note>
+    </x-f>
+    <x-steps title="Slide example: system noise temperature" delay="1.8">
+      <step>T<sub>in</sub> = 50 K; RF stage 50 K, 23 dB (×200); mixer 500 K, −10 dB (×0.1); IF stage 1000 K.</step>
+      <step>Mixer contribution: 500/200 = 2.5 K.</step>
+      <step>IF contribution: 1000/(200 × 0.1) = 1000/20 = 50 K.</step>
+      <step><b>T<sub>s</sub> = 50 + 50 + 2.5 + 50 = 152.5 K.</b> The lossy mixer makes the IF stage matter again.</step>
+    </x-steps>
+    <h2><span class="lv adv">ADVANCED</span>Antenna noise and the DSN examples</h2>
+    <x-f name="Antenna noise temperature (ground station)" tag="RESULT">
+      T_a=\frac{T_{cb}}{L_{atm}L_{horn}L_{wg}}+\frac{T_{atm}}{L_{horn}L_{wg}}+\frac{T_{horn}}{L_{wg}}+T_{wg},\qquad T_{lossy}=\Big(1-\frac1L\Big)T_p,\qquad T_s=T_a+T_{LNA}+\frac{T_f}{G_{LNA}}
+      <note>Each lossy element both attenuates what is in front of it and adds its own noise (1 − 1/L)·T<sub>physical</sub>.</note>
+    </x-f>
+    <table>
+      <tr><th>NASA DSN case</th><th>T<sub>a</sub></th><th>T<sub>RX</sub></th><th>T<sub>s</sub></th></tr>
+      <tr><td>8.4 GHz, horn + waveguide cooled to 6 K</td><td>4.91 K</td><td>5.0 K</td><td><b>9.91 K</b></td></tr>
+      <tr><td>8.4 GHz, horn + waveguide at 263 K</td><td>10.33 K</td><td>5.0 K</td><td>15.33 K (1.9 dB worse)</td></tr>
+      <tr><td>32 GHz, cryo-cooled</td><td>10.67 K</td><td>15.2 K</td><td>25.87 K</td></tr>
+    </table>
+    <p>External noise (ITU-R P.372): lightning, man-made noise, atmospheric gases and hydrometeors, the ground in the beam, galactic noise, the Sun, the 2.7 K cosmic background.</p>
+    <x-ex id="u01-6a" ans="152.5" tol="0.3" lvl="Basic">Reproduce the slide: T<sub>in</sub> = 50 K, stages (50 K, ×200), (500 K, ×0.1), (1000 K). System temperature in K?
+      <hint>T<sub>s</sub> = T<sub>in</sub> + T₁ + T₂/G₁ + T₃/(G₁G₂).</hint><sol>50 + 50 + 500/200 + 1000/20 = <b>152.5 K</b>.</sol></x-ex>
+    <x-ex id="u01-6b" ans="169.6" tol="0.5" lvl="Basic">Equivalent noise temperature (K) of an amplifier with noise figure 2 dB?
+      <hint>Convert F to linear first.</hint><sol>F = 10^0.2 = 1.585 → T<sub>E</sub> = 0.585 × 290 = <b>169.6 K</b>.</sol></x-ex>
+    <x-mcq id="u01-6c" answer="a" lvl="Intermediate">Why is a lossy cable placed <i>before</i> the LNA so harmful?
+      <opt>Its loss divides the signal and its noise is not reduced by any gain in front of it</opt><opt>It adds intermodulation</opt><opt>It changes the bandwidth</opt>
+      <why>A passive loss L acts like a stage with gain 1/L and T<sub>E</sub> = (L − 1)T<sub>p</sub>: it adds noise at the very front and also multiplies the noise of every following stage by L.</why></x-mcq>
+  </div>
+</section>

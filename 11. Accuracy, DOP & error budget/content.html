@@ -1,0 +1,100 @@
+<!-- Module 11 · Accuracy, DOP & error budget — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="DOP & accuracy measures" data-short="DOP & accuracy" data-badge="EXPLORE" data-time="35 min" data-level="Intermediate"
+  data-sub="How satellite geometry amplifies the range error, and how accuracy is quoted as RMS, CEP, 2DRMS or SEP.">
+  <div class="stage" data-widget="skyplot"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A hawk locates a sound with two ears; if both ears point almost the same way, a tiny timing error becomes a big error in direction. Spread the “ears” around the sky and the uncertainty shrinks. DOP is exactly that amplification factor.</p></div>
+    <div class="s-key">cov(δx) = σ²<sub>UERE</sub>(HᵀH)⁻¹; position error = PDOP × UERE. Low DOP = satellites spread across the sky.</div>
+    <ul class="s-learn"><li>Derive the DOP from H</li><li>Distinguish GDOP, PDOP, HDOP, VDOP, TDOP</li><li>Turn σ into probabilities (1-D, 2-D)</li><li>Convert between CEP, 2DRMS, SEP…</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>UERE × DOP</h2>
+    <x-f name="Error propagation through the geometry" tag="RESULT">
+      \delta\mathbf x=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\delta\boldsymbol\rho,\qquad E[\delta\boldsymbol\rho\,\delta\boldsymbol\rho^T]=\h{sU}{\sigma_{UERE}}^2\mathbf I\;\Rightarrow\;\mathrm{cov}(\delta\mathbf x)=\h{sU}{\sigma_{UERE}}^2(\mathbf H^T\mathbf H)^{-1}=\h{sU}{\sigma_{UERE}}^2[D_{ij}]
+      <note>UERE (User Equivalent Range Error): the random pseudorange error. DOP: its amplification by the instantaneous geometry. Both vary in time → accuracy is described statistically.</note>
+    </x-f>
+    <table>
+      <tr><th>DOP</th><th>Definition</th><th>Scales</th></tr>
+      <tr><td>GDOP</td><td>√(D₁₁ + D₂₂ + D₃₃ + D₄₄)</td><td>position + time</td></tr>
+      <tr><td>PDOP</td><td>√(D₁₁ + D₂₂ + D₃₃)</td><td>3-D position</td></tr>
+      <tr><td>HDOP</td><td>√(D₁₁ + D₂₂)</td><td>horizontal (east, north)</td></tr>
+      <tr><td>VDOP</td><td>√D₃₃</td><td>vertical</td></tr>
+      <tr><td>TDOP</td><td>√D₄₄ / c</td><td>time</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>From σ to probabilities</h2>
+    <ul>
+      <li><b>1-D, fixed geometry</b>: σ<sub>z</sub> = VDOP·σ<sub>UERE</sub>, Gaussian → 68% within 1σ, 95% within 2σ. Variable geometry: average over the DOP distribution, P(|δz| &lt; z) = Σ p<sub>VDOP</sub>(x)·erf(z/(√2 x σ<sub>UERE</sub>)).</li>
+      <li><b>2-D</b>: bivariate Gaussian with error ellipses; P(inside the mσ ellipse) = 1 − e<sup>−m²/2</sup> → 0.39 (1σ), 0.86 (2σ). drms = √(σ<sub>x</sub>² + σ<sub>y</sub>²) = HDOP·σ<sub>UERE</sub>; P(within drms) 0.63–0.69, P(within 2drms) 0.95–0.98.</li>
+      <li><b>Availability</b>: % of time the service meets the requirement (e.g. PDOP &lt; 6), on a 5° grid every 5 min over 12 h; depends on the mask angle and on how many satellites (21–24) work.</li>
+    </ul>
+    <table>
+      <tr><th>From ↓ / To →</th><th>RMS vert.</th><th>CEP</th><th>RMS hor.</th><th>R95 hor.</th><th>2DRMS</th><th>RMS 3-D</th><th>SEP</th></tr>
+      <tr><td>RMS (vertical)</td><td>1</td><td>0.44</td><td>0.53</td><td>0.91</td><td>1.1</td><td>1.1</td><td>0.88</td></tr>
+      <tr><td>CEP</td><td>2.27</td><td>1</td><td>1.2</td><td>2.1</td><td>2.4</td><td>2.5</td><td>2.0</td></tr>
+      <tr><td>RMS (horizontal)</td><td>1.87</td><td>0.83</td><td>1</td><td>1.7</td><td>2</td><td>2.1</td><td>1.7</td></tr>
+      <tr><td>R95 (horizontal)</td><td>1.10</td><td>0.48</td><td>0.59</td><td>1</td><td>1.2</td><td>1.2</td><td>0.96</td></tr>
+      <tr><td>2DRMS</td><td>0.91</td><td>0.42</td><td>0.5</td><td>0.83</td><td>1</td><td>1.1</td><td>0.85</td></tr>
+      <tr><td>RMS (3-D)</td><td>0.91</td><td>0.4</td><td>0.48</td><td>0.83</td><td>0.91</td><td>1</td><td>0.79</td></tr>
+      <tr><td>SEP</td><td>1.14</td><td>0.5</td><td>0.59</td><td>1.04</td><td>1.18</td><td>1.27</td><td>1</td></tr>
+    </table>
+    <p><b>CEP</b>: radius containing 50% of horizontal errors; <b>SEP</b>: its 3-D equivalent; <b>2drms</b>: ≈ 95% horizontal; <b>RMS</b>: one σ (≈ 68%).</p>
+    <x-ex id="u04-3a" ans="32" tol="0.5" lvl="Basic">VDOP = 2, σ<sub>UERE</sub> = 8 m. Vertical error not exceeded 95% of the time (m)?
+      <hint>95% ↔ 2σ in 1-D.</hint><sol>2 · VDOP · UERE = 2 · 2 · 8 = <b>32 m</b>.</sol></x-ex>
+    <x-ex id="u04-3b" ans="42" tol="1" lvl="Basic">A receiver is specified at 100 m 2DRMS. Equivalent CEP (m)?
+      <hint>Row 2DRMS, column CEP: 0.42.</hint><sol>100 × 0.42 = <b>42 m</b>.</sol></x-ex>
+    <x-mcq id="u04-3c" answer="b" lvl="Intermediate">Raising the mask angle from 5° to 15° usually…
+      <opt>lowers both the atmospheric error and the DOP</opt><opt>lowers the atmospheric error but raises the DOP</opt><opt>has no effect on DOP</opt>
+      <why>Low satellites carry the largest tropo/iono delays but also give the best geometry (they spread the lines of sight). Removing them is a trade-off — try it in the sky plot.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Error budget & navigation performance" data-short="Error budget" data-badge="EXPLORE" data-time="25 min" data-level="Intermediate"
+  data-sub="Where the GPS range error comes from in each service, and how accuracy, integrity, continuity and availability define navigation performance.">
+  <div class="stage" data-widget="budget"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A bee colony splits the work: foragers broadcast, the court keeps everything synchronised, workers act independently. The error budget splits the range error the same way — the space and control segments (URE) and the user equipment (UEE).</p></div>
+    <div class="s-key">UERE = URE + UEE, summed as root-sum-square of independent 1σ terms: ≈ 6.6 m PPS, 33.3 m SPS with SA, 8.0 m without SA, 3.3 m with LADGPS.</div>
+    <ul class="s-learn"><li>List the error sources by segment</li><li>Compute the UERE by RSS</li><li>Define accuracy, integrity, continuity, availability</li><li>Know the two ways to reduce the error</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The budget</h2>
+    <table>
+      <tr><th>Segment</th><th>Source (1σ, m)</th><th>PPS</th><th>SPS + SA</th><th>SPS no SA</th><th>SA + LADGPS</th></tr>
+      <tr><td>Space</td><td>clock stability</td><td>3.0</td><td>3.0</td><td>3.0</td><td>0</td></tr>
+      <tr><td>Space</td><td>perturbation predictability</td><td>1.0</td><td>1.0</td><td>1.0</td><td>0</td></tr>
+      <tr><td>Space</td><td>selective availability</td><td>0</td><td>32.3</td><td>0</td><td>0</td></tr>
+      <tr><td>Space</td><td>other (thermal radiation…)</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0</td></tr>
+      <tr><td>Control</td><td>ephemeris prediction</td><td>4.2</td><td>4.2</td><td>4.2</td><td>0</td></tr>
+      <tr><td>Control</td><td>other</td><td>0.9</td><td>0.9</td><td>0.9</td><td>0</td></tr>
+      <tr><td>User</td><td>ionospheric delay</td><td>2.3</td><td>5.0</td><td>5.0</td><td>0</td></tr>
+      <tr><td>User</td><td>tropospheric delay</td><td>2.0</td><td>1.5</td><td>1.5</td><td>0</td></tr>
+      <tr><td>User</td><td>receiver noise & resolution</td><td>1.5</td><td>1.5</td><td>1.5</td><td>1.5</td></tr>
+      <tr><td>User</td><td>multipath</td><td>1.2</td><td>2.5</td><td>2.5</td><td>2.5</td></tr>
+      <tr><td>User</td><td>other (interchannel)</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
+      <tr><td colspan="2"><b>UERE (slides)</b></td><td><b>6.6</b></td><td><b>33.3</b></td><td><b>8.0</b></td><td><b>3.3</b></td></tr>
+    </table>
+    <x-f name="Root-sum-square" tag="RULE">
+      \h{sU}{\sigma_{UERE}}=\sqrt{\textstyle\sum_k \sigma_k^2},\qquad \text{3-D error}\approx \mathrm{PDOP}\cdot\h{sU}{\sigma_{UERE}}
+      <note>Independent errors add in variance; the largest term dominates. PPS uses dual frequency, so its ionospheric term is smaller.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Required Navigation Performance</h2>
+    <table>
+      <tr><th>Parameter</th><th>Definition</th></tr>
+      <tr><td><b>Accuracy</b></td><td>statistics of estimated − true PVT with no failure; typically the 95% error</td></tr>
+      <tr><td><b>Integrity</b></td><td>ability to alert the user in time: probability that the error exceeds the <b>Alarm Limit</b> without an alarm within the <b>Time To Alarm</b></td></tr>
+      <tr><td><b>Continuity</b></td><td>probability that accuracy and integrity hold for the next X s, given they hold now</td></tr>
+      <tr><td><b>Availability</b></td><td>% of time accuracy and integrity requirements are met</td></tr>
+    </table>
+    <p>Requirements range from &lt; 10 cm (geodesy, CAT 3 landing) to &gt; 500 m (fleet management); TTA from 1 s to &gt; 60 s.</p>
+    <ul>
+      <li><b>Reduce σ<sub>UERE</sub></b>: differential GNSS — estimate each pseudorange error and subtract it before solving.</li>
+      <li><b>Reduce DOP</b>: add ranging sources — more MEO satellites, GEO satellites, pseudolites (also useful in urban canyons).</li>
+    </ul>
+    <x-ex id="u04-4a" ans="8.04" tol="0.03" lvl="Intermediate">RSS of the “SPS without SA” column (m)?
+      <hint>Square, sum, square root: 9 + 1 + 0.25 + 17.64 + 0.81 + 25 + 2.25 + 2.25 + 6.25 + 0.25.</hint><sol>√64.7 = <b>8.04 m</b> — the slide's 8.0 m. Adding SA (32.3 m) gives √(64.7 + 1043.3) = 33.3 m.</sol></x-ex>
+    <x-mcq id="u04-4b" answer="c" lvl="Basic">Which property is about warning the user in time?
+      <opt>Accuracy</opt><opt>Continuity</opt><opt>Integrity</opt><opt>Availability</opt>
+      <why>Integrity = the ability to raise an alarm within the Time To Alarm when the error exceeds the Alarm Limit.</why></x-mcq>
+  </div>
+</section>

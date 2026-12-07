@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. GNSS positioning principles · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="07. GNSS positioning principles · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="07" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>07. GNSS positioning principles</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Positioning by ranges" data-short="Positioning by ranges" data-badge="CONCEPT" data-time="20 min" data-level="Beginner"
+  data-sub="How range measurements to known points give a position, why ambiguities appear, and why GNSS users only receive.">
+  <div class="stage" data-widget="trilat"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A homing pigeon released hundreds of km away still finds its loft. GNSS gives the same power to anything with a receiver: anywhere on land, at sea, in the air or in space, in any weather, for any number of users, and with time as well as position.</p></div>
+    <div class="s-key">Each ⟨range, reference point⟩ pair is one nonlinear equation (a sphere); M dimensions need at least M independent equations, plus extra ones to remove ambiguities.</div>
+    <ul class="s-learn"><li>Define GNSS and PVT</li><li>Explain the 1-D, 2-D and 3-D ambiguities</li><li>Explain why satellites transmit and users only receive</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>What a GNSS is</h2>
+    <p>A <b>Global Navigation Satellite System</b> is based on the signals of a constellation of satellites and gives users <b>PVT</b> — position, velocity, time — in a common reference frame, everywhere and in all weather, for an unlimited number of users. Systems: GPS (US), GLONASS (Russia), Galileo (Europe), BeiDou (China).</p>
+    <table>
+      <tr><th>Dimension</th><th>One range gives</th><th>Ambiguity</th><th>Fix</th></tr>
+      <tr><td>1-D (known line)</td><td>2 points</td><td>which side of A?</td><td>add reference B</td></tr>
+      <tr><td>2-D (known surface)</td><td>2 circles meet in 2 points</td><td>which side of AB?</td><td>add reference C</td></tr>
+      <tr><td>3-D (space)</td><td>2 spheres meet in a circle; a 3rd cuts it in 2 points</td><td>2 candidates</td><td>add reference D</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Equations, unknowns and who solves them</h2>
+    <ul>
+      <li>Hypotheses: the coordinate system is defined, the reference positions are <b>exactly known</b>, a device measures the ranges at known times.</li>
+      <li>An <b>angle</b> measurement is a linear equation (a plane); a <b>range</b> is nonlinear (a sphere). At least <b>M equations in M dimensions</b> — e.g. 3 ranges, or 2 angles + 1 range, for 3-D.</li>
+      <li>Radio positioning needs TX and RX at the reference points and at the user, and a <b>known propagation speed</b>.</li>
+      <li>A transmitter is active (power, interference); a receiver is passive. For unlimited, battery-powered users: <b>satellites transmit, users only receive</b>, and <b>each user solves its own system</b> — no central solver; every new user brings its own computing power.</li>
+    </ul>
+    <div class="ex mcq" id="u03-1a" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Why is the GNSS navigation solution computed in each receiver rather than centrally?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Satellites have no computers</span></button><button class="mcq-o" data-k="b"><i>B</i><span>The number of users is unlimited and each already holds its own measurements</span></button><button class="mcq-o" data-k="c"><i>C</i><span>It is more accurate</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>Each satellite takes part in one measurement for every user, but each user has all the measurements it needs. A central solver couldn't scale to an unlimited number of users, while each receiver adds its own computing power.</details></div>
+    <div class="oral">In the widget, add a clock error: why do the three circles stop meeting in one point, and why does the error look the same for all three?</div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Pseudoranges, clocks & reference frames" data-short="Pseudoranges & clocks" data-badge="MATH" data-time="25 min" data-level="Beginner"
+  data-sub="Why the receiver measures pseudoranges, how clock accuracy translates into metres, and which frame the equations live in.">
+  <div class="stage" data-widget="clock"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Light travels 30 cm in a nanosecond. A cheap quartz clock drifts by seconds per day — millions of kilometres of range error. GNSS works anyway because satellites carry atomic clocks and the receiver treats its own clock error as one more unknown.</p></div>
+    <div class="s-key">ρ = r + cδt<sub>u</sub> (+ cδt<sub>s</sub> + ΔS): the receiver clock bias is common to all satellites, so it is a 4th unknown and needs a 4th satellite.</div>
+    <ul class="s-learn"><li>Write the pseudorange equation</li><li>Convert clock accuracy (ppm) into range error</li><li>Explain why 4 satellites are needed</li><li>Distinguish ECI and ECEF</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Timing a signal with an imperfect clock</h2>
+    <p>The receiver measures the arrival time of a signal transmitted at a known time, using its own clock. Its offset δt<sub>u</sub> adds the same error to every measurement taken at that instant.</p>
+    <div class="formula" data-name="Pseudorange"><div class="f-head"><span class="t">DEFINITION</span>Pseudorange<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{rho}{\rho_j}=\h{rj}{r_j}(x_u,y_u,z_u)+\h{c}{c}\,\h{dtu}{\delta t_u}+\h{c}{c}\,\h{dts}{\delta t_{sj}}+\h{dS}{\Delta S_j}</div><div class="f-note">Ideal case: Δt<sub>A</sub> = r<sub>A</sub>/c + δt<sub>u</sub>. Real case adds the satellite clock error δt<sub>s</sub> and extra propagation delay ΔS. The last two are removed with the navigation message and models (“corrected pseudorange”).</div></div>
+    <div class="formula" data-name="Four equations, four unknowns"><div class="f-head"><span class="t">SYSTEM</span>Four equations, four unknowns<span class="hint">hover the symbols ↓</span></div><div class="tex">\sqrt{(x_j-x_u)^2+(y_j-y_u)^2+(z_j-z_u)^2}+c\,\delta t_u-\rho_j^{corr}=0,\qquad j=1\dots4</div><div class="f-note">Satellite clocks are atomic and accurate; the problem is the receiver's quartz clock, solved by estimating δt<sub>u</sub> together with x, y, z.</div></div>
+    <h2><span class="lv core">CORE</span>How good is a clock?</h2>
+    <table>
+      <tr><th>Oscillator</th><th>Accuracy</th><th>Error per day</th><th>c·δt per day</th><th>Time to lose 1 s</th></tr>
+      <tr><td>1% clock</td><td>10⁻²</td><td>864 s</td><td>2.6×10⁸ km</td><td>100 s</td></tr>
+      <tr><td>Microcontroller crystal</td><td>100 ppm</td><td>8.64 s</td><td>2.6×10⁶ km</td><td>≈ 2.8 h</td></tr>
+      <tr><td>Watch crystal</td><td>20 ppm</td><td>1.73 s</td><td>5.2×10⁵ km</td><td>≈ 14 h</td></tr>
+      <tr><td>OCXO</td><td>1 ppb</td><td>86.4 µs</td><td>26 km</td><td>≈ 32 years</td></tr>
+      <tr><td>Rubidium</td><td>10⁻¹²</td><td>86.4 ns</td><td>26 m</td><td>≈ 32 000 years</td></tr>
+      <tr><td>Cesium beam</td><td>10⁻¹³</td><td>8.64 ns</td><td>2.6 m</td><td>≈ 320 000 years</td></tr>
+    </table>
+    <p>A watch keeps time well partly because the wrist keeps it at a constant temperature; an <b>OCXO</b> (oven-controlled crystal) does the same deliberately.</p>
+    <h2><span class="lv adv">ADVANCED</span>Reference frames</h2>
+    <ul>
+      <li><b>ECI</b>: origin at Earth's centre of mass, x-y equatorial, z to the North Pole, x fixed on the celestial sphere; not accelerated, so orbits obey Newton directly.</li>
+      <li><b>ECEF</b>: same origin and z, but x and y at longitudes 0° and 90°, rotating with the Earth. A stationary user has constant coordinates → <b>the navigation equations are written in ECEF</b>.</li>
+    </ul>
+    <div class="ex" id="u03-2a" data-ans="0.2998" data-tol="0.001"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Range error (m) caused by a 1 ns clock error?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Multiply by c.</details><details><summary>Full solution</summary>299 792 458 × 10⁻⁹ = <b>0.2998 m</b>.</details></div>
+    <div class="ex" id="u03-2b" data-ans="25.9" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">An OCXO with 1 ppb accuracy runs for one day. Range error c·δt in km?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>δt = 10⁻⁹ × 86 400 s.</details><details><summary>Full solution</summary>δt = 86.4 µs → 299 792 km/s × 86.4×10⁻⁶ s = <b>25.9 km</b>.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

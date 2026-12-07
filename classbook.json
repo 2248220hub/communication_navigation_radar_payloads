@@ -1,0 +1,165 @@
+{
+  "title": "Satellite Payloads",
+  "subtitle": "an interactive classbook",
+  "description": "An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.",
+  "brand": [
+    "Satellite",
+    "Payloads"
+  ],
+  "credit_short": [
+    "open classbook",
+    "communication, navigation and radar payloads"
+  ],
+  "avatar": "✦",
+  "author": "Leo (from Prof. P. Lombardo's notes)",
+  "key": "satellite-payloads",
+  "lang": "en",
+  "languages": {},
+  "palette": {},
+  "units": [
+    {
+      "id": "01",
+      "name": "Satellite systems & orbits",
+      "part": "Part 1 · Communication payloads",
+      "color": "#2a9d8f",
+      "status": "ready",
+      "folder": "01. Satellite systems & orbits",
+      "blurb": "Why satellites, the first missions, orbit types, coverage, link geometry and visibility."
+    },
+    {
+      "id": "02",
+      "name": "Link budget & antennas",
+      "part": "Part 1 · Communication payloads",
+      "color": "#2e9a78",
+      "status": "ready",
+      "folder": "02. Link budget & antennas",
+      "blurb": "The power link budget, EIRP, antenna gain and aperture, and electronically steered phased arrays."
+    },
+    {
+      "id": "03",
+      "name": "Detection & receiver noise",
+      "part": "Part 1 · Communication payloads",
+      "color": "#3a9a5c",
+      "status": "ready",
+      "folder": "03. Detection & receiver noise",
+      "blurb": "The matched filter and SNR, thermal noise, noise figure, noise temperature and the Friis cascade."
+    },
+    {
+      "id": "04",
+      "name": "Pulse shaping & modulation",
+      "part": "Part 1 · Communication payloads",
+      "color": "#5a9a3e",
+      "status": "ready",
+      "folder": "04. Pulse shaping & modulation",
+      "blurb": "Intersymbol interference, raised-cosine pulses, modulation on nonlinear amplifiers, intermodulation and mixers."
+    },
+    {
+      "id": "05",
+      "name": "Transponders & bit error rate",
+      "part": "Part 1 · Communication payloads",
+      "color": "#7f9a2e",
+      "status": "ready",
+      "folder": "05. Transponders & bit error rate",
+      "blurb": "Bent-pipe and regenerative transponders, and the BER of PSK and QAM schemes."
+    },
+    {
+      "id": "06",
+      "name": "Coding, capacity & satellite internet",
+      "part": "Part 1 · Communication payloads",
+      "color": "#a08a28",
+      "status": "ready",
+      "folder": "06. Coding, capacity & satellite internet",
+      "blurb": "Channel coding, Shannon's limit, the end-to-end link, rain margins, ACM and satellite internet."
+    },
+    {
+      "id": "07",
+      "name": "GNSS positioning principles",
+      "part": "Part 2 · GNSS",
+      "color": "#2f84cb",
+      "status": "ready",
+      "folder": "07. GNSS positioning principles",
+      "blurb": "Positioning by ranges, ambiguities, pseudoranges, clock errors and reference frames."
+    },
+    {
+      "id": "08",
+      "name": "GPS orbits & navigation message",
+      "part": "Part 2 · GNSS",
+      "color": "#3f6fd0",
+      "status": "ready",
+      "folder": "08. GPS orbits & navigation message",
+      "blurb": "The control segment, Kepler orbits and ephemeris, the navigation message and the GPS segments."
+    },
+    {
+      "id": "09",
+      "name": "GNSS signals & receivers",
+      "part": "Part 2 · GNSS",
+      "color": "#5560cf",
+      "status": "ready",
+      "folder": "09. GNSS signals & receivers",
+      "blurb": "PRN codes, maximum-length sequences, CDMA, and the receiver: acquisition, DLL and PLL tracking."
+    },
+    {
+      "id": "10",
+      "name": "Propagation errors & the navigation solution",
+      "part": "Part 2 · GNSS",
+      "color": "#6a58cc",
+      "status": "ready",
+      "folder": "10. Propagation errors & the navigation solution",
+      "blurb": "Ionosphere, troposphere and multipath, and the iterative least-squares position fix."
+    },
+    {
+      "id": "11",
+      "name": "Accuracy, DOP & error budget",
+      "part": "Part 2 · GNSS",
+      "color": "#7a61cc",
+      "status": "ready",
+      "folder": "11. Accuracy, DOP & error budget",
+      "blurb": "DOP from the geometry matrix, accuracy measures, the GPS error budget and navigation performance."
+    },
+    {
+      "id": "12",
+      "name": "Augmentation & Galileo",
+      "part": "Part 2 · GNSS",
+      "color": "#8a55b8",
+      "status": "ready",
+      "folder": "12. Augmentation & Galileo",
+      "blurb": "Differential GNSS, WAAS and EGNOS, and the Galileo system and its five services."
+    },
+    {
+      "id": "13",
+      "name": "Radar equation & detection",
+      "part": "Part 3 · Radar",
+      "color": "#d1495b",
+      "status": "ready",
+      "folder": "13. Radar equation & detection",
+      "blurb": "The radar equation and R⁴ law, duplexer and blind range, detection thresholds, range/angle/Doppler measurement, PRF and clutter."
+    },
+    {
+      "id": "14",
+      "name": "Radar waveforms & processing",
+      "part": "Part 3 · Radar",
+      "color": "#c4473f",
+      "status": "ready",
+      "folder": "14. Radar waveforms & processing",
+      "blurb": "Energy vs resolution, Barker codes, the linear FM chirp and tapering, Doppler tolerance and the coherent Doppler filter bank."
+    },
+    {
+      "id": "15",
+      "name": "SAR & spaceborne radar",
+      "part": "Part 3 · Radar",
+      "color": "#b8483a",
+      "status": "ready",
+      "folder": "15. SAR & spaceborne radar",
+      "blurb": "SAR principles, spaceborne geometry and PRF windows, image quality, radars for space, small SAR constellations and planetary sounders."
+    },
+    {
+      "id": "16",
+      "name": "Exam flashcards",
+      "part": "Exam practice",
+      "color": "#e6824c",
+      "status": "ready",
+      "folder": "16. Exam flashcards",
+      "blurb": "90 oral-exam questions with full solutions in 7 topic decks, plus a mock oral that draws one question from each part."
+    }
+  ]
+}

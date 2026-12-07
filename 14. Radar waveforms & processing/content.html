@@ -1,0 +1,151 @@
+<!-- Module 14 · Radar waveforms & processing — from Prof. P. Lombardo, Satellite Payloads, Part 3 (Radar) -->
+
+<section class="lesson" data-title="Long pulses, energy & range resolution" data-short="Energy vs resolution" data-badge="EXPLORE" data-time="25 min" data-level="Intermediate"
+  data-sub="Why detection needs energy while resolution needs bandwidth, and how a long modulated pulse delivers both.">
+  <div class="stage" data-widget="pulsedes"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A dolphin uses very short, broadband clicks to separate objects centimetres apart: its range resolution is set by bandwidth. A long low tone would carry more energy but blur everything together. Pulse compression gives a radar both at once.</p></div>
+    <div class="s-key">SNR = E/N₀ grows with pulse length; ΔR = cτ/2 for a plain pulse but c/2B for a modulated one. A long modulated pulse gains K = Bτ′ in SNR and keeps ΔR = c/2B — only the blind range grows.</div>
+    <ul class="s-learn"><li>Write SNR as E/N₀</li><li>Derive the range resolution</li><li>Compare lengthened vs compressed pulses</li><li>List the three ways to get energy and resolution</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Energy is what you detect</h2>
+    <x-f name="SNR as energy over noise density" tag="RESULT">
+      \mathrm{SNR}=\frac{P_R}{N_0B}=\frac{P_R\,\h{tau}{\tau_P}}{N_0}=\frac{\h{E}{E}}{\h{N0}{N_0}},\qquad N_0=FkT\quad(B\approx1/\tau_P)
+      <note>Lengthening the pulse raises the energy linearly.</note>
+    </x-f>
+    <x-f name="Range resolution" tag="DERIVATION">
+      \frac{2R_2}{c}-\frac{2R_1}{c}=\h{tau}{\tau_P}\;\Rightarrow\;\Delta R=\frac{c\,\tau_P}{2}\;\xrightarrow{\ \text{compression}\ }\;\Delta R=\frac{c}{2\h{B}{B}}
+      <note>Two echoes are resolved when they don't overlap in time.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Two ways to lengthen the pulse</h2>
+    <table>
+      <tr><th></th><th>A) longer unmodulated τ′ = Kτ</th><th>B) longer modulated τ′ = Kτ, B kept</th></tr>
+      <tr><td>Bandwidth</td><td>B/K → noise P<sub>N</sub>/K</td><td>B → noise unchanged, matched filter</td></tr>
+      <tr><td>SNR</td><td>× K</td><td>× B′τ′ = K = compression ratio</td></tr>
+      <tr><td>Range resolution</td><td><b>K× worse</b>, cτ′/2</td><td><b>kept</b>, c/2B</td></tr>
+      <tr><td>Blind range</td><td>K× larger</td><td>K× larger</td></tr>
+      <tr><td>τ = 1 µs, K = 60</td><td>+17.8 dB, r<sub>B</sub> = ΔR = 9 km</td><td>+17.8 dB, ΔR = 150 m, r<sub>B</sub> = 9 km</td></tr>
+    </table>
+    <p>For 13 dB at 400 km you need K = 1000 → unmodulated: r<sub>B</sub> = ΔR = <b>150 km</b>! Solutions: (a) long pulses compressed to a short duration, (b) multiple pulses, (c) multiple long pulses.</p>
+    <x-ex id="r14-1a" ans="17.8" tol="0.05" lvl="Basic">SNR gain (dB) of a compression ratio K = 60?
+      <hint>10 log₁₀K.</hint><sol>10 log₁₀60 = <b>17.8 dB</b>.</sol></x-ex>
+    <x-ex id="r14-1b" ans="9" tol="0.05" lvl="Basic">Blind range (km) with τ′ = 60 µs?
+      <hint>cτ′/2.</hint><sol>3×10⁸ × 60×10⁻⁶ / 2 = <b>9 km</b>.</sol></x-ex>
+  </div>
+</section>
+
+<section class="lesson" data-title="Pulse compression with phase codes: Barker" data-short="Barker codes" data-badge="EXPLORE" data-time="25 min" data-level="Intermediate"
+  data-sub="How a binary phase code compresses a long pulse, why Barker codes have the lowest possible sidelobes, and why they don't tolerate Doppler.">
+  <div class="stage" data-widget="barker"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Clap a rhythm in a cave and you recognise its echo even when it overlaps itself — the pattern matches only at one alignment. A Barker code is the most recognisable short rhythm possible: every misalignment gives at most one-thirteenth of the peak.</p></div>
+    <div class="s-key">Matched filter output = waveform autocorrelation, width ≈ 1/B on support 2τ, CR = Bτ. Barker: all sidelobes ≤ 1 (≤ 1/N of the peak), N ≤ 13, PSR 22.3 dB — but poor Doppler tolerance.</div>
+    <ul class="s-learn"><li>Explain compression as autocorrelation</li><li>List the Barker codes and their PSR</li><li>Compare Barker-13 with plain pulses</li><li>See the Doppler sensitivity</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Constant amplitude, changing phase</h2>
+    <p>To lengthen τ without narrowing B, keep the amplitude constant and modulate the <b>phase</b>: continuous (linear FM chirp, nonlinear FM) or discrete codes — <b>bi-phase</b> (Barker: easy, good sidelobes, poor Doppler tolerance) and <b>poly-phase</b> (Frank, P3, P4: better Doppler tolerance).</p>
+    <table>
+      <tr><th>N</th><th>Code</th><th>PSR (dB)</th><th>ISLR (dB)</th></tr>
+      <tr><td>2</td><td>+ − / + +</td><td>6.0</td><td>3.0</td></tr>
+      <tr><td>3</td><td>+ + − / + − +</td><td>9.5</td><td>6.5</td></tr>
+      <tr><td>4</td><td>+ + − + / + + + −</td><td>12.0</td><td>6.0</td></tr>
+      <tr><td>5</td><td>+ + + − +</td><td>14.0</td><td>8.0</td></tr>
+      <tr><td>7</td><td>+ + + − − + −</td><td>16.9</td><td>9.1</td></tr>
+      <tr><td>11</td><td>+ + + − − − + − − + −</td><td>20.8</td><td>10.8</td></tr>
+      <tr><td>13</td><td>+ + + + + − − + + − + − +</td><td>22.3</td><td>11.5</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Barker-13 versus plain pulses</h2>
+    <ul>
+      <li>vs an unmodulated pulse of the <b>same length</b> τ = Nτ<sub>p</sub>: same energy, <b>13× better time resolution</b>, same Doppler resolution, same blind range.</li>
+      <li>vs an unmodulated pulse of the <b>chip length</b> τ<sub>p</sub>: <b>13× more energy</b>, same time resolution, 13× finer Doppler resolution, 13× longer blind range.</li>
+      <li>Ambiguity function: sidelobes grow with Doppler and the peak splits in two → <b>not Doppler tolerant</b>. Try a Doppler rotation of 0.5 cycles in the widget.</li>
+    </ul>
+    <x-ex id="r14-2a" ans="22.3" tol="0.05" lvl="Basic">Peak-to-sidelobe ratio (dB) of Barker-13?
+      <hint>Peak 13, sidelobe 1, amplitude ratio.</hint><sol>20 log₁₀13 = <b>22.3 dB</b>.</sol></x-ex>
+    <x-mcq id="r14-2b" answer="b" lvl="Intermediate">A Barker-13 pulse and a plain pulse of the same total length: what does the code change?
+      <opt>Energy ×13</opt><opt>Range resolution 13× finer, same energy</opt><opt>Blind range 13× shorter</opt>
+      <why>Same duration → same energy and blind range; the code's bandwidth is that of one chip, so after compression the peak is one chip wide.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Linear FM chirp, sidelobes & tapering" data-short="Chirp & tapering" data-badge="EXPLORE" data-time="30 min" data-level="Advanced"
+  data-sub="How a linear frequency sweep compresses to a sinc, why its −13.3 dB sidelobes need tapering, and why a chirp tolerates Doppler.">
+  <div class="stage" data-widget="chirp"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Many insect-eating bats use frequency-modulated sweeps of a few milliseconds spanning tens of kHz. Their auditory system effectively compresses them — sharp ranging from long, energetic calls. Pulse compression, invented by evolution.</p></div>
+    <div class="s-key">s(t) = rect(t/τ)e<sup>jπμt²</sup>, μ = B/τ: bandwidth B whatever τ. The compressed pulse is a sinc of width 1/B with −13.3 dB sidelobes; tapering lowers them at the cost of SNR and main-lobe width. Doppler only shifts the peak by f<sub>d</sub>/μ.</div>
+    <ul class="s-learn"><li>Write the chirp and its instantaneous frequency</li><li>Explain sidelobe masking and tapering</li><li>Read the taper table</li><li>Explain range–Doppler coupling and NLFM</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The chirp</h2>
+    <x-f name="Linear FM pulse" tag="DEFINITION">
+      s(t)=\mathrm{rect}\!\left(\frac{t}{\h{tau}{\tau}}\right)e^{\,j\pi \h{muc}{\mu} t^2},\qquad \h{muc}{\mu}=\frac{\h{B}{B}}{\h{tau}{\tau}},\qquad f_{inst}(t)=\frac{1}{2\pi}\frac{d\varphi}{dt}=\mu t\in\left[-\frac B2,\frac B2\right]
+      <note>Quadratic phase. For high Bτ the spectrum tends to a flat rect over [−B/2, B/2] (Fresnel integrals; slide: B = 240 MHz, τ = 1 µs).</note>
+    </x-f>
+    <p>Matched-filter output ≈ triangle × sinc[μτ(t − τ)], −3 dB width 1/B: a flat spectrum gives a sinc, so the first sidelobe is at <b>−13.3 dB</b>.</p>
+    <h2><span class="lv core">CORE</span>Sidelobe masking and tapering</h2>
+    <ul>
+      <li>A weak target next to a strong one hides in its sidelobes. Fix: <b>amplitude weighting</b> in frequency, G(f) = rect(f/B)·W(f) — costs SNR (mismatch) and widens the main lobe.</li>
+      <li><b>Fresnel ripple</b> of the real spectrum (finite Bτ) limits tapering.</li>
+      <li><b>NLFM</b>: shape the frequency law so the spectrum is itself tapered (1/f′<sub>inst</sub>(t) ∝ |S(f)|²) — low sidelobes with no mismatch loss, but more Doppler-sensitive.</li>
+    </ul>
+    <table>
+      <tr><th>Weighting</th><th>Efficiency η</th><th>PSL (dB)</th><th>Main lobe ×1/B</th></tr>
+      <tr><td>Uniform</td><td>1</td><td>−13.3</td><td>0.89</td></tr>
+      <tr><td>Cosine</td><td>0.81</td><td>−23</td><td>1.19</td></tr>
+      <tr><td>Cosine² (Hanning)</td><td>0.67</td><td>−32</td><td>1.44</td></tr>
+      <tr><td>Cos² on 10 dB pedestal</td><td>0.88</td><td>−26</td><td>1.08</td></tr>
+      <tr><td>Cos² on 20 dB pedestal</td><td>0.75</td><td>−40</td><td>1.28</td></tr>
+      <tr><td>Hamming</td><td>0.73</td><td>−43</td><td>1.30</td></tr>
+      <tr><td>Dolph–Chebyshev</td><td>0.72 / 0.66</td><td>−50 / −60</td><td>1.33 / 1.44</td></tr>
+      <tr><td>Taylor n̄ = 3 / 5 / 8</td><td>0.90 / 0.80 / 0.73</td><td>−26 / −36 / −46</td><td>1.05 / 1.18 / 1.30</td></tr>
+    </table>
+    <h2><span class="lv adv">ADVANCED</span>Doppler tolerance</h2>
+    <x-f name="Ambiguity function" tag="DEFINITION">
+      \chi(\tau,\nu)=\int s(t)\,s^*(t-\tau)\,e^{\,j2\pi\nu t}\,dt
+      <note>The matched-filter response to a signal with Doppler ν.</note>
+    </x-f>
+    <ul>
+      <li><b>Unmodulated pulse</b>: χ(0, ν) = sinc(ντ<sub>p</sub>), first null at f<sub>d</sub> = 1/τ<sub>p</sub>. τ<sub>p</sub> = 40 ns → ΔR = 6 m, v<sub>null</sub> = 375 km/s at X band (3 cm), 3750 km/s at L band (30 cm). τ<sub>p</sub> = 100 µs → ΔR = 15 km, v<sub>null</sub> = 150 m/s (X) or 1.5 km/s (L). SNR ratio 2500 → detection-range ratio 2500<sup>1/4</sup> ≈ 7.</li>
+      <li><b>Chirp</b>: delay and Doppler are <b>coupled</b> — the peak moves to τ = ν/μ but stays high → Doppler tolerant.</li>
+      <li><b>Frank codes</b>: M phases, N = M² chips, φ<sub>pq</sub> = 2π(p − 1)(q − 1)/M; PSR ≈ 10 log(π²N) (≈ 30 dB for N = 100, worse than Barker-13 for N = 16). P3/P4 sample the quadratic phase differently.</li>
+    </ul>
+    <x-mcq id="r14-3a" answer="a" lvl="Intermediate">You switch receive weighting from uniform to Hamming. What happens?
+      <opt>Sidelobes drop to ≈ −43 dB, SNR drops (η ≈ 0.73), main lobe ≈ 1.3/B</opt><opt>Sidelobes drop and the main lobe narrows</opt><opt>Nothing changes for a chirp</opt>
+      <why>Tapering is a mismatch: lower sidelobes are paid with SNR and resolution. Check the numbers in the widget.</why></x-mcq>
+    <x-ex id="r14-3b" ans="6" tol="0.05" lvl="Basic">Range resolution (m) of an unmodulated 40 ns pulse?
+      <hint>cτ/2.</hint><sol>3×10⁸ × 40×10⁻⁹ / 2 = <b>6 m</b>.</sol></x-ex>
+  </div>
+</section>
+
+<section class="lesson" data-title="Coherent integration: the Doppler filter bank" data-short="Coherent integration" data-badge="EXPLORE" data-time="30 min" data-level="Advanced"
+  data-sub="How N pulses are added in phase with an FFT across pulses, what each Doppler filter looks like, and what tapering costs.">
+  <div class="stage" data-widget="fbank"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>One howl is hard to hear over the wind, but a pack howling in phase adds up: N voices give N² in power against N in noise. If they drift out of phase, the chorus smears. The FFT re-phases every possible drift and picks the one that lines up.</p></div>
+    <div class="s-key">Per range gate: matched filter to one pulse, then FFT over the N pulses = a bank of N Doppler filters, each 1/NT wide; gain N (× taper efficiency); bin number → radial velocity.</div>
+    <ul class="s-learn"><li>Write the filter bank as a DFT</li><li>Read the comb transfer function</li><li>Compute Doppler resolution and straddle loss</li><li>Explain taper normalisation</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>From N pulses to an FFT</h2>
+    <p>Within one short pulse Doppler is negligible (f<sub>d</sub> ≪ 1/τ<sub>p</sub>) but not over NT: pulse n is rotated by 2πf<sub>d</sub>nT.</p>
+    <x-f name="Doppler filter bank" tag="RESULT">
+      h(t;f_d)=\sum_{n=0}^{N-1}e^{-j2\pi f_d nT}h_0[t-(N-1-n)T],\qquad f_d=\frac{k}{NT}\;\Rightarrow\;\sum_n w(t-nT)e^{-j2\pi kn/N}=\mathrm{DFT}
+      <note>Decide H₁ if any bin crosses the threshold (OR); the bin number estimates the radial velocity.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Filter shape and tapering</h2>
+    <ul>
+      <li>|H(f)| = |sin(π(f − f<sub>d</sub>)NT)/sin(π(f − f<sub>d</sub>)T)|: a comb repeating every PRF, sinc(fτ) envelope; each tooth 1/NT wide → <b>Doppler resolution 1/NT</b>.</li>
+      <li>Frequency sidelobes at −13 dB → taper (Hamming w<sub>k</sub> = 0.54 + 0.46 cos(2πk/(N − 1))). Weight first, then FFT. Cost: SNR loss and wider, overlapping filters.</li>
+      <li>Normalise for unit noise gain, w<sub>k</sub>/√(Σw<sub>k</sub>²); peak SNR loss = 1/efficiency; worst case adds the <b>straddle loss</b> (target between bins).</li>
+      <li>Unambiguous delay–Doppler area: 1/PRF × PRF; fix ambiguities with variable PRF.</li>
+    </ul>
+    <x-ex id="r14-4a" ans="12.6" tol="0.1" lvl="Basic">Coherent integration gain (dB) of N = 18 pulses, uniform weights?
+      <hint>10 log₁₀N.</hint><sol>10 log₁₀18 = <b>12.6 dB</b>.</sol></x-ex>
+    <x-mcq id="r14-4b" answer="c" lvl="Intermediate">Why is coherent integration better than non-coherent?
+      <opt>It needs no Doppler processing</opt><opt>It works with any radar</opt><opt>Signal adds in amplitude (N² in power) while noise adds in power (N), and the bin also measures velocity</opt>
+      <why>Coherent summation after Doppler phase compensation gives the full gain N and a velocity estimate; non-coherent summation of |echo|² loses some gain. It requires a coherent radar.</why></x-mcq>
+  </div>
+</section>

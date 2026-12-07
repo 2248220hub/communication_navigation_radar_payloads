@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06. Coding, capacity &amp; satellite internet · Satellite Payloads</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="06. Coding, capacity &amp; satellite internet · Satellite Payloads"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-unit="06" data-root="../">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main">
+    <div class="stepper learnonly"><div class="stepper-h">IN THIS UNIT <small id="stepper-n"></small></div><div class="dots"></div></div>
+    <div class="card">
+      <div class="crumbs"><span>06. Coding, capacity &amp; satellite internet</span><span class="sep">/</span><span id="crumb-sub"></span></div>
+      <div class="learnonly">
+        <div class="titlebar"><h1 id="title"></h1>
+          <div class="badges"><span class="badge y" id="b-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> </span><span class="badge g" id="b-level"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3.2" height="6" rx="1"/><rect x="8.5" y="11" width="3.2" height="10" rx="1"/><rect x="14" y="7" width="3.2" height="14" rx="1"/><rect x="19.5" y="3" width="2.5" height="18" rx="1" opacity=".35"/></svg> </span><span class="badge p" id="b-steps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> </span></div>
+        </div>
+        <p class="subtitle" id="subtitle"></p>
+        
+
+<section class="lesson" data-title="Channel coding: from parity bits to LDPC" data-short="Channel coding" data-badge="MATH" data-time="35 min" data-level="Intermediate"
+  data-sub="How redundancy detects or corrects errors, how a Hamming syndrome finds the wrong bit, and which code families satellites use.">
+  <div class="stage" data-widget="hamming"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Ants reinforce a trail with redundant marks so that one washed-away mark doesn't lose the way. Codes add redundant bits so that a few flipped bits don't lose the message — and interleaving spreads the marks so a whole washed-out stretch can still be recovered.</p></div>
+    <div class="s-key">An (n, k) code adds n − k parity bits; with distance d<sub>min</sub> it detects d<sub>min</sub> − 1 and corrects ⌊(d<sub>min</sub> − 1)/2⌋ errors; the Hamming syndrome equals the binary index of the wrong bit.</div>
+    <ul class="s-learn"><li>Choose ARQ vs FEC</li><li>Encode and decode Hamming (7,4)</li><li>Compute residual bit error after coding</li><li>Place BCH, RS, convolutional, concatenated, turbo and LDPC codes</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Detect and retransmit, or correct</h2>
+    <ul>
+      <li>Model: the <b>binary symmetric channel</b> — each bit flips with probability p.</li>
+      <li><b>ARQ</b>: stop-and-wait (half-duplex), continuous with pullback (go-back), continuous with selective repeat (full-duplex). Simple decoding, little redundancy, adaptive. <b>Not suitable</b> without a return channel, with long delays (GEO ~0.5 s), broadcast (DTV), or very frequent errors → use <b>FEC</b>.</li>
+      <li>Single parity check (n = k + 1) detects 1 error. Repetition (n, 1) corrects ⌊(n − 1)/2⌋ errors at rate 1/n.</li>
+    </ul>
+    <div class="formula" data-name="Detection and correction capability"><div class="f-head"><span class="t">RESULT</span>Detection and correction capability<span class="hint">hover the symbols ↓</span></div><div class="tex">s\le d_{min}-1,\qquad t\le\frac{d_{min}-1}{2},\qquad R_c=\frac{k}{n}</div><div class="f-note">Hamming distance d<sub>min</sub> = the smallest number of positions in which two codewords differ.</div></div>
+    <h2><span class="lv core">CORE</span>Hamming codes</h2>
+    <p>n = 2<sup>m</sup> − 1, k = n − m, d<sub>min</sub> = 3, t = 1: (7,4) rate 0.57, (15,11) 0.73, (31,26) 0.84 … (255,247) 0.97. Parity bits sit at positions 1, 2, 4, 8…; parity bit 2<sup>p</sup> covers every position whose binary index has that bit set. They are <b>perfect</b>: 2<sup>r</sup> = n + 1 (the only other known perfect code is the Golay (23,12)).</p>
+    <div class="formula" data-name="Hamming (7,4) in the professor&#x27;s ordering [D7 D6 D5 P4 D3 P2 P1]"><div class="f-head"><span class="t">ALGORITHM</span>Hamming (7,4) in the professor's ordering [D7 D6 D5 P4 D3 P2 P1]<span class="hint">hover the symbols ↓</span></div><div class="tex">P_4=D_7\oplus D_6\oplus D_5,\quad P_2=D_7\oplus D_6\oplus D_3,\quad P_1=D_7\oplus D_5\oplus D_3,\qquad \mathbf S=\mathbf H\mathbf B^T=\mathbf H\mathbf E^T</div><div class="f-note">Codeword C = M·G with M = [D7 D6 D5 D3]. For a valid word S = 0. With one error the syndrome is the column of H at that position, i.e. its binary index. Systematic form: G = [I<sub>k</sub> | P], H = [Pᵀ | I<sub>n−k</sub>].</div></div>
+    <h2><span class="lv adv">ADVANCED</span>Code families and residual errors</h2>
+    <table>
+      <tr><th>Family</th><th>Key facts</th></tr>
+      <tr><td>CRC</td><td>cyclic, detection only: divide by a generator polynomial, send the remainder</td></tr>
+      <tr><td>BCH</td><td>multiple-error correction, n ≤ 2<sup>m</sup> − 1, n − k ≤ mt. n = 255: t = 1 → k = 247; t = 8 → k = 191; BER improves up to t ≈ 25 then worsens</td></tr>
+      <tr><td>Reed–Solomon</td><td>non-binary m-bit symbols, n − k = 2t, d<sub>min</sub> = 2t + 1 (maximum possible); great against bursts. RS(204,188): t = 8</td></tr>
+      <tr><td>Convolutional (n,k,K)</td><td>memory of K − 1 blocks, Viterbi decoding (complexity ∝ 2<sup>K</sup>), good at low SNR</td></tr>
+      <tr><td>Concatenated</td><td>NASA standard: K = 7 convolutional inner + interleaver + RS(255,223) outer → &gt; 7 dB gain at 10⁻⁵</td></tr>
+      <tr><td>Turbo (1993)</td><td>two parallel encoders + pseudo-random interleaver + iterative decoding; within ~1 dB of Shannon</td></tr>
+      <tr><td>LDPC (1960/1999)</td><td>sparse parity checks, parallel decoding; DVB-S2, Wi-Fi, deep space</td></tr>
+    </table>
+    <div class="formula" data-name="Residual bit error with t-error correction"><div class="f-head"><span class="t">RESULT</span>Residual bit error with t-error correction<span class="hint">hover the symbols ↓</span></div><div class="tex">P_{bit}\approx\binom{n-1}{t}\,p^{\,t+1}</div><div class="f-note">Hamming (7,4) at p = 10⁻³: 6 × 10⁻⁶. BCH(255,191), t = 8, at p = 10⁻³: ≈ 3.8 × 10⁻¹³. Coding gain = reduction of the E<sub>b</sub>/N₀ needed for the same BER (slide: 13.77 → 11 dB, G = 2.77 dB at 10⁻⁶). Interleaving spreads bursts; it has no gain by itself.</div></div>
+    <div class="ex" id="u02-6a" data-ans="6" data-tol="0"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Codeword [1 0 1 0 0 1 0] is received as [1 1 1 0 0 1 0]. Syndrome value (decimal)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>The flipped bit is D6, at position 6.</details><details><summary>Full solution</summary>S = column of H at position 6 = 110₂ = <b>6</b>.</details></div>
+    <div class="ex" id="u02-6b" data-ans="6e-6" data-tol="2e-7"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">Residual bit error of Hamming (7,4) when the channel bit error is p = 10⁻³?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>C(n − 1, t)·p<sup>t+1</sup> with t = 1.</details><details><summary>Full solution</summary>C(6,1)·(10⁻³)² = 6 × 10⁻⁶.</details></div>
+    <div class="ex" id="u02-6c" data-ans="0.733" data-tol="0.002"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Code rate of the Hamming code with m = 4?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>n = 2⁴ − 1, k = n − m.</details><details><summary>Full solution</summary>(15,11): 11/15 = <b>0.733</b>.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Shannon's limit & the end-to-end link" data-short="Shannon & total link" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="The ultimate rate a noisy channel can carry, the −1.6 dB bound, and how uplink and downlink combine through a transponder.">
+  <div class="stage" data-widget="link"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Whales sing low and slow and are heard across whole oceans: a tiny rate per hertz needs very little energy per bit. Shannon put a number on this: no code can work below E<sub>b</sub>/N₀ = −1.6 dB. A satellite link, meanwhile, is two links in a row, and the weaker one sets the pace.</p></div>
+    <div class="s-key">C = B log₂(1 + S/N); E<sub>b</sub>/N₀ ≥ ln 2 = −1.6 dB. Bent pipe: (C/N₀)<sub>T</sub>⁻¹ = (C/N₀)<sub>U</sub>⁻¹ + (C/N₀)<sub>D</sub>⁻¹; OBP: BER<sub>T</sub> ≈ BER<sub>U</sub> + BER<sub>D</sub>.</div>
+    <ul class="s-learn"><li>State Shannon's theorem</li><li>Derive the −1.6 dB bound</li><li>Combine uplink and downlink for both transponder types</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Capacity</h2>
+    <div class="formula" data-name="Shannon capacity of the AWGN channel"><div class="f-head"><span class="t">THEOREM</span>Shannon capacity of the AWGN channel<span class="hint">hover the symbols ↓</span></div><div class="tex">\h{C}{C}=\h{B}{B}\,\log_2\!\left(1+\frac{\h{Ps}{P}}{\h{Pn}{N}}\right)\ \text{bit/s}</div><div class="f-note">If R &lt; C a modulation and code with arbitrarily small error exist; if R &gt; C coding usually makes things worse. The theorem gives the limit, not the construction.</div></div>
+    <div class="xsteps" data-delay="2"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>DERIVING THE SHANNON BOUND</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>At R = C: P = E<sub>b</sub>C and N = N₀B, so \( C/B=\log_2\!\big(1+\tfrac{E_b}{N_0}\tfrac{C}{B}\big) \).</li><li>Solve: \( \dfrac{E_b}{N_0}=\dfrac{2^{C/B}-1}{C/B} \).</li><li>Let B → ∞ (C/B → 0): the limit is \( \ln 2 = 0.693 \), i.e. <b>−1.6 dB</b>.</li><li>C &lt; B: power-limited region; C &gt; B: band-limited, the required E<sub>b</sub>/N₀ climbs fast.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <h2><span class="lv core">CORE</span>Two links in a row</h2>
+    <div class="formula" data-name="Bent-pipe total carrier-to-noise density"><div class="f-head"><span class="t">RESULT</span>Bent-pipe total carrier-to-noise density<span class="hint">hover the symbols ↓</span></div><div class="tex">\left(\frac{C}{N_0}\right)_T^{-1}=\left(\frac{C}{N_0}\right)_U^{-1}+\left(\frac{C}{N_0}\right)_D^{-1}</div><div class="f-note">Uplink noise is amplified and sent down: N₀ = N₀<sub>D</sub> + N₀<sub>U</sub>G<sub>s</sub>G<sub>t</sub>G<sub>r</sub>/L<sub>d</sub>. Ground stations have bigger antennas and power, so usually (C/N₀)<sub>U</sub> ≫ (C/N₀)<sub>D</sub> and the downlink dominates.</div></div>
+    <div class="formula" data-name="Regenerative (OBP) total BER"><div class="f-head"><span class="t">RESULT</span>Regenerative (OBP) total BER<span class="hint">hover the symbols ↓</span></div><div class="tex">BER_T=BER_U(1-BER_D)+BER_D(1-BER_U)\approx BER_U+BER_D</div><div class="f-note">Bits are re-decided on board, so error probabilities add instead of noise powers.</div></div>
+    <div class="ex" id="u02-7a" data-ans="83.03" data-tol="0.05"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">(C/N₀)<sub>U</sub> = 90 dB-Hz, (C/N₀)<sub>D</sub> = 84 dB-Hz. Total (C/N₀)<sub>T</sub> of a bent pipe, in dB-Hz?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Add the inverses in linear units.</details><details><summary>Full solution</summary>10⁹ and 2.512×10⁸ → 1/(10⁻⁹ + 3.981×10⁻⁹) = 2.008×10⁸ → <b>83.03 dB-Hz</b>.</details></div>
+    <div class="ex" id="u02-7b" data-ans="-1.59" data-tol="0.02"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">The Shannon bound, 10·log₁₀(ln 2), in dB?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>ln 2 = 0.6931.</details><details><summary>Full solution</summary>10 log₁₀ 0.6931 = <b>−1.59 dB</b>.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Rain, link margins & adaptive coding and modulation" data-short="Rain & ACM" data-badge="CONCEPT" data-time="25 min" data-level="Intermediate"
+  data-sub="How performance and availability are specified, how rain attenuation is predicted with ITU-R P.618, and how ACM keeps the link alive.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Above 10 GHz a thunderstorm column can swallow many decibels of signal. Designers can't make rain stop, so they specify the link for a percentage of time, keep a margin, and — with ACM — slow down gracefully instead of dropping out.</p></div>
+    <div class="s-key">Rain attenuation A<sub>0.01</sub> = γ<sub>R</sub>·L<sub>E</sub> with γ<sub>R</sub> = k R<sub>0.01</sub><sup>α</sup>; in dB it scales like f² and like the cosecant of elevation; ACM trades rate for margin.</div>
+    <ul class="s-learn"><li>Distinguish performance and availability thresholds</li><li>Follow the ITU-R P.618 steps</li><li>Scale attenuation with frequency and elevation</li><li>Explain ACM with the slide numbers</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Performance, availability, margin</h2>
+    <ul>
+      <li><b>Performance</b>: specified for &gt; 99% of the time by the BER giving the minimum service level. <b>Availability</b>: specified for small outage percentages (0.04–0.5% of a year) by the BER at which an outage is declared.</li>
+      <li><b>Link margin</b>: from clear sky to the performance threshold, and from there to the availability threshold.</li>
+      <li>P<sub>r</sub> = EIRP + G<sub>r</sub> − L<sub>p</sub> − L<sub>a</sub> [dBW]. Atmospheric effects: gases, clouds, tropospheric and ionospheric scintillation, Faraday rotation, <b>rain attenuation</b>, depolarization. Above 10 GHz rain dominates (absorption; some scattering at Ka).</li>
+      <li><b>Stratiform</b> rain: widespread, &lt; 10 mm/h. <b>Convective</b> rain: tall narrow cells, 100–150 mm/h peaks, the main cause of outages.</li>
+    </ul>
+    <h2><span class="lv core">CORE</span>ITU-R P.618 prediction</h2>
+    <div class="xsteps" data-delay="2"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>RAIN ATTENUATION EXCEEDED 0.01% OF THE YEAR</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>Rain height h<sub>R</sub> = h₀ + 0.36 km (P.839, 0 °C isotherm).</li><li>Slant path L<sub>s</sub> = (h<sub>R</sub> − h<sub>s</sub>)/sin θ (θ ≥ 5°); horizontal projection L<sub>G</sub> = L<sub>s</sub> cos θ.</li><li>Rain rate R<sub>0.01</sub> exceeded 0.01% of the average year (1-min integration, P.837 maps).</li><li>Specific attenuation γ<sub>R</sub> = k·R<sub>0.01</sub><sup>α</sup> dB/km (k, α from P.838).</li><li>Horizontal reduction r<sub>0.01</sub>, vertical adjustment v<sub>0.01</sub> → effective length L<sub>E</sub> = L<sub>R</sub>·v<sub>0.01</sub>.</li><li><b>A<sub>0.01</sub> = γ<sub>R</sub>·L<sub>E</sub></b>; scale to other percentages (0.001–5%) with the β law. Non-GSO: weight each elevation bin by its visibility time.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <div class="formula" data-name="Rules of thumb for scaling measured attenuation"><div class="f-head"><span class="t">RULE</span>Rules of thumb for scaling measured attenuation<span class="hint">hover the symbols ↓</span></div><div class="tex">A_2\approx A_1\left(\frac{f_2}{f_1}\right)^2\frac{\sin\theta_1}{\sin\theta_2}</div><div class="f-note">f² between about 10 and 50 GHz; cosecant law for uniform (stratiform) rain over a flat Earth. Rain also radiates noise: a 1–3 dB fade reduces CNR by about twice the attenuation.</div></div>
+    <h2><span class="lv adv">ADVANCED</span>Adaptive coding and modulation</h2>
+    <ul>
+      <li>Downlink (TDM): clear sky 16APSK 9/10, 360 Mbps in 125 MHz (α = 0.25), CNR 16.9 dB vs a 15.0 dB threshold (1.9 dB margin). In rain ACM steps down modulation and code rate; the burst rate falls gradually to 66.7 Mbps instead of an outage.</li>
+      <li>Uplink (MF-TDMA): 8PSK 3/4, 22.5 Mbps, CNR 11.7 vs 9.8 dB threshold; in rain → QPSK 1/2 (threshold 2.8 dB, margin 8.7 dB) — 99% availability at 29 GHz in the heaviest US rain zone.</li>
+    </ul>
+    <div class="ex" id="u02-8a" data-ans="11.1" data-tol="0.1"><div class="ex-h">EXERCISE <span class="lvl">Intermediate</span></div><div class="ex-q">4 dB of rain fade is measured at 12 GHz. Same path, same elevation: expected fade at 20 GHz (dB)?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>Scale with (f₂/f₁)².</details><details><summary>Full solution</summary>4 × (20/12)² = 4 × 2.778 = <b>11.1 dB</b>.</details></div>
+    <div class="ex mcq" id="u02-8b" data-mcq="c"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">What does ACM do when rain fades the link?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>Raises the transmitter power</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Switches to a different satellite</span></button><button class="mcq-o" data-k="c"><i>C</i><span>Lowers the modulation order and code rate to keep quasi-error-free operation at a lower bit rate</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>ACM trades throughput for robustness: more robust MODCODs need a lower CNR, so the link stays up with a reduced rate.</details></div>
+  </div>
+</section>
+
+<section class="lesson" data-title="Satellite internet: GEO high-throughput vs NGSO constellations" data-short="Satellite internet" data-badge="CASE" data-time="25 min" data-level="Intermediate"
+  data-sub="How GEO high-throughput satellites and LEO constellations deliver broadband, and where latency, beams and antennas differ.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>The GEO tortoise sees 42% of the Earth from one spot, but every request travels ~150 000 km. The LEO hares are close and quick, but each stays overhead for only minutes — so you need thousands of them and antennas that can follow them.</p></div>
+    <div class="s-key">GEO HTS gets capacity from many spot beams and frequency reuse but pays ≈ 600 ms of round-trip latency; NGSO constellations reach tens of ms with phased arrays and on-board routing.</div>
+    <ul class="s-learn"><li>Compute transponder capacity and users with a contention ratio</li><li>Explain HTS capacity (ViaSat-1)</li><li>Compare GEO and NGSO latency, beams, terminals</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Sharing a transponder</h2>
+    <ul>
+      <li>Internet traffic is asymmetric (downloads ≫ uploads). History: DirectPC (1996) → Directway (2001) → HughesNet (2005).</li>
+      <li><b>Contention ratio</b>: 20:1 very good, 50:1 slows at peak, 100:1 drops to low rates.</li>
+    </ul>
+    <div class="xsteps" data-delay="1.8"><div class="xs-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>SLIDE EXAMPLE: USERS PER TRANSPONDER</span><span class="sp"></span><span class="xs-n"></span></div><ol><li>36 MHz, DVB-S, QPSK, rate 1/2, SRRC α = 0.35: R<sub>b</sub> = 36/1.35 × 2 × ½ ≈ <b>27 Mbps</b>.</li><li>TDM into 5 streams of ≈ 5.4 Mbps (≈ 5 Mbps after headers).</li><li>Contention 100:1 → 500 users per transponder; 48 transponders → 24 000 users.</li></ol><div class="xs-btns"><button class="btn xs-prev">◀</button><button class="btn primary xs-next">next step ▶</button><button class="btn xs-play">▶ play</button><button class="btn xs-all">show all</button></div></div>
+    <h2><span class="lv core">CORE</span>High-throughput GEO</h2>
+    <ul>
+      <li><b>ViaSat-1</b> (2011): 72 Ka spot beams, 53 bent-pipe transponders of 200–500 MHz, 18-fold reuse → effective bandwidth (1.5 + 0.5) × 18 = 36 GHz → 3.33 bit/Hz gives 120 Gbps, 3.89 bit/Hz gives <b>140 Gbps</b>.</li>
+      <li>Outbound TDM from the gateway, return MF-TDMA; the uplink frequency and polarization select the beam. <b>Beam hopping</b> follows demand moving across time zones and flight routes.</li>
+      <li>GEO's future is limited by 2° spacing → Q/V band (38–50 GHz), where oxygen absorption rises from 0.5 dB/km at 50 GHz to 15 dB/km at 60 GHz.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>NGSO constellations</h2>
+    <table>
+      <tr><th></th><th>GEO HTS</th><th>NGSO (Starlink, OneWeb)</th></tr>
+      <tr><td>Round-trip latency</td><td>600–670 ms (needs TCP protocol conversion; &gt; 60 ms times out)</td><td>17.2 ms (1 200 km, 45°), 6.1 ms (VLEO, 35°), 25 ms measured</td></tr>
+      <tr><td>Spot beam</td><td>≈ 430 km (ViaSat-1 #385)</td><td>Ku ≈ 52 km, V ≈ 9 km</td></tr>
+      <tr><td>User antenna</td><td>offset reflector (e.g. 0.75 m)</td><td>flat phased array, scan ≤ ±55°</td></tr>
+      <tr><td>Payload</td><td>bent pipe, fixed channel → beam map</td><td>OBP “router in the sky”</td></tr>
+    </table>
+    <p>Starlink: ≈ 12 000 planned in 3 shells (1 440 at 550 km in 72 × 20; 2 825 at 1 110 km; 7 500 at 340 km). OneWeb: 882 at 1 200 km, 18 planes, 87.9°, 175–200 kg, 50 Gbps each. Gateways need ≥ 10–12 tracking dishes for 5 satellites in view.</p>
+    <div class="ex" id="u02-9a" data-ans="26.67" data-tol="0.05"><div class="ex-h">EXERCISE <span class="lvl">Basic</span></div><div class="ex-q">Bit rate (Mbps) of a 36 MHz transponder with QPSK, code rate 1/2, α = 0.35?</div><div class="ex-in"><input placeholder="your answer"> <button class="btn go check">Check</button><span class="ex-res"></span></div><details><summary>Hint</summary>R<sub>s</sub> = B/(1 + α); R<sub>b</sub> = R<sub>s</sub>·log₂M·R<sub>c</sub>.</details><details><summary>Full solution</summary>26.67 Msym/s × 2 × 0.5 = <b>26.67 Mbps</b> (the slides round to 27).</details></div>
+    <div class="ex mcq" id="u02-9b" data-mcq="b"><div class="ex-h">QUICK CHECK <span class="lvl">Basic</span></div><div class="ex-q">Why do NGSO user terminals use flat phased arrays instead of dishes?</div><div class="mcq-opts"><button class="mcq-o" data-k="a"><i>A</i><span>They are cheaper per square metre</span></button><button class="mcq-o" data-k="b"><i>B</i><span>Satellites cross the sky in minutes and must be tracked and handed over electronically</span></button><button class="mcq-o" data-k="c"><i>C</i><span>They have higher gain</span></button></div><span class="ex-res"></span><details class="mcq-why"><summary>Why</summary>A LEO satellite is visible for only a few minutes; the terminal must follow it and jump to the next one. A phased array does this without moving parts, within about ±55° of zenith.</details></div>
+  </div>
+</section>
+
+      </div>
+      <div class="view v-practice"><h1 style="margin:6px 0 2px">Practice</h1><p class="subtitle">Every exercise and quick check of this unit in one place. Numbers are checked to about 1%; fractions like 1/3 are accepted.</p></div>
+      <div class="view v-code"><h1 style="margin:6px 0 2px">Code Lab</h1><p class="subtitle">Every Python snippet of this unit. Full, tested files are in the <code>code</code> folder next to this page.</p></div>
+      <div class="view v-sheet"><h1 style="margin:6px 0 2px">Cheatsheet</h1><p class="subtitle">All the formulas and definitions of this unit. Hover any symbol for its name, meaning and code.</p></div>
+    </div>
+  </main>
+  <aside class="right learnonly">
+    <div class="rcard">
+      <div class="rtop"><span id="r-step"></span><span class="badge" id="r-badge"></span></div>
+      <h2 id="r-title"></h2>
+      <div id="r-body"></div>
+      <div class="keyidea" id="r-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></svg><b>KEY IDEA</b><span id="r-key-t"></span></div>
+      <div class="navbtns"><button class="btn back" id="r-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button><button class="btn next" id="r-next"><span id="r-next-t">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="rcard"><div class="rtop">YOU'LL LEARN</div><ul class="learn" id="r-learn"></ul></div>
+  </aside>
+</div>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/js/course.js"></script>
+<script src="../assets/js/plot.js"></script>
+<script src="../assets/js/symbols-common.js"></script>
+<script src="widgets.js"></script>
+<script src="../assets/js/app.js"></script>
+</body></html>

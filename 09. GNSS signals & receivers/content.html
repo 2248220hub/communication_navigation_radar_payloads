@@ -1,0 +1,78 @@
+<!-- Module 09 · GNSS signals & receivers — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="PRN codes, maximum-length sequences & the GPS signal" data-short="PRN codes & MLS" data-badge="ANIMATION" data-time="30 min" data-level="Intermediate"
+  data-sub="How shift registers generate pseudo-random codes with sharp autocorrelation, and how CDMA lets all satellites share one frequency.">
+  <div class="stage" data-widget="mls"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Many firefly species share the same dark meadow, each flashing its own pattern; a female answers only the code she is looking for. GPS satellites do the same on one frequency: each sends its own pseudo-random code, and the receiver correlates for the one it wants.</p></div>
+    <div class="s-key">An m-cell feedback shift register can produce a maximum-length sequence of 2<sup>m</sup> − 1 chips whose periodic autocorrelation is L at zero shift and −1 everywhere else.</div>
+    <ul class="s-learn"><li>Explain ranging with a code replica</li><li>Generate an MLS and its autocorrelation</li><li>Compare TDMA, FDMA, CDMA</li><li>Describe the C/A and P(Y) codes</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Ranging with a code</h2>
+    <ol class="steps"><li>The receiver knows when the satellite starts the code (start of each ms).</li><li>It knows the waveform and generates a synchronous <b>replica</b> (apart from clock errors).</li><li>It delays the replica until it matches the received code: that delay is the time of arrival.</li></ol>
+    <p>PRN codes look random and have noise-like spectra, but are deterministic, periodic, different per satellite and known to the receiver. They need a <b>sharp autocorrelation</b> (precise delay) and <b>near-zero cross-correlation</b> (sharing the band).</p>
+    <h2><span class="lv core">CORE</span>Maximum-length sequences</h2>
+    <x-f name="Shift-register feedback and MLS properties" tag="ALGORITHM">
+      x_0=h_1x_1\oplus h_2x_2\oplus\dots\oplus h_mx_m,\qquad L_S=2^m-1,\qquad R(n)=\begin{cases}L_S & n=0\\ -1 & n\neq 0\end{cases}
+      <note>At each clock the bits shift right; the last cell is the output; the new first bit is the modulo-2 sum weighted by the taps. The all-zero state is a stable state and must be excluded, hence 2<sup>m</sup> − 1. Slide example: m = 3, h = (1,0,1) gives a length-7 MLS; h = (1,1,1) does not.</note>
+    </x-f>
+    <h2><span class="lv adv">ADVANCED</span>Sharing the band and the GPS codes</h2>
+    <ul>
+      <li>Accuracy needs maximum bandwidth and power for every satellite: <b>TDMA</b> gives the full band part of the time, <b>FDMA</b> part of the band all the time, <b>CDMA</b> gives both with long, wideband, orthogonal codes — GPS uses CDMA.</li>
+      <li>The nav bit (20 ms = 20 C/A periods) is XORed with the code: a “1” inverts 20 code repetitions. The receiver multiplies the sum of all satellites by one replica: the aligned satellite gives L<sub>S</sub>·M, the others ≈ 0.</li>
+      <li><b>C/A</b> (Gold codes): G1 = 1 + X³ + X¹⁰, G2 = 1 + X² + X³ + X⁶ + X⁸ + X⁹ + X¹⁰, clocked at 1.023 MHz, period 1 ms (1023 chips). Different G2 tap selections give 36 codes, 32 used.</li>
+      <li><b>P</b>: 10.23 MHz, ≈ 266.4 days long; each satellite uses a 1-week slice, reset Saturday midnight. P ⊕ W = Y under anti-spoofing.</li>
+    </ul>
+    <x-ex id="u03-5a" ans="1023" tol="0" lvl="Basic">Length of a maximum-length sequence from a 10-cell register?
+      <hint>L = 2<sup>m</sup> − 1.</hint><sol>2¹⁰ − 1 = <b>1023</b> chips — the C/A code length.</sol></x-ex>
+    <x-ex id="u03-5b" ans="-1" tol="0" lvl="Basic">Value of the periodic autocorrelation of an MLS (±1 values) at any non-zero shift?
+      <hint>Look at the stems in the widget.</hint><sol>Always <b>−1</b>; at zero shift it equals L.</sol></x-ex>
+    <x-mcq id="u03-5c" answer="b" lvl="Intermediate">Why must the all-zeros state be excluded from the register?
+      <opt>It produces too many ones</opt><opt>With XOR feedback it maps to itself forever</opt><opt>It is the MLS starting point</opt>
+      <why>XOR of zeros is zero: once in the all-zero state the register stays there and outputs zeros. So at most 2<sup>m</sup> − 1 of the 2<sup>m</sup> states can be in the cycle.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="The GNSS receiver: acquisition & tracking" data-short="GNSS receiver" data-badge="MATH" data-time="30 min" data-level="Intermediate"
+  data-sub="How a receiver finds a satellite with a 2-D search and then follows its code and carrier with tracking loops.">
+  <div class="stage" data-widget="dll"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A barn owl locks onto a mouse by comparing the sound at its left and right ears and turning until the difference vanishes. The delay lock loop does the same with an early and a late copy of the code: it nudges the replica until both see the same correlation.</p></div>
+    <div class="s-key">Acquisition searches code phase × Doppler; the DLL (early − late) tracks the code → pseudorange; the PLL/FLL tracks the carrier → Doppler.</div>
+    <ul class="s-learn"><li>Describe the receiver chain</li><li>Explain the 2-D acquisition search</li><li>Explain the DLL and its early-late discriminator</li><li>Know why 1/100 of a chip is needed</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The chain</h2>
+    <x-f name="Received L1 C/A signal (one satellite)" tag="MODEL">
+      s(t)=\sqrt{2S}\;d(t)\;C\!/\!A(t)\;\cos(\omega t+\theta)
+      <note>S at pico-watt level; d(t) the 50 bit/s data (±1); C/A the 1 Mchip/s code (±1).</note>
+    </x-f>
+    <table>
+      <tr><th>Block</th><th>Job</th></tr>
+      <tr><td>Antenna + filter</td><td>receives right-hand circularly polarized signals from all visible satellites</td></tr>
+      <tr><td>LNA</td><td>low-noise preamplifier, ≈ 35 dB</td></tr>
+      <tr><td>Mixer + LO</td><td>GHz → IF (≈ 13–70 MHz)</td></tr>
+      <tr><td>Code loop (DLL)</td><td>aligns the replica → <b>pseudorange</b>; decodes data; HOW → P code</td></tr>
+      <tr><td>Carrier loop (PLL / Costas)</td><td>aligns the LO phase → <b>Doppler, pseudorange rate</b></td></tr>
+      <tr><td>Navigation processor</td><td>satellite selection, Kalman filter, navigation solution</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Acquisition and tracking</h2>
+    <ul>
+      <li><b>Acquisition</b> is a 2-D search over code phase and Doppler: set the carrier and code NCOs to a Doppler guess, start the code generator at a delay guess, measure \( P=\sum(I_k^2+Q_k^2) \). At alignment the correlation jumps (lock-on) and the spread signal is compressed.</li>
+      <li><b>PLL</b>: coherent I&Q demodulation and carrier phase, sensitive to dynamics. <b>FLL</b>: more robust to dynamic stress.</li>
+      <li><b>DLL</b>: one chip ≈ 1 µs ↔ 300 m, but we need better than 1/100 of a chip; one pulse would need a huge SNR, so many pulses are averaged while following the dynamics.</li>
+    </ul>
+    <x-steps title="The delay lock loop" delay="2">
+      <step>Generate the replica expected from the current delay estimate.</step>
+      <step>The <b>discriminator</b> measures the misalignment: zero at the right delay, monotonic around it — approximated by <b>early − late</b> correlators ±½ chip.</step>
+      <step>The <b>loop filter</b> averages the corrections.</step>
+      <step>The <b>NCO</b> corrects the code clock: faster → the code advances; slower → it is delayed. f<sub>out</sub> = M f<sub>s</sub>/2<sup>N</sup>, resolution f<sub>s</sub>/2<sup>N</sup>.</step>
+    </x-steps>
+    <x-ex id="u03-6a" ans="293" tol="1" lvl="Basic">Length of one C/A chip in metres (chip rate 1.023 MHz)?
+      <hint>c / chip rate.</hint><sol>299 792 458 / 1.023×10⁶ = <b>293 m</b> (the slides round to 300 m).</sol></x-ex>
+    <x-mcq id="u03-6b" answer="c" lvl="Intermediate">The early correlator is larger than the late one. What should the loop do?
+      <opt>Nothing — it is locked</opt><opt>Slow the code NCO down</opt><opt>Advance the replica (speed the NCO up)</opt>
+      <why>The early copy matches better, so the replica is late with respect to the received code: speed up the code clock until early and late are equal.</why></x-mcq>
+  </div>
+</section>

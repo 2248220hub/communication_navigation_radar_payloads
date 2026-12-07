@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satellite Payloads · an interactive classbook</title>
+<meta name="description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards."><meta property="og:title" content="Satellite Payloads · an interactive classbook"><meta property="og:description" content="An interactive classbook on satellite payloads for communication, navigation and radar observation: concepts first, widgets and animations, checked exercises and oral-exam flashcards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='7' y='5' width='26' height='30' rx='4' fill='%23cfe3b2' stroke='%231d1b18' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/katex/katex.min.css">
+<link rel="stylesheet" href="./assets/css/style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("satellite-payloads.theme"))||"light"}catch(e){}</script>
+</head>
+<body data-root="./">
+<header class="topbar">
+  <button class="iconbtn burger" data-act="burger" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="./index.html"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<path d="M12 6v30" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="17" r="5" fill="var(--green)" stroke="currentColor" stroke-width="2"/>
+<path d="M17 27h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="33" cy="7" r="3" fill="var(--c-orange)" stroke="currentColor" stroke-width="1.5"/></svg><span>Satellite <mark>Payloads</mark></span></a>
+  <nav class="tabs"><a class="tab on" data-view="learn" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></a><a class="tab" data-view="practice" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Practice</span></a><a class="tab" data-view="code" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M7 13l-2 2 2 2M11 17h5"/></svg><span>Code Lab</span></a><a class="tab" data-view="sheet" href="./index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Cheatsheet</span></a></nav>
+  <div class="search" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search lessons &amp; formulas…</span><kbd>Ctrl K</kbd></div>
+  <div class="topkeys"><span class="stepk"><span class="kbd">←</span><span class="kbd">→</span> step ·</span> hover symbols</div>
+  <button class="iconbtn" data-act="theme" aria-label="dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  <div class="credit"><div class="av">✦</div><div>open classbook<b>communication, navigation and radar payloads</b></div></div>
+</header>
+<div class="layout home">
+  <aside class="sidebar"><nav class="tree"></nav><div class="progress"></div></aside>
+  <main class="main"><style>
+/* ---- home dashboard: one screen, two halves (top: title + animation, bottom: bookshelf) ---- */
+.layout.home{padding-bottom:12px}
+.bk-home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.12fr);gap:14px;height:calc(100vh - 66px - 34px);min-height:600px}
+.bk-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;min-height:0}
+.bk-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:0;position:relative;overflow:hidden}
+.bk-intro{padding:18px 22px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.bk-intro .kicker{font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}
+.bk-intro h1{font-size:clamp(24px,2.6vw,40px);line-height:1.08;margin:0;letter-spacing:-.5px}
+.bk-intro h1 span{background:var(--green);padding:0 6px;border-radius:6px}
+.bk-intro p{margin:0;color:var(--ink2);max-width:52ch;font-size:13.5px;line-height:1.5}
+.bk-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto}
+.bk-facts div{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 9px;min-width:0}
+.bk-facts b{display:block;font-size:19px;line-height:1.1}
+.bk-facts small{font-size:10.5px;color:var(--muted);letter-spacing:.3px;white-space:nowrap}
+.bk-prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bk-prog .bar{flex:1;height:7px;border-radius:9px;background:var(--line2);overflow:hidden}
+.bk-prog .bar i{display:block;height:100%;background:var(--c-green)}
+.bk-credit{font-size:11px;line-height:1.4;color:var(--muted)}
+.bk-anim{padding:0}
+.bk-anim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* shelf */
+.bk-shelf{display:flex;gap:16px;align-items:stretch;padding:34px 16px 14px;min-height:0;overflow:visible}
+.bk-case{flex:var(--n) 1 0;min-width:0;display:flex;flex-direction:column;position:relative}
+.bk-lamp{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:54px;height:34px;pointer-events:none}
+.bk-lamp:before{content:"";position:absolute;left:50%;top:0;height:12px;border-left:1.5px solid var(--ink2)}
+.bk-lamp:after{content:"";position:absolute;left:50%;top:11px;transform:translateX(-50%);width:34px;height:13px;background:var(--ink);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.bk-glow{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:100%;height:80%;background:radial-gradient(ellipse at 50% 0,rgba(255,214,140,.45),rgba(255,214,140,0) 65%);pointer-events:none}
+.bk-box{flex:1;min-height:0;display:flex;align-items:flex-end;gap:4px;padding:10px 10px 0;border:3px solid var(--ink);border-bottom-width:9px;border-radius:6px 6px 3px 3px;background:var(--line2);position:relative;overflow:visible}
+.bk-plate{margin:6px 0 0;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);text-align:center;white-space:nowrap;overflow:hidden;width:100%}
+.bk-book{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:1.5px solid var(--ink);border-bottom:none;border-radius:4px 4px 0 0;color:#fff;text-decoration:none;padding:6px 0 8px;box-shadow:inset -4px 0 0 rgba(0,0,0,.14),inset 3px 0 0 rgba(255,255,255,.15);transition:transform .15s}
+.bk-book:hover,.bk-book:focus-visible{transform:translateY(-8px);outline:none}
+.bk-book .num{font-size:11px;font-weight:800;letter-spacing:.5px}
+.bk-book .sp{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.12;font-weight:700;white-space:normal;overflow-wrap:normal;word-break:normal;overflow:hidden;flex:1;min-height:0;max-width:calc(100% - 6px);margin:6px 0 4px;text-align:left;letter-spacing:.2px}
+.bk-book .band{width:70%;height:0;border-top:2px solid rgba(255,255,255,.55);margin-top:4px}
+.bk-book.thin .sp{display:none}
+.bk-cover{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:230px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);padding:0 0 10px;display:none;z-index:20;pointer-events:none;text-align:left;font-size:12px;line-height:1.45}
+.bk-cover .cv{height:52px;border-radius:8px 8px 0 0;display:flex;align-items:flex-end;padding:6px 12px;color:#fff;font-weight:800;font-size:20px}
+.bk-cover h4{margin:8px 12px 4px;font-size:14px;line-height:1.3}
+.bk-cover p{margin:0 12px 6px;color:var(--ink2)}
+.bk-cover small{display:block;margin:0 12px;color:var(--muted)}
+.bk-book:hover .bk-cover,.bk-book:focus-visible .bk-cover{display:block}
+@media (max-width:1150px){.bk-intro .kicker{display:none}}
+@media (max-width:860px){
+  .bk-intro{overflow:visible}.bk-intro .kicker{display:block}
+  .bk-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bk-home{height:auto;min-height:0;grid-template-rows:auto auto}
+  .bk-top{grid-template-columns:1fr}
+  .bk-anim{height:240px}
+  .bk-shelf{flex-wrap:wrap;row-gap:46px;padding-top:40px}
+  .bk-case{flex:var(--n) 1 calc(var(--n) * 58px);height:250px}
+}
+</style>
+
+<div class="bk-home">
+  <div class="bk-top">
+    <div class="bk-panel bk-intro">
+      <div class="kicker">Sapienza · Space &amp; Astronautical Engineering</div>
+      <h1>Satellite <span>Payloads</span></h1>
+      <p>Communication, navigation and radar payloads in 16 books — from link budgets to GNSS fixes to SAR images.</p>
+      <div class="bk-facts" id="bk-facts"></div>
+      <div class="bk-prog" id="bk-prog"></div>
+      <div class="bk-credit">From the notes of Prof. Pierfrancesco Lombardo, <i>Satellite Payloads for Communication, Navigation and Radar Observation</i> (RRSN-DIET).</div>
+    </div>
+    <div class="bk-panel bk-anim"><canvas id="bk-canvas" aria-label="Animation: a radar satellite in low orbit, GNSS satellites in medium orbit and a communication satellite in geostationary orbit around the Earth" role="img"></canvas></div>
+  </div>
+  <div class="bk-panel bk-shelf" id="bk-shelf"></div>
+</div>
+</main>
+</div>
+<script src="./assets/katex/katex.min.js"></script>
+<script src="./assets/katex/auto-render.min.js"></script>
+<script src="./assets/js/course.js"></script>
+<script src="./assets/js/plot.js"></script>
+<script src="./assets/js/symbols-common.js"></script>
+<script src="home-widgets.js"></script>
+<script src="./assets/js/home.js"></script>
+<script src="./assets/js/app.js"></script>
+</body></html>

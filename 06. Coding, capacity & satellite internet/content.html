@@ -1,0 +1,168 @@
+<!-- Module 06 · Coding, capacity & satellite internet — from Prof. P. Lombardo, Satellite Payloads for Communication, Navigation and Radar Observation -->
+
+<section class="lesson" data-title="Channel coding: from parity bits to LDPC" data-short="Channel coding" data-badge="MATH" data-time="35 min" data-level="Intermediate"
+  data-sub="How redundancy detects or corrects errors, how a Hamming syndrome finds the wrong bit, and which code families satellites use.">
+  <div class="stage" data-widget="hamming"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Ants reinforce a trail with redundant marks so that one washed-away mark doesn't lose the way. Codes add redundant bits so that a few flipped bits don't lose the message — and interleaving spreads the marks so a whole washed-out stretch can still be recovered.</p></div>
+    <div class="s-key">An (n, k) code adds n − k parity bits; with distance d<sub>min</sub> it detects d<sub>min</sub> − 1 and corrects ⌊(d<sub>min</sub> − 1)/2⌋ errors; the Hamming syndrome equals the binary index of the wrong bit.</div>
+    <ul class="s-learn"><li>Choose ARQ vs FEC</li><li>Encode and decode Hamming (7,4)</li><li>Compute residual bit error after coding</li><li>Place BCH, RS, convolutional, concatenated, turbo and LDPC codes</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Detect and retransmit, or correct</h2>
+    <ul>
+      <li>Model: the <b>binary symmetric channel</b> — each bit flips with probability p.</li>
+      <li><b>ARQ</b>: stop-and-wait (half-duplex), continuous with pullback (go-back), continuous with selective repeat (full-duplex). Simple decoding, little redundancy, adaptive. <b>Not suitable</b> without a return channel, with long delays (GEO ~0.5 s), broadcast (DTV), or very frequent errors → use <b>FEC</b>.</li>
+      <li>Single parity check (n = k + 1) detects 1 error. Repetition (n, 1) corrects ⌊(n − 1)/2⌋ errors at rate 1/n.</li>
+    </ul>
+    <x-f name="Detection and correction capability" tag="RESULT">
+      s\le d_{min}-1,\qquad t\le\frac{d_{min}-1}{2},\qquad R_c=\frac{k}{n}
+      <note>Hamming distance d<sub>min</sub> = the smallest number of positions in which two codewords differ.</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Hamming codes</h2>
+    <p>n = 2<sup>m</sup> − 1, k = n − m, d<sub>min</sub> = 3, t = 1: (7,4) rate 0.57, (15,11) 0.73, (31,26) 0.84 … (255,247) 0.97. Parity bits sit at positions 1, 2, 4, 8…; parity bit 2<sup>p</sup> covers every position whose binary index has that bit set. They are <b>perfect</b>: 2<sup>r</sup> = n + 1 (the only other known perfect code is the Golay (23,12)).</p>
+    <x-f name="Hamming (7,4) in the professor's ordering [D7 D6 D5 P4 D3 P2 P1]" tag="ALGORITHM">
+      P_4=D_7\oplus D_6\oplus D_5,\quad P_2=D_7\oplus D_6\oplus D_3,\quad P_1=D_7\oplus D_5\oplus D_3,\qquad \mathbf S=\mathbf H\mathbf B^T=\mathbf H\mathbf E^T
+      <note>Codeword C = M·G with M = [D7 D6 D5 D3]. For a valid word S = 0. With one error the syndrome is the column of H at that position, i.e. its binary index. Systematic form: G = [I<sub>k</sub> | P], H = [Pᵀ | I<sub>n−k</sub>].</note>
+    </x-f>
+    <h2><span class="lv adv">ADVANCED</span>Code families and residual errors</h2>
+    <table>
+      <tr><th>Family</th><th>Key facts</th></tr>
+      <tr><td>CRC</td><td>cyclic, detection only: divide by a generator polynomial, send the remainder</td></tr>
+      <tr><td>BCH</td><td>multiple-error correction, n ≤ 2<sup>m</sup> − 1, n − k ≤ mt. n = 255: t = 1 → k = 247; t = 8 → k = 191; BER improves up to t ≈ 25 then worsens</td></tr>
+      <tr><td>Reed–Solomon</td><td>non-binary m-bit symbols, n − k = 2t, d<sub>min</sub> = 2t + 1 (maximum possible); great against bursts. RS(204,188): t = 8</td></tr>
+      <tr><td>Convolutional (n,k,K)</td><td>memory of K − 1 blocks, Viterbi decoding (complexity ∝ 2<sup>K</sup>), good at low SNR</td></tr>
+      <tr><td>Concatenated</td><td>NASA standard: K = 7 convolutional inner + interleaver + RS(255,223) outer → &gt; 7 dB gain at 10⁻⁵</td></tr>
+      <tr><td>Turbo (1993)</td><td>two parallel encoders + pseudo-random interleaver + iterative decoding; within ~1 dB of Shannon</td></tr>
+      <tr><td>LDPC (1960/1999)</td><td>sparse parity checks, parallel decoding; DVB-S2, Wi-Fi, deep space</td></tr>
+    </table>
+    <x-f name="Residual bit error with t-error correction" tag="RESULT">
+      P_{bit}\approx\binom{n-1}{t}\,p^{\,t+1}
+      <note>Hamming (7,4) at p = 10⁻³: 6 × 10⁻⁶. BCH(255,191), t = 8, at p = 10⁻³: ≈ 3.8 × 10⁻¹³. Coding gain = reduction of the E<sub>b</sub>/N₀ needed for the same BER (slide: 13.77 → 11 dB, G = 2.77 dB at 10⁻⁶). Interleaving spreads bursts; it has no gain by itself.</note>
+    </x-f>
+    <x-ex id="u02-6a" ans="6" tol="0" lvl="Basic">Codeword [1 0 1 0 0 1 0] is received as [1 1 1 0 0 1 0]. Syndrome value (decimal)?
+      <hint>The flipped bit is D6, at position 6.</hint><sol>S = column of H at position 6 = 110₂ = <b>6</b>.</sol></x-ex>
+    <x-ex id="u02-6b" ans="6e-6" tol="2e-7" lvl="Intermediate">Residual bit error of Hamming (7,4) when the channel bit error is p = 10⁻³?
+      <hint>C(n − 1, t)·p<sup>t+1</sup> with t = 1.</hint><sol>C(6,1)·(10⁻³)² = 6 × 10⁻⁶.</sol></x-ex>
+    <x-ex id="u02-6c" ans="0.733" tol="0.002" lvl="Basic">Code rate of the Hamming code with m = 4?
+      <hint>n = 2⁴ − 1, k = n − m.</hint><sol>(15,11): 11/15 = <b>0.733</b>.</sol></x-ex>
+  </div>
+</section>
+
+<section class="lesson" data-title="Shannon's limit & the end-to-end link" data-short="Shannon & total link" data-badge="MATH" data-time="20 min" data-level="Intermediate"
+  data-sub="The ultimate rate a noisy channel can carry, the −1.6 dB bound, and how uplink and downlink combine through a transponder.">
+  <div class="stage" data-widget="link"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Whales sing low and slow and are heard across whole oceans: a tiny rate per hertz needs very little energy per bit. Shannon put a number on this: no code can work below E<sub>b</sub>/N₀ = −1.6 dB. A satellite link, meanwhile, is two links in a row, and the weaker one sets the pace.</p></div>
+    <div class="s-key">C = B log₂(1 + S/N); E<sub>b</sub>/N₀ ≥ ln 2 = −1.6 dB. Bent pipe: (C/N₀)<sub>T</sub>⁻¹ = (C/N₀)<sub>U</sub>⁻¹ + (C/N₀)<sub>D</sub>⁻¹; OBP: BER<sub>T</sub> ≈ BER<sub>U</sub> + BER<sub>D</sub>.</div>
+    <ul class="s-learn"><li>State Shannon's theorem</li><li>Derive the −1.6 dB bound</li><li>Combine uplink and downlink for both transponder types</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Capacity</h2>
+    <x-f name="Shannon capacity of the AWGN channel" tag="THEOREM">
+      \h{C}{C}=\h{B}{B}\,\log_2\!\left(1+\frac{\h{Ps}{P}}{\h{Pn}{N}}\right)\ \text{bit/s}
+      <note>If R &lt; C a modulation and code with arbitrarily small error exist; if R &gt; C coding usually makes things worse. The theorem gives the limit, not the construction.</note>
+    </x-f>
+    <x-steps title="Deriving the Shannon bound" delay="2">
+      <step>At R = C: P = E<sub>b</sub>C and N = N₀B, so \( C/B=\log_2\!\big(1+\tfrac{E_b}{N_0}\tfrac{C}{B}\big) \).</step>
+      <step>Solve: \( \dfrac{E_b}{N_0}=\dfrac{2^{C/B}-1}{C/B} \).</step>
+      <step>Let B → ∞ (C/B → 0): the limit is \( \ln 2 = 0.693 \), i.e. <b>−1.6 dB</b>.</step>
+      <step>C &lt; B: power-limited region; C &gt; B: band-limited, the required E<sub>b</sub>/N₀ climbs fast.</step>
+    </x-steps>
+    <h2><span class="lv core">CORE</span>Two links in a row</h2>
+    <x-f name="Bent-pipe total carrier-to-noise density" tag="RESULT">
+      \left(\frac{C}{N_0}\right)_T^{-1}=\left(\frac{C}{N_0}\right)_U^{-1}+\left(\frac{C}{N_0}\right)_D^{-1}
+      <note>Uplink noise is amplified and sent down: N₀ = N₀<sub>D</sub> + N₀<sub>U</sub>G<sub>s</sub>G<sub>t</sub>G<sub>r</sub>/L<sub>d</sub>. Ground stations have bigger antennas and power, so usually (C/N₀)<sub>U</sub> ≫ (C/N₀)<sub>D</sub> and the downlink dominates.</note>
+    </x-f>
+    <x-f name="Regenerative (OBP) total BER" tag="RESULT">
+      BER_T=BER_U(1-BER_D)+BER_D(1-BER_U)\approx BER_U+BER_D
+      <note>Bits are re-decided on board, so error probabilities add instead of noise powers.</note>
+    </x-f>
+    <x-ex id="u02-7a" ans="83.03" tol="0.05" lvl="Intermediate">(C/N₀)<sub>U</sub> = 90 dB-Hz, (C/N₀)<sub>D</sub> = 84 dB-Hz. Total (C/N₀)<sub>T</sub> of a bent pipe, in dB-Hz?
+      <hint>Add the inverses in linear units.</hint><sol>10⁹ and 2.512×10⁸ → 1/(10⁻⁹ + 3.981×10⁻⁹) = 2.008×10⁸ → <b>83.03 dB-Hz</b>.</sol></x-ex>
+    <x-ex id="u02-7b" ans="-1.59" tol="0.02" lvl="Basic">The Shannon bound, 10·log₁₀(ln 2), in dB?
+      <hint>ln 2 = 0.6931.</hint><sol>10 log₁₀ 0.6931 = <b>−1.59 dB</b>.</sol></x-ex>
+  </div>
+</section>
+
+<section class="lesson" data-title="Rain, link margins & adaptive coding and modulation" data-short="Rain & ACM" data-badge="CONCEPT" data-time="25 min" data-level="Intermediate"
+  data-sub="How performance and availability are specified, how rain attenuation is predicted with ITU-R P.618, and how ACM keeps the link alive.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Above 10 GHz a thunderstorm column can swallow many decibels of signal. Designers can't make rain stop, so they specify the link for a percentage of time, keep a margin, and — with ACM — slow down gracefully instead of dropping out.</p></div>
+    <div class="s-key">Rain attenuation A<sub>0.01</sub> = γ<sub>R</sub>·L<sub>E</sub> with γ<sub>R</sub> = k R<sub>0.01</sub><sup>α</sup>; in dB it scales like f² and like the cosecant of elevation; ACM trades rate for margin.</div>
+    <ul class="s-learn"><li>Distinguish performance and availability thresholds</li><li>Follow the ITU-R P.618 steps</li><li>Scale attenuation with frequency and elevation</li><li>Explain ACM with the slide numbers</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Performance, availability, margin</h2>
+    <ul>
+      <li><b>Performance</b>: specified for &gt; 99% of the time by the BER giving the minimum service level. <b>Availability</b>: specified for small outage percentages (0.04–0.5% of a year) by the BER at which an outage is declared.</li>
+      <li><b>Link margin</b>: from clear sky to the performance threshold, and from there to the availability threshold.</li>
+      <li>P<sub>r</sub> = EIRP + G<sub>r</sub> − L<sub>p</sub> − L<sub>a</sub> [dBW]. Atmospheric effects: gases, clouds, tropospheric and ionospheric scintillation, Faraday rotation, <b>rain attenuation</b>, depolarization. Above 10 GHz rain dominates (absorption; some scattering at Ka).</li>
+      <li><b>Stratiform</b> rain: widespread, &lt; 10 mm/h. <b>Convective</b> rain: tall narrow cells, 100–150 mm/h peaks, the main cause of outages.</li>
+    </ul>
+    <h2><span class="lv core">CORE</span>ITU-R P.618 prediction</h2>
+    <x-steps title="Rain attenuation exceeded 0.01% of the year" delay="2">
+      <step>Rain height h<sub>R</sub> = h₀ + 0.36 km (P.839, 0 °C isotherm).</step>
+      <step>Slant path L<sub>s</sub> = (h<sub>R</sub> − h<sub>s</sub>)/sin θ (θ ≥ 5°); horizontal projection L<sub>G</sub> = L<sub>s</sub> cos θ.</step>
+      <step>Rain rate R<sub>0.01</sub> exceeded 0.01% of the average year (1-min integration, P.837 maps).</step>
+      <step>Specific attenuation γ<sub>R</sub> = k·R<sub>0.01</sub><sup>α</sup> dB/km (k, α from P.838).</step>
+      <step>Horizontal reduction r<sub>0.01</sub>, vertical adjustment v<sub>0.01</sub> → effective length L<sub>E</sub> = L<sub>R</sub>·v<sub>0.01</sub>.</step>
+      <step><b>A<sub>0.01</sub> = γ<sub>R</sub>·L<sub>E</sub></b>; scale to other percentages (0.001–5%) with the β law. Non-GSO: weight each elevation bin by its visibility time.</step>
+    </x-steps>
+    <x-f name="Rules of thumb for scaling measured attenuation" tag="RULE">
+      A_2\approx A_1\left(\frac{f_2}{f_1}\right)^2\frac{\sin\theta_1}{\sin\theta_2}
+      <note>f² between about 10 and 50 GHz; cosecant law for uniform (stratiform) rain over a flat Earth. Rain also radiates noise: a 1–3 dB fade reduces CNR by about twice the attenuation.</note>
+    </x-f>
+    <h2><span class="lv adv">ADVANCED</span>Adaptive coding and modulation</h2>
+    <ul>
+      <li>Downlink (TDM): clear sky 16APSK 9/10, 360 Mbps in 125 MHz (α = 0.25), CNR 16.9 dB vs a 15.0 dB threshold (1.9 dB margin). In rain ACM steps down modulation and code rate; the burst rate falls gradually to 66.7 Mbps instead of an outage.</li>
+      <li>Uplink (MF-TDMA): 8PSK 3/4, 22.5 Mbps, CNR 11.7 vs 9.8 dB threshold; in rain → QPSK 1/2 (threshold 2.8 dB, margin 8.7 dB) — 99% availability at 29 GHz in the heaviest US rain zone.</li>
+    </ul>
+    <x-ex id="u02-8a" ans="11.1" tol="0.1" lvl="Intermediate">4 dB of rain fade is measured at 12 GHz. Same path, same elevation: expected fade at 20 GHz (dB)?
+      <hint>Scale with (f₂/f₁)².</hint><sol>4 × (20/12)² = 4 × 2.778 = <b>11.1 dB</b>.</sol></x-ex>
+    <x-mcq id="u02-8b" answer="c" lvl="Basic">What does ACM do when rain fades the link?
+      <opt>Raises the transmitter power</opt><opt>Switches to a different satellite</opt><opt>Lowers the modulation order and code rate to keep quasi-error-free operation at a lower bit rate</opt>
+      <why>ACM trades throughput for robustness: more robust MODCODs need a lower CNR, so the link stays up with a reduced rate.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Satellite internet: GEO high-throughput vs NGSO constellations" data-short="Satellite internet" data-badge="CASE" data-time="25 min" data-level="Intermediate"
+  data-sub="How GEO high-throughput satellites and LEO constellations deliver broadband, and where latency, beams and antennas differ.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>The GEO tortoise sees 42% of the Earth from one spot, but every request travels ~150 000 km. The LEO hares are close and quick, but each stays overhead for only minutes — so you need thousands of them and antennas that can follow them.</p></div>
+    <div class="s-key">GEO HTS gets capacity from many spot beams and frequency reuse but pays ≈ 600 ms of round-trip latency; NGSO constellations reach tens of ms with phased arrays and on-board routing.</div>
+    <ul class="s-learn"><li>Compute transponder capacity and users with a contention ratio</li><li>Explain HTS capacity (ViaSat-1)</li><li>Compare GEO and NGSO latency, beams, terminals</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Sharing a transponder</h2>
+    <ul>
+      <li>Internet traffic is asymmetric (downloads ≫ uploads). History: DirectPC (1996) → Directway (2001) → HughesNet (2005).</li>
+      <li><b>Contention ratio</b>: 20:1 very good, 50:1 slows at peak, 100:1 drops to low rates.</li>
+    </ul>
+    <x-steps title="Slide example: users per transponder" delay="1.8">
+      <step>36 MHz, DVB-S, QPSK, rate 1/2, SRRC α = 0.35: R<sub>b</sub> = 36/1.35 × 2 × ½ ≈ <b>27 Mbps</b>.</step>
+      <step>TDM into 5 streams of ≈ 5.4 Mbps (≈ 5 Mbps after headers).</step>
+      <step>Contention 100:1 → 500 users per transponder; 48 transponders → 24 000 users.</step>
+    </x-steps>
+    <h2><span class="lv core">CORE</span>High-throughput GEO</h2>
+    <ul>
+      <li><b>ViaSat-1</b> (2011): 72 Ka spot beams, 53 bent-pipe transponders of 200–500 MHz, 18-fold reuse → effective bandwidth (1.5 + 0.5) × 18 = 36 GHz → 3.33 bit/Hz gives 120 Gbps, 3.89 bit/Hz gives <b>140 Gbps</b>.</li>
+      <li>Outbound TDM from the gateway, return MF-TDMA; the uplink frequency and polarization select the beam. <b>Beam hopping</b> follows demand moving across time zones and flight routes.</li>
+      <li>GEO's future is limited by 2° spacing → Q/V band (38–50 GHz), where oxygen absorption rises from 0.5 dB/km at 50 GHz to 15 dB/km at 60 GHz.</li>
+    </ul>
+    <h2><span class="lv adv">ADVANCED</span>NGSO constellations</h2>
+    <table>
+      <tr><th></th><th>GEO HTS</th><th>NGSO (Starlink, OneWeb)</th></tr>
+      <tr><td>Round-trip latency</td><td>600–670 ms (needs TCP protocol conversion; &gt; 60 ms times out)</td><td>17.2 ms (1 200 km, 45°), 6.1 ms (VLEO, 35°), 25 ms measured</td></tr>
+      <tr><td>Spot beam</td><td>≈ 430 km (ViaSat-1 #385)</td><td>Ku ≈ 52 km, V ≈ 9 km</td></tr>
+      <tr><td>User antenna</td><td>offset reflector (e.g. 0.75 m)</td><td>flat phased array, scan ≤ ±55°</td></tr>
+      <tr><td>Payload</td><td>bent pipe, fixed channel → beam map</td><td>OBP “router in the sky”</td></tr>
+    </table>
+    <p>Starlink: ≈ 12 000 planned in 3 shells (1 440 at 550 km in 72 × 20; 2 825 at 1 110 km; 7 500 at 340 km). OneWeb: 882 at 1 200 km, 18 planes, 87.9°, 175–200 kg, 50 Gbps each. Gateways need ≥ 10–12 tracking dishes for 5 satellites in view.</p>
+    <x-ex id="u02-9a" ans="26.67" tol="0.05" lvl="Basic">Bit rate (Mbps) of a 36 MHz transponder with QPSK, code rate 1/2, α = 0.35?
+      <hint>R<sub>s</sub> = B/(1 + α); R<sub>b</sub> = R<sub>s</sub>·log₂M·R<sub>c</sub>.</hint><sol>26.67 Msym/s × 2 × 0.5 = <b>26.67 Mbps</b> (the slides round to 27).</sol></x-ex>
+    <x-mcq id="u02-9b" answer="b" lvl="Basic">Why do NGSO user terminals use flat phased arrays instead of dishes?
+      <opt>They are cheaper per square metre</opt><opt>Satellites cross the sky in minutes and must be tracked and handed over electronically</opt><opt>They have higher gain</opt>
+      <why>A LEO satellite is visible for only a few minutes; the terminal must follow it and jump to the next one. A phased array does this without moving parts, within about ±55° of zenith.</why></x-mcq>
+  </div>
+</section>

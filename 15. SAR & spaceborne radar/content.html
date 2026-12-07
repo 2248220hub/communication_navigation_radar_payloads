@@ -1,0 +1,230 @@
+<!-- Module 15 · SAR & spaceborne radar — from Prof. P. Lombardo, Satellite Payloads, Part 3 (Radar) -->
+
+<section class="lesson" data-title="Synthetic aperture radar fundamentals" data-short="SAR fundamentals" data-badge="EXPLORE" data-time="35 min" data-level="Intermediate"
+  data-sub="Why a real antenna can't give fine along-track resolution from orbit, and how the platform motion builds a synthetic one.">
+  <div class="stage" data-widget="sar"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A hawk doesn't glance once: it watches the same patch of ground while gliding past, combining many views from slightly different positions into one sharp picture. SAR does exactly that — many pulses along the track become one enormous virtual antenna.</p></div>
+    <div class="s-key">Doppler ↔ along-track position. Real aperture: Δx = λR/d<sub>a</sub>; unfocused SAR: √(λR/2); focused SAR: <b>d<sub>a</sub>/2</b>, independent of range and wavelength.</div>
+    <ul class="s-learn"><li>Explain why real aperture fails</li><li>Map angle to Doppler</li><li>Compare unfocused and focused SAR</li><li>Describe range cell migration and processing</li><li>Compare stripmap, spotlight, ScanSAR</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Real aperture isn't enough</h2>
+    <p>Echoes are stacked in <b>fast time</b> (range) × <b>slow time</b> (pulse number, x = Vt) → a matrix → an image. Range resolution can be anything with enough B: B = 450 MHz with Hamming (k = 1.3) gives δ<sub>gR</sub> = kc/2B ≈ 0.5 m. But the along-track pixel = the beam footprint, e.g. <b>0.5 m × 344 m</b>: matching 0.5 m would need an antenna 1.8 m × 688 = 1238 m long.</p>
+    <x-f name="Angle ↔ Doppler" tag="LAW">
+      \h{fd}{f_d}=\frac{2V\sin\varphi}{\h{lam}{\lambda}}\approx\frac{2V}{\lambda}\frac{x}{\h{Ry}{R_y}},\qquad B_d=\frac{2V}{\h{da}{d_a}},\qquad \mathrm{PRF}\ge B_d
+      <note>Iso-Doppler hyperbolas cross iso-range circles: every ground cell has a (range, Doppler) address. Zero Doppler = broadside; squint shifts the Doppler centroid. FFT over N pulses: Δf<sub>d</sub> = 1/T<sub>obs</sub> → Δx = λR<sub>y</sub>/(2VT<sub>obs</sub>).</note>
+    </x-f>
+    <h2><span class="lv core">CORE</span>Unfocused vs focused</h2>
+    <ul>
+      <li><b>Synthetic antenna</b>: with V·PRT = d<sub>a</sub>/2 the N positions form an array N× narrower than the real beam; steering = compensating the linear phase 4πnV·PRT sinφ/λ → an FFT.</li>
+      <li><b>Unfocused</b>: linear phases only; valid while the target stays in one Doppler filter → Δx<sub>max</sub> = √(λR<sub>y</sub>/2); worse with range.</li>
+      <li><b>Focused</b>: the whole illumination time T<sub>obs</sub> = λR<sub>y</sub>/(Vd<sub>a</sub>); the geometry creates a slow-time chirp of rate 2V²/(λR<sub>y</sub>); compressing it gives the result below. Each range bin needs its own slow-time filter.</li>
+    </ul>
+    <x-f name="Focused SAR azimuth resolution" tag="RESULT">
+      \Delta x=\frac{\h{da}{d_a}}{2}
+      <note>Independent of range and wavelength — a smaller antenna gives finer resolution (but needs a higher PRF and a bigger antenna area for ambiguities, see next lesson).</note>
+    </x-f>
+    <ul>
+      <li><b>Processing</b>: range compression (fast-time FFT × reference chirp → IFFT), then azimuth compression (slow-time FFT × slow-time reference → IFFT).</li>
+      <li><b>Range cell migration</b>: R(t<sub>a</sub>) = √(R<sub>y</sub>² + V²t<sub>a</sub>²) ≈ R<sub>y</sub> + V²t<sub>a</sub>²/(2R<sub>y</sub>); over the aperture ΔR = λ²R<sub>y</sub>/(8d<sub>a</sub>²). Compensate when larger than a range bin.</li>
+    </ul>
+    <table>
+      <tr><th>Mode</th><th>How</th><th>Result</th></tr>
+      <tr><td>Stripmap</td><td>fixed beam, continuous strip</td><td>Δx ≈ d<sub>a</sub>/2</td></tr>
+      <tr><td>Spotlight</td><td>beam steered to the scene centre</td><td>longer aperture, finer resolution, smaller patch</td></tr>
+      <tr><td>ScanSAR</td><td>elevation beam switched each burst</td><td>wider swath, coarser azimuth resolution</td></tr>
+    </table>
+    <x-ex id="r15-1a" ans="5" tol="0.01" lvl="Basic">Focused azimuth resolution (m) of ERS-1 (d<sub>a</sub> = 10 m)?
+      <hint>d<sub>a</sub>/2.</hint><sol><b>5 m</b>, whatever the range.</sol></x-ex>
+    <x-ex id="r15-1b" ans="1490" tol="5" lvl="Intermediate">Minimum PRF (Hz) for V = 7450 m/s and d<sub>a</sub> = 10 m?
+      <hint>B<sub>d</sub> = 2V/d<sub>a</sub>.</hint><sol>2 × 7450 / 10 = <b>1490 Hz</b>.</sol></x-ex>
+    <x-mcq id="r15-1c" answer="b" lvl="Intermediate">Why does focused SAR resolution not depend on range?
+      <opt>Because the beam is narrower at long range</opt><opt>The synthetic aperture λR/d<sub>a</sub> grows with range exactly as the resolution would degrade</opt><opt>Because the PRF increases with range</opt>
+      <why>A farther target stays in the beam longer: L = λR/d<sub>a</sub>, so the synthetic beam λ/2L = d<sub>a</sub>/(2R) and Δx = R·λ/2L = d<sub>a</sub>/2.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Spaceborne geometry, PRF windows & the SAR limit" data-short="Geometry & timing" data-badge="EXPLORE" data-time="35 min" data-level="Advanced"
+  data-sub="How Earth curvature sets incidence, slant range and swath, which PRFs are allowed, and why swath and resolution compete.">
+  <div class="stage" data-widget="geom"></div>
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>An owl can't have a panoramic view and a telephoto view with the same eyes at the same time. SAR has the same limit written as an inequality: swath/resolution &lt; c/2v. Designers pick modes the way an owl chooses between scanning and staring.</p></div>
+    <div class="s-key">sin η = ((R<sub>E</sub> + h)/R<sub>E</sub>) sin α; slant resolution c/2B is constant, ground resolution c/(2B sin η) is worst at near range. Range and azimuth ambiguities give d<sub>a</sub>d<sub>e</sub> &gt; 4vλR₀/(c cos α) and S<sub>R</sub>/(d<sub>a</sub>/2) &lt; c/2v.</div>
+    <ul class="s-learn"><li>Compute the swath and incidence angles</li><li>Reproduce the ERS-1 numbers</li><li>Read the PRF window condition</li><li>State the fundamental SAR limitation</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Beam and swath</h2>
+    <ul>
+      <li>θ<sub>e</sub> = λ/d<sub>e</sub>, θ<sub>a</sub> = λ/d<sub>a</sub>. Airborne swath S<sub>gR</sub> = h[tan(α₀ + θ<sub>e</sub>/2) − tan(α₀ − θ<sub>e</sub>/2)] ≈ hθ<sub>e</sub>/cos²α₀ — X band 3.1 cm, 1.8 × 0.18 m, h = 10 km: θ<sub>e</sub> = 9.87°, 7.06 km at α₀ = 60°, 1.85 km at 15°.</li>
+      <li>Spaceborne (5.67 cm, 10 × 1 m): θ<sub>e</sub> = 3.25°, θ<sub>a</sub> = 0.325°.</li>
+    </ul>
+    <x-f name="Curved-Earth geometry" tag="RESULT">
+      \sin\h{eta}{\eta}=\frac{R_E+h}{R_E}\sin\h{alpha}{\alpha},\quad \beta=\eta-\alpha,\quad R=\frac{(R_E+h)\sin\beta}{\sin\eta},\quad R_g=R_E\beta,\quad \delta_R=\frac{c}{2B},\quad \delta_{gR}=\frac{c}{2B\sin\eta}
+      <note>η = local incidence, α = off-nadir, β = Earth central angle.</note>
+    </x-f>
+    <table>
+      <tr><th>ERS-1 (λ = 5.67 cm, 10 × 1 m, h = 785 km, α₀ = 20.22°)</th><th>Near</th><th>Far</th></tr>
+      <tr><td>Off-nadir α</td><td>17.13°</td><td>23.31°</td></tr>
+      <tr><td>Incidence η</td><td>19.32°</td><td>26.38°</td></tr>
+      <tr><td>Central angle β</td><td>2.19°</td><td>3.08°</td></tr>
+      <tr><td>Slant range</td><td>826.3 km</td><td>864.8 km</td></tr>
+      <tr><td colspan="3">Swath: ground 98.8 km, slant 38.4 km, mean incidence ≈ 23°</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>PRF windows</h2>
+    <x-f name="Range-ambiguity window" tag="CONDITION">
+      \frac{n}{\dfrac{2H/c}{\cos(\alpha_0-\theta_e/2)}-\tau_p}\le \mathrm{PRF}\le\frac{n+1}{\dfrac{2H/c}{\cos(\alpha_0+\theta_e/2)}+\tau_p}
+      <note>The whole swath echo must fit between two transmissions; echoes of previous pulses must fall outside the beam, and the nadir echo (2H/c + m/PRF) outside the swath echo. Azimuth: PRF ≥ 2V/d<sub>a</sub>. The timing diagram shows the allowed strips.</note>
+    </x-f>
+    <h2><span class="lv adv">ADVANCED</span>The fundamental limitation</h2>
+    <x-f name="Minimum antenna area and swath/resolution" tag="LIMIT">
+      d_a\,d_e>\frac{4v\lambda R_0}{c\cos\alpha},\qquad \frac{S_R}{d_a/2}<\frac{c}{2v}
+      <note>From 1/PRF &gt; 2S<sub>R</sub>/c (S<sub>R</sub> ≈ λR₀/(d<sub>e</sub> cos α)) and PRF &gt; 2v/d<sub>a</sub>. At v ≈ 7.5 km/s, swath/resolution &lt; 20 000. Ways around: multi-platform SAR, ScanSAR.</note>
+    </x-f>
+    <x-ex id="r15-2a" ans="20000" tol="100" lvl="Intermediate">Maximum swath/resolution ratio at v = 7.5 km/s?
+      <hint>c/2v.</hint><sol>3×10⁸ / 1.5×10⁴ = <b>20 000</b>.</sol></x-ex>
+    <x-mcq id="r15-2b" answer="a" lvl="Intermediate">Across an ERS-1 swath, where is the ground-range resolution worst?
+      <opt>Near range, where the incidence η is smallest</opt><opt>Far range</opt><opt>It is constant</opt>
+      <why>δ<sub>gR</sub> = c/(2B sin η): smaller η → larger cell. The slant resolution c/2B is constant.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="SAR image quality: NESZ, ambiguities & looks" data-short="Image quality" data-badge="CONCEPT" data-time="20 min" data-level="Advanced"
+  data-sub="How the radar equation changes for imaging, and the parameters that describe how good a SAR image is.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>A photographer can open the aperture to see in the dark, average several shots to cut grain, or shoot wider at the cost of detail. A SAR designer has the same knobs: NESZ, number of looks and ambiguity levels.</p></div>
+    <div class="s-key">Processing multiplies SNR by Bτ (compression) and N (integration). NESZ = the σ⁰ giving SNR = 1 — the darkest visible surface. ASR measures ambiguity leakage; looks trade speckle for resolution.</div>
+    <ul class="s-learn"><li>Add the processing gains to the radar equation</li><li>Explain clutter-to-noise for distributed targets</li><li>Define NESZ, ASR, looks</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Radar equation with processing</h2>
+    <ul>
+      <li>Pulse compression multiplies SNR by <b>Bτ</b>, coherent integration by <b>N pulses</b>.</li>
+      <li>Distributed target: σ<sub>c</sub> = σ⁰A<sub>c</sub> with A<sub>c</sub> = R·θ<sub>a</sub>·c/(2cos ψ) before processing. Processing shrinks the cell, but a distributed target's signal falls only as <b>R³</b>.</li>
+    </ul>
+    <h2><span class="lv core">CORE</span>Quality parameters</h2>
+    <table>
+      <tr><th>Parameter</th><th>Meaning</th></tr>
+      <tr><td><b>NESZ</b> (noise-equivalent σ⁰)</td><td>σ⁰ that gives SNR = 1, the darkest surface still visible. Grows with R³, kT, F, losses and sin θ; falls with average power (P·duty), G² and λ³. Slide tables compare missions such as Capella.</td></tr>
+      <tr><td><b>ASR</b></td><td>ambiguity-to-signal ratio: energy leaking in from range and azimuth ambiguities</td></tr>
+      <tr><td><b>Radiometric resolution, looks</b></td><td>averaging independent looks reduces speckle but costs spatial resolution</td></tr>
+    </table>
+    <x-mcq id="r15-3a" answer="c" lvl="Intermediate">A SAR's slant range doubles. How does the SNR of a distributed target change (all else equal)?
+      <opt>−12 dB (R⁴)</opt><opt>−6 dB</opt><opt>−9 dB (R³)</opt>
+      <why>The resolution cell (and so the illuminated area in azimuth) grows with R, compensating one power of R: distributed targets fall as R³, so 30 log 2 ≈ 9 dB.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Ground-based radars for space" data-short="Radars for space" data-badge="CONCEPT" data-time="15 min" data-level="Beginner"
+  data-sub="How radars on the ground track space debris, image satellites and follow launchers.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Guard bees watch every object approaching the entrance and remember which ones matter. Space-surveillance radars do this for Earth's orbital hive: they catalogue debris and warn satellites to move out of the way.</p></div>
+    <div class="s-key">Two uses: observing/tracking space objects (TIRA, HUSIR, Goldstone, GESTRA) and tracking launchers (Guiana Space Centre radars + telemetry).</div>
+    <ul class="s-learn"><li>Name the main space-surveillance radars</li><li>Describe launcher tracking at Kourou</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Watching orbit from the ground</h2>
+    <table>
+      <tr><th>Radar</th><th>Key facts</th></tr>
+      <tr><td><b>TIRA</b> (Fraunhofer FHR, Wachtberg)</td><td>34 m dish in a 47 m radome (largest in the world), 24°/s in azimuth; L-band 1.333 GHz tracking + Ku-band 16.7 GHz wide-band imaging; orbit determination, debris, imaging of re-entering satellites (ATV-3, 2012)</td></tr>
+      <tr><td><b>HUSIR</b> (MIT LL for NASA ODPO)</td><td>debris ≈ 5 mm–30 cm, λ = 3 cm; stares at fixed angles and counts crossings; ≈ 500 000 fragments ≥ 1 cm. HAX: λ = 1.8 cm, wider field of view</td></tr>
+      <tr><td><b>Goldstone</b> Orbital Debris Radar (JPL)</td><td>70 m antenna; a 3 mm metal sphere at 1000 km; debris down to ≈ 2 mm in LEO</td></tr>
+      <tr><td><b>GESTRA</b> (Germany), ESA</td><td>space surveillance and tracking</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Launcher tracking at Kourou</h2>
+    <ul>
+      <li><b>Bretagne-1</b> (Montagne des Pères, right after lift-off), <b>Adour-2</b> (backup since the 1960s), <b>Bretagne-2</b> (Montabo, Cayenne, from ≈ 80 s); tracking out to ≈ 1500 km. <b>Amazonie-1</b> (2021, 3.65 m transportable) replaces Adour-2.</li>
+      <li>Radars are tuned to the launcher's <b>transponder</b> for reliability; onboard Kassav kit plus the Marta triangulation demonstrator.</li>
+      <li><b>Telemetry</b>: &gt; 1500 parameters; once radars lose the launcher, telemetry confirms health and trajectory. Stations: Galliot (Kourou), Natal, Ascension, Libreville, Malindi; real-time evaluation (SET) at Galliot.</li>
+    </ul>
+    <x-mcq id="r15-4a" answer="b" lvl="Basic">Why do launcher-tracking radars use the launcher's transponder instead of skin echoes?
+      <opt>Skin echoes are illegal</opt><opt>A transponder reply is a one-way link (1/R²) and unambiguous, so tracking is far more reliable at long range</opt><opt>Transponders are cheaper than radars</opt>
+      <why>Like the AN/FPS-16 beacon, the reply avoids the R⁴ loss and identifies the target.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Small SAR satellites & distributed SAR" data-short="Small & distributed SAR" data-badge="CONCEPT" data-time="20 min" data-level="Intermediate"
+  data-sub="How micro-satellite SAR constellations work, and how several platforms share one radar to beat single-satellite limits.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>No single starling sees everything, but thousands of small birds moving together act like one enormous, flexible organism. That is the promise of small SAR constellations: many cheap nodes, one large virtual antenna, frequent revisits.</p></div>
+    <div class="s-key">50–150 kg X-band SARs reach 0.5–3 m. Distributed SAR splits one radar over several platforms: finer azimuth resolution, or the same resolution with N× lower PRF per platform; MIMO gives up to ≈ N² virtual phase centres.</div>
+    <ul class="s-learn"><li>Compare the small SAR missions</li><li>Distinguish fully active and semi-active</li><li>Trade same-PRF vs reduced-PRF along-track formations</li><li>Explain MIMO virtual phase centres</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>The new small SARs</h2>
+    <table>
+      <tr><th>Mission</th><th>Mass</th><th>Radar / antenna</th><th>Notes</th></tr>
+      <tr><td>ICEYE X1</td><td>70 kg</td><td>X band, 3.25 m deployable</td><td>first prototype, 10 m, 80 × 40 km; 494 × 506 km, 97.56°</td></tr>
+      <tr><td>ICEYE X2</td><td>80 kg</td><td>X band</td><td>3 m, wider incidence range</td></tr>
+      <tr><td>Harbinger (X3)</td><td>150 kg</td><td>X band</td><td>1 m; York S-class bus, 3 kW peak, FEEP, laser comms</td></tr>
+      <tr><td>XR 1–8</td><td>90 kg</td><td>active array 3.25 × 0.40 m</td><td>300 W solar, 1.4 kWh</td></tr>
+      <tr><td>StriX α/β</td><td>≈ 150 kg</td><td>X band, 5 m</td><td>1–3 m, VV, 10–30 km swath; 25 planned</td></tr>
+      <tr><td>Capella 1</td><td>≈ 48 kg</td><td>X band origami ≈ 8 m²</td><td>0.5 m</td></tr>
+      <tr><td>Capella 2–7</td><td>112 kg</td><td>3.5 m mesh (9.6 m²)</td><td>sub-0.5 m; 30 planned</td></tr>
+      <tr><td>Umbra-SAR</td><td>50 kg</td><td>X band deployable</td><td>software-defined, 12 satellites</td></tr>
+      <tr><td>MicroSAR</td><td>65 kg</td><td>C band, 800 W, 3.8 × 1.8 m</td><td>maritime + AIS</td></tr>
+      <tr><td>TECSAR</td><td>260 kg</td><td>X band, electronic steering</td><td>Israel</td></tr>
+      <tr><td>SAR-Lupe 1–5</td><td>770 kg</td><td>X band reflector</td><td>&lt; 1 m, 5 sats in 3 planes</td></tr>
+      <tr><td>SARah 1 / 2–3</td><td>≈ 2200 / 1800 kg</td><td>active array / passive reflectors</td><td>formation</td></tr>
+      <tr><td>NISAR</td><td>—</td><td>L band, 12 m reflector, 9 m boom</td><td>NASA–ISRO</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Distributed SAR</h2>
+    <ul>
+      <li><b>Fully active</b>: every platform transmits and receives. <b>Semi-active</b>: one transmitter, all receive (bi/multistatic).</li>
+      <li>Advantages: radar split across small low-cost satellites; modular reuse; reconfigurable and scalable.</li>
+      <li>With several receivers, range–Doppler ambiguities fall on <b>nulls of the receive array pattern</b> → suppressed.</li>
+      <li><b>MIMO SAR</b>: each TX–RX pair is a virtual phase centre midway between them; N real sensors → up to ≈ N² virtual ones (Correll, Ender).</li>
+    </ul>
+    <table>
+      <tr><th>Along-track option</th><th>Result</th><th>Pro</th><th>Con</th></tr>
+      <tr><td>Same PRF per platform</td><td>azimuth resolution N× finer</td><td>each platform also focuses alone</td><td>much cost for limited gain</td></tr>
+      <tr><td>PRF reduced N× per platform</td><td>same resolution and swath with smaller antennas</td><td>light satellites or UAVs</td><td>a single platform can't be focused alone</td></tr>
+    </table>
+    <x-mcq id="r15-5a" answer="a" lvl="Intermediate">How does a formation of N receivers relax the swath/resolution limit?
+      <opt>Each platform can run an N× lower PRF (wider unambiguous swath); the azimuth samples are recombined across platforms</opt><opt>By using a higher carrier</opt><opt>By flying lower</opt>
+      <why>The PRF ≥ 2V/d<sub>a</sub> requirement is shared: N platforms together provide N samples per PRT, so each can use PRF/N.</why></x-mcq>
+  </div>
+</section>
+
+<section class="lesson" data-title="Radar altimeters & planetary sounders" data-short="Sounders" data-badge="CONCEPT" data-time="20 min" data-level="Intermediate"
+  data-sub="How nadir-looking radars measure heights and see under the surfaces of the Moon, Mars and icy moons.">
+  <aside class="side-src" hidden>
+    <div class="s-text"><p>Elephants talk with very low-frequency rumbles that travel far and even through the ground, at the cost of detail. Planetary sounders make the same trade: MHz carriers that penetrate hundreds of metres of ice or regolith, with metre-scale resolution.</p></div>
+    <div class="s-key">δh = c/(2B√ε); with B ≤ 0.5 f₀ the carrier is f₀ = c/(δh√ε). Deeper penetration needs lower frequencies; surface clutter is separated with cross-track interferometry.</div>
+    <ul class="s-learn"><li>Compute vertical resolution and carrier</li><li>Explain the penetration/resolution trade</li><li>Explain surface clutter and its fix</li><li>Recognise the main planetary sounders</li></ul>
+  </aside>
+  <div class="prose">
+    <h2><span class="lv basic">BASIC</span>Resolution sets the carrier</h2>
+    <x-f name="Sounder vertical resolution" tag="RESULT">
+      \delta h=\frac{c}{2B_r\sqrt{\h{eps}{\varepsilon_{sub}}}\,f_0},\qquad B_r=\frac{B}{f_0}\le0.5\;\Rightarrow\;f_0=\frac{c}{\delta h\sqrt{\h{eps}{\varepsilon_{sub}}}}
+      <note>50% fractional bandwidth is a practical upper bound for antenna design and matching, even with low-directivity dipoles.</note>
+    </x-f>
+    <table>
+      <tr><th>δh (m)</th><th>f₀ (ε = 1)</th><th>f₀ (ε = 4)</th><th>L<sub>XT</sub> (m)</th></tr>
+      <tr><td>1</td><td>300 MHz</td><td>150 MHz</td><td>44.72</td></tr>
+      <tr><td>2</td><td>150 MHz</td><td>75 MHz</td><td>63.25</td></tr>
+      <tr><td>5</td><td>60 MHz</td><td>30 MHz</td><td>100.0</td></tr>
+      <tr><td>20</td><td>15 MHz</td><td>7.5 MHz</td><td>200.0</td></tr>
+    </table>
+    <h2><span class="lv core">CORE</span>Trade-offs and clutter</h2>
+    <ul>
+      <li>Deeper penetration → lower frequency → worse resolution; multi-frequency sounders cover both.</li>
+      <li><b>Surface clutter</b>: off-nadir surface echoes (craters, relief, rough regolith) arrive at the same delay as subsurface nadir echoes. Two cross-track antennas (interferometry) measure the angle of arrival; four allow beamforming.</li>
+    </ul>
+    <table>
+      <tr><th>Instrument</th><th>Mission / target</th><th>Carrier</th><th>Bandwidth</th><th>Antenna</th></tr>
+      <tr><td>ALSE</td><td>Apollo 17 / Moon</td><td>5.3, 15.8, 158 MHz</td><td>0.53, 1.6, 15.8 MHz</td><td>HF dipole + VHF Yagi</td></tr>
+      <tr><td>LRS</td><td>SELENE / Moon</td><td>4–6 MHz</td><td>2 MHz</td><td>2 × 30 m</td></tr>
+      <tr><td>MARSIS</td><td>Mars Express</td><td>1.8–5 MHz (4 bands)</td><td>1 MHz</td><td>40 m dipole + 7 m monopole</td></tr>
+      <tr><td>SHARAD</td><td>MRO / Mars</td><td>20 MHz</td><td>10 MHz</td><td>10 m dipole</td></tr>
+      <tr><td>MOSIR</td><td>Tianwen-1 / Mars</td><td>12.5, 17.5, 40 MHz</td><td>10–20, 30–50 MHz</td><td>9 m + 10 m</td></tr>
+      <tr><td>RIME</td><td>JUICE / Ganymede</td><td>9 MHz</td><td>1 and 3 MHz</td><td>16 m dipole</td></tr>
+      <tr><td>REASON</td><td>Europa Clipper</td><td>9 and 60 MHz</td><td>1 and 10 MHz</td><td>2 × 17.6 m HF + 4 × 2.76 m VHF</td></tr>
+      <tr><td>SRS</td><td>EnVision / Venus</td><td>9 MHz (+30)</td><td>5–6 MHz</td><td>16 m dipole</td></tr>
+    </table>
+    <x-ex id="r15-6a" ans="75" tol="0.5" lvl="Basic">Carrier (MHz) for δh = 2 m in a medium with ε = 4?
+      <hint>f₀ = c/(δh√ε).</hint><sol>3×10⁸ / (2 × 2) = <b>75 MHz</b>.</sol></x-ex>
+    <x-ex id="r15-6b" ans="15" tol="0.1" lvl="Basic">SHARAD: 10 MHz bandwidth. Vertical resolution (m) in free space?
+      <hint>δh = c/2B.</hint><sol>3×10⁸ / (2 × 10⁷) = <b>15 m</b> (7.5 m in a medium with ε = 4).</sol></x-ex>
+  </div>
+</section>
